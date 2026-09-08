@@ -59,6 +59,7 @@ export type Dictionary = {
     footer: {
         title: string
         rights: string
+        madeBy: string
     }
     projects: Project[]
     activitiesList: Activity[]
@@ -94,7 +95,8 @@ const en: Dictionary = {
     },
     footer: {
         title: "elsewhere",
-        rights: "All rights reserved."
+        rights: "All rights reserved.",
+        madeBy: "Made by"
     },
     projects: [
         {
@@ -343,7 +345,8 @@ const es: Dictionary = {
     },
     footer: {
         title: "otros canales",
-        rights: "Todos los derechos reservados."
+        rights: "Todos los derechos reservados.",
+        madeBy: "Hecho por"
     },
     projects: [
         {

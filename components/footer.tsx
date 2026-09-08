@@ -4,28 +4,6 @@ import { motion } from "framer-motion"
 import { useLanguage } from "./language-context"
 import { dictionaries, contactLinks } from "@/data/dictionaries"
 
-const AnimatedHeart = () => {
-  return (
-    <motion.span
-      className="inline-block text-muted-foreground mx-1"
-      animate={{
-        scale: [1, 1.2, 1],
-      }}
-      transition={{
-        duration: 1,
-        repeat: Number.POSITIVE_INFINITY,
-        ease: "easeInOut",
-      }}
-      style={{
-        fontFamily: "monospace",
-        imageRendering: "pixelated",
-      }}
-    >
-      ♥
-    </motion.span>
-  )
-}
-
 export function Footer() {
   const { language } = useLanguage()
   const t = dictionaries[language]
@@ -92,7 +70,7 @@ export function Footer() {
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          © <time dateTime={new Date().getFullYear().toString()}>{new Date().getFullYear()}</time> · Created with <AnimatedHeart /> by{" "}
+          © <time dateTime={new Date().getFullYear().toString()}>{new Date().getFullYear()}</time> · {t.footer.madeBy}{" "}
           <span className="hover:text-foreground transition-colors duration-300 ease-in-out">
             Ian Franco Collada Pontorno
           </span>
