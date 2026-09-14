@@ -1,74 +1,268 @@
 .page {
+  position: relative;
   overflow-wrap: anywhere;
+  background-color: #030305;
+  background-image: 
+    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(99, 102, 241, 0.22), transparent 70%),
+    radial-gradient(circle at 90% 25%, rgba(139, 92, 246, 0.1), transparent 50%),
+    radial-gradient(circle at 10% 65%, rgba(59, 130, 246, 0.08), transparent 50%);
 }
 
 .page a:focus-visible,
 .page button:focus-visible {
   outline: 2px solid #a5b4fc;
-  outline-offset: 5px;
+  outline-offset: 4px;
 }
 
-.page section[id] { scroll-margin-top: 2rem; }
-.page h2 { align-items: baseline; }
+.page section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.gridBackground {
+  position: absolute;
+  inset: 0;
+  background-size: 36px 36px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 30%, transparent 80%);
+  pointer-events: none;
+}
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 2.5rem;
   align-items: center;
 }
-
-.heroActions { grid-column: 1 / -1; }
 
 .mascotStage {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 16rem;
-  border: 1px solid rgb(129 140 248 / 20%);
-  border-radius: 0.75rem;
-  background: linear-gradient(145deg, rgb(79 70 229 / 12%), rgb(255 255 255 / 2%));
+  min-height: 18rem;
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, rgba(79, 70, 229, 0.16), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0 35px -10px rgba(99, 102, 241, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  overflow: hidden;
 }
 
 .mascotHalo {
   position: absolute;
-  width: 13rem;
-  height: 13rem;
+  width: 14rem;
+  height: 14rem;
   border-radius: 50%;
-  border: 1px solid rgb(165 180 252 / 15%);
-  box-shadow: 0 0 0 1.5rem rgb(129 140 248 / 4%);
-  background: radial-gradient(circle, rgb(99 102 241 / 18%), transparent 70%);
+  border: 1px solid rgba(165, 180, 252, 0.2);
+  box-shadow: 0 0 45px rgba(129, 140, 248, 0.25);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.3), transparent 70%);
+  animation: halo-pulse 4.5s ease-in-out infinite alternate;
 }
 
-.sectionNav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding-block: 1rem;
-  border-block: 1px solid rgb(255 255 255 / 8%);
+.mascotHaloOuter {
+  position: absolute;
+  width: 20rem;
+  height: 20rem;
+  border-radius: 50%;
+  border: 1px dashed rgba(165, 180, 252, 0.12);
+  animation: halo-spin 35s linear infinite;
 }
-.sectionNav a {
+
+@keyframes halo-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes halo-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.stickyNavContainer {
+  position: sticky;
+  top: 1.25rem;
+  z-index: 40;
   display: flex;
+  justify-content: center;
+  width: 100%;
+  /* Keep the last pills clear of the fixed ES/EN toggle (right: 1.5rem). */
+  padding-right: max(0.25rem, calc(8.75rem - (100vw - 100%) / 2));
+  pointer-events: none;
+}
+
+.stickyNav {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 0.8rem;
-  border-radius: 0.5rem;
-  font-size: 0.8rem;
-  color: #d4d4d4;
+  justify-content: center;
+  gap: 0.2rem 0.15rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 9999px;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6), 0 0 15px rgba(99, 102, 241, 0.12);
+  max-width: 100%;
 }
-.sectionNav a:hover { background: rgb(129 140 248 / 10%); color: white; }
-.sectionNav span { color: #a5b4fc; font-family: monospace; }
 
-.engineHeading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
+.navPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #a1a1aa;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.navPill:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.navNumber {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  color: #818cf8;
+}
+
+.navLabel {
+  display: inline;
+}
+
+.engineCard {
+  position: relative;
+  border-radius: 1rem;
+  padding: 1.35rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.engineCard:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(129, 140, 248, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.18);
+}
+
+.engineGlow {
+  position: absolute;
+  top: -2rem;
+  right: -2rem;
+  width: 10rem;
+  height: 10rem;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.15;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.engineCard:hover .engineGlow {
+  opacity: 0.35;
+}
+
+.benchmarkBarBg {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 0.65rem;
+}
+
+.benchmarkBarFill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+}
+
+.archBox {
+  position: relative;
+  padding: 1rem;
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.25s ease;
+}
+
+.archBox:hover {
+  border-color: rgba(129, 140, 248, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.archBus {
+  position: relative;
+  padding: 1.15rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.18), rgba(139, 92, 246, 0.1));
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.25);
+}
+
+@media (min-width: 1100px) {
+  .stickyNav {
+    gap: 0.35rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .navPill {
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 649px) {
+  .stickyNav {
+    gap: 0.15rem;
+    padding: 0.3rem 0.4rem;
+  }
+
+  .navPill {
+    padding: 0.35rem 0.5rem;
+    gap: 0;
+  }
+
+  .navLabel {
+    display: none;
+  }
+
+  .navNumber {
+    font-size: 0.7rem;
+  }
 }
 
 @media (max-width: 639px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .mascotStage { min-height: 16rem; }
-  .heroActions a { justify-content: center; width: 100%; }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .mascotStage {
+    min-height: 16rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascotHalo,
+  .mascotHaloOuter {
+    animation: none;
+  }
 }

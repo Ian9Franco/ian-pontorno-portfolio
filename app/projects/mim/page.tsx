@@ -3,9 +3,11 @@
 import React from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { motion } from "framer-motion"
 import { useLanguage } from "@/components/language-context"
 import { fira } from "@/lib/utils"
 import styles from "./mim-case-study.module.css"
+import liveStyles from "@/components/live-demo-button.module.css"
 import { Tag } from "@/components/tag"
 import animation from "@/components/mim-animation.module.css"
 
@@ -13,55 +15,243 @@ export default function MimCaseStudyPage() {
   const { language } = useLanguage()
   const isEs = language === "es"
 
+  const domainEngines = [
+    {
+      id: "core",
+      name: "MIM Core — Runtime Abstraction",
+      badge: "FS · Logger · Settings",
+      glowColor: "rgba(148, 163, 184, 0.35)",
+      borderColor: "hover:border-slate-400/40",
+      description: isEs
+        ? "Capa compartida de filesystem, logger tipado y settings. Ningún motor de dominio importa UI: Core y el bus de eventos (`MimEventMap`) son el contrato común. Las fronteras de importación se verifican en CI con un linter AST."
+        : "Shared filesystem, typed logger, and settings layer. Domain engines never import UI: Core and the typed event bus (`MimEventMap`) are the common contract. Import boundaries are enforced in CI with an AST linter.",
+      highlights: isEs
+        ? ["Cero ciclos entre motores", "lint:architecture en CI", "Aislamiento de fallos en observadores"]
+        : ["No circular engine imports", "lint:architecture in CI", "Fault-isolated event observers"],
+    },
+    {
+      id: "modpack",
+      name: "Modpack Engine — Manifests & Build",
+      badge: "Resolvers · Licenses · Loaders",
+      glowColor: "rgba(56, 189, 248, 0.35)",
+      borderColor: "hover:border-sky-500/40",
+      description: isEs
+        ? "Empaqueta modpacks (ZIP AllUser / AllHost), resuelve dependencias entre Forge, Fabric, NeoForge y Quilt, y audita licencias (ARR vs MIT/LGPL, incluyendo `quilt.mod.json`). Ataca el problema real de loaders incompatibles y assets que se desactivan en silencio."
+        : "Builds modpacks (AllUser / AllHost ZIP), resolves dependencies across Forge, Fabric, NeoForge, and Quilt, and audits licenses (ARR vs MIT/LGPL, including `quilt.mod.json`). Targets real loader incompatibilities and silently disabled assets.",
+      highlights: isEs
+        ? ["Manifiestos multi-loader", "Auditoría de licencias", "Builder con reglas de resource packs"]
+        : ["Multi-loader manifests", "License auditing", "Resource-pack compatibility rules"],
+    },
+    {
+      id: "sage",
+      name: "SAGE — Crash Intelligence",
+      badge: "Deterministic Diagnostics + AI Explanation",
+      glowColor: "rgba(99, 102, 241, 0.4)",
+      borderColor: "hover:border-indigo-500/40",
+      description: isEs
+        ? "Pipeline determinista: parsea crash.log, clasifica 8 categorías (Mixin, conflictos de versión, OOM…), correlaciona frames con mods y puntúa evidencia. El LLM (`SageExplainer` / MIM-Bot) solo traduce el JSON ya verificado. La IA explica evidencia; no la inventa."
+        : "Deterministic pipeline: parses crash.log, classifies 8 failure categories (Mixin, version conflict, OOM…), correlates frames to mods, and scores evidence. The LLM (`SageExplainer` / MIM-Bot) only translates an already-verified JSON report. AI explains evidence; it does not invent it.",
+      highlights: isEs
+        ? ["0.06 ms/log de latencia media", "100% Macro F1 · 125 casos reales", "84% Top-1 / 100% Top-3"]
+        : ["0.06 ms/log mean latency", "100% Macro F1 · 125 real cases", "84% Top-1 / 100% Top-3"],
+    },
+    {
+      id: "aduana",
+      name: "Aduana — Content-Addressed Storage",
+      badge: "I/O & CAS Architecture",
+      glowColor: "rgba(16, 185, 129, 0.35)",
+      borderColor: "hover:border-emerald-500/40",
+      description: isEs
+        ? "Identidad criptográfica SHA-512 ≻ SHA-1. El mismo JAR servido por Modrinth y CurseForge con distinto nombre se desduplica; el mismo nombre con distinto hash nunca se colapsa. Caché indexada por mtime + size: 8.0×–8.5× en escaneos de 1k a 25k archivos."
+        : "Cryptographic identity SHA-512 ≻ SHA-1. The same JAR served by Modrinth and CurseForge under different names is deduplicated; matching names with different hashes never collapse. Cache keyed on mtime + size: 8.0×–8.5× speedup from 1k to 25k files.",
+      highlights: isEs
+        ? ["SHA-1 2.083 MB/s · SHA-512 940 MB/s", "Hit rate de caché 99.4%", "Fast-path O(1) por nombre + hash"]
+        : ["SHA-1 2,083 MB/s · SHA-512 940 MB/s", "99.4% cache hit rate", "O(1) name + hash fast-path"],
+    },
+    {
+      id: "fomo",
+      name: "FOMO Cloud — Distributed Synchronization",
+      badge: "Distributed Systems & Realtime",
+      glowColor: "rgba(139, 92, 246, 0.35)",
+      borderColor: "hover:border-purple-500/40",
+      description: isEs
+        ? "Offline-first entre Desktop y MIM Hub (PWA). Mutaciones optimistas < 8 ms en IndexedDB, cola FIFO, LWW con desempate UUID, rollback si RLS rechaza, y claves de idempotencia. PostgreSQL con políticas reales `auth.uid()` — no placeholders."
+        : "Offline-first between Desktop and MIM Hub (PWA). Optimistic mutations < 8 ms in IndexedDB, FIFO replay, LWW with UUID tie-break, rollback if RLS rejects, and idempotency keys. PostgreSQL policies use real `auth.uid()` — not placeholders.",
+      highlights: isEs
+        ? ["42 ms broadcast WebSocket", "< 8 ms UI optimista", "Replay de 50 mutaciones en 180 ms"]
+        : ["42 ms WebSocket broadcast", "< 8 ms optimistic UI", "50-mutation replay in 180 ms"],
+    },
+    {
+      id: "security",
+      name: "Security Engine — Static JVM Analysis",
+      badge: "Application Security & Sandboxing",
+      glowColor: "rgba(244, 63, 94, 0.35)",
+      borderColor: "hover:border-rose-500/40",
+      description: isEs
+        ? "Inspección estática de bytecode (sin ejecutar JARs): ProcessBuilder, droppers de consola, JNI, reflexión y sockets. 19 IOCs reales (Fracturiser, Necro RAT) con hash dual SHA-1/SHA-256. Electron con `sandbox`, `contextIsolation` y `nodeIntegration: false`."
+        : "Static bytecode inspection (JARs are never executed): ProcessBuilder, console droppers, JNI, reflection, and sockets. 19 real IOCs (Fracturiser, Necro RAT) with dual SHA-1/SHA-256 hashing. Electron runs with `sandbox`, `contextIsolation`, and `nodeIntegration: false`.",
+      highlights: isEs
+        ? ["19 firmas de malware reales", "Threat score 0–100 con evidencia", "Sin ejecución de bytecode"]
+        : ["19 real malware signatures", "0–100 threat score with evidence", "No bytecode execution"],
+    },
+    {
+      id: "nbt",
+      name: "NBT Rescue — Binary Data Recovery",
+      badge: "Binary Storage & Atomic Swaps",
+      glowColor: "rgba(245, 158, 11, 0.35)",
+      borderColor: "hover:border-amber-500/40",
+      description: isEs
+        ? "Protocolo NBT v19133 con invariante de cero pérdida: el original nunca se sobreescribe sin backup `.mim_bak` en disco. Gzip RFC 1952, buffer `.tmp` y rename atómico. 12/12 tests de integración."
+        : "NBT v19133 protocol with a zero-data-loss invariant: the original is never overwritten without a `.mim_bak` snapshot on disk. Gzip RFC 1952, `.tmp` buffer, and atomic rename. 12/12 integration tests.",
+      highlights: isEs
+        ? ["Invariante zero-data-loss", "12/12 tests de integración", "Backup obligatorio antes de mutar"]
+        : ["Zero-data-loss invariant", "12/12 integration tests", "Mandatory pre-mutation backup"],
+    },
+  ]
+
+  const benchmarks = [
+    {
+      value: "100%",
+      label: "Macro F1-Score",
+      detail: "SAGE canonical crash corpus",
+      progress: 100,
+    },
+    {
+      value: "84%",
+      label: isEs ? "Causa Raíz Top-1" : "Top-1 Culprit",
+      detail: isEs ? "Atribución estricta de causa raíz" : "Strict root-cause attribution",
+      progress: 84,
+    },
+    {
+      value: "8×–8.5×",
+      label: isEs ? "Aceleración de Caché" : "Warm-Cache Speedup",
+      detail: isEs ? "Escalado Aduana 1k a 25k mods" : "Aduana 1k to 25k scaling",
+      progress: 92,
+    },
+    {
+      value: "42 ms",
+      label: isEs ? "Broadcast en Tiempo Real" : "Realtime Broadcast",
+      detail: isEs ? "Supabase WebSocket Pub/Sub" : "Supabase WebSocket pub/sub",
+      progress: 88,
+    },
+    {
+      value: "< 8 ms",
+      label: isEs ? "Mutación UI Optimista" : "Optimistic UI Mutation",
+      detail: "React 19 + IndexedDB pipeline",
+      progress: 96,
+    },
+    {
+      value: "0.06 ms",
+      label: isEs ? "Latencia Media de Inferencia" : "Mean Inference Latency",
+      detail: isEs ? "Por reporte de crash analizado" : "Per crash log evaluation",
+      progress: 98,
+    },
+  ]
+
   return (
-    <main className={`${styles.page} min-h-screen bg-black text-neutral-200 pt-24 pb-12 px-6 sm:px-8 selection:bg-indigo-500/30 selection:text-indigo-200`}>
-      <div className="max-w-4xl mx-auto space-y-12 sm:space-y-16">
+    <main className={`${styles.page} min-h-screen text-neutral-200 pt-20 pb-16 px-5 sm:px-8 selection:bg-indigo-500/30 selection:text-indigo-200`}>
+      <div className={styles.gridBackground} aria-hidden="true" />
+
+      <div className="relative z-10 max-w-4xl mx-auto space-y-12 sm:space-y-16">
         
         {/* Navigation / Back link */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-6">
+        <motion.div
+          className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-6"
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors"
+            className="group inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors"
           >
-            <span>←</span>
+            <span className="inline-block transition-transform duration-200 group-hover:-translate-x-1">←</span>
             <span>{isEs ? "Ian Pontorno / Portafolio" : "Ian Pontorno / Portfolio"}</span>
           </Link>
           <div className="flex items-center gap-3">
-            <span className={`${fira.className} text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/25`}>
-              {isEs ? "Caso de estudio · Proyecto principal actual" : "Case study · Current flagship"}
+            <span className={`${fira.className} text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 shadow-sm flex items-center gap-2`}>
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
+              <span>{isEs ? "Caso de estudio · Flagship actual" : "Case study · Current flagship"}</span>
             </span>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Hero Header */}
-        <section className={styles.hero}>
+        {/* Hero Section */}
+        <motion.section
+          className={styles.hero}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
           <div className="space-y-6 min-w-0">
-          <div>
-            <p className={`${fira.className} text-xs uppercase tracking-[0.2em] text-indigo-300 mb-4`}>Minecraft Intelligent Manager</p>
             <div>
-              <h1 className="text-5xl sm:text-6xl font-bold text-white tracking-tight">MIM<span className="text-indigo-400">.</span></h1>
-              <p className={`${fira.className} text-sm sm:text-base text-indigo-300 font-medium tracking-tight mt-4`}>
-                {isEs ? "Plataforma de modding para escritorio y web" : "Desktop & Web Modding Platform"}
+              <p className={`${fira.className} text-xs uppercase tracking-[0.2em] text-indigo-400 font-semibold mb-3`}>
+                Minecraft Intelligent Manager
               </p>
+              <div>
+                <h1 className="text-5xl sm:text-6xl font-bold text-white tracking-tight">
+                  MIM<span className="text-indigo-400">.</span>
+                </h1>
+                <p className={`${fira.className} text-sm sm:text-base text-indigo-300 font-medium tracking-tight mt-3`}>
+                  {isEs
+                    ? "Plataforma modular de ingeniería de sistemas · Desktop + Cloud"
+                    : "Modular systems engineering platform · Desktop + Cloud"}
+                </p>
+              </div>
+            </div>
+
+            <p className="text-base sm:text-lg text-neutral-300 leading-relaxed font-normal">
+              {isEs
+                ? "Arquitectura de modpacks, diagnóstico determinista de crashes, análisis estático de bytecode JVM y recuperación binaria NBT — siete motores desacoplados sobre un bus de eventos tipado, con Desktop Electron y MIM Hub (PWA) en Vercel."
+                : "Modpack architecture, deterministic crash diagnosis, static JVM bytecode analysis, and NBT binary recovery — seven decoupled engines on a typed event bus, spanning an Electron desktop app and MIM Hub (PWA) on Vercel."}
+            </p>
+
+            {/* Discipline Badges with Interactive Hover */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              {[
+                "Systems Engineering",
+                "Applied AI",
+                "Distributed Systems",
+                "Security",
+                "Binary Safe Recovery",
+              ].map((tag) => (
+                <Tag key={tag}>{tag}</Tag>
+              ))}
+            </div>
+
+            {/* Hero Action CTAs */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="https://mim-hub.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={liveStyles.liveButton}
+              >
+                <span>{isEs ? "MIM Hub (Live PWA)" : "MIM Hub (Live PWA)"}</span>
+                <span className={liveStyles.arrow}>↗</span>
+              </a>
+
+              <a
+                href="https://github.com/Ian9Franco/MIM"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={liveStyles.githubButton}
+              >
+                <Image
+                  src="/icons/readme.png"
+                  alt="GitHub"
+                  width={14}
+                  height={14}
+                  className={liveStyles.githubIcon}
+                />
+                <span>{isEs ? "Repositorio GitHub" : "GitHub Repository"}</span>
+              </a>
             </div>
           </div>
 
-          <p className="text-lg text-neutral-300 leading-relaxed font-normal">
-            {isEs
-              ? "Una plataforma de escritorio y web para organizar modpacks, diagnosticar errores, proteger archivos y colaborar entre dispositivos."
-              : "A desktop and web platform for organizing modpacks, diagnosing failures, protecting files, and collaborating across devices."}
-          </p>
-
-          {/* Discipline Badges */}
-          <div className="flex flex-wrap gap-2 pt-1">
-            {[
-              "Systems Engineering", "Applied AI", "Distributed Systems", "Security", "Binary Safe Recovery"
-            ].map((tag) => (
-              <Tag key={tag}>{tag}</Tag>
-            ))}
-          </div>
-          </div>
+          {/* Interactive Mascot Stage */}
           <div className={styles.mascotStage}>
+            <div className={styles.mascotHaloOuter} aria-hidden="true" />
             <div className={styles.mascotHalo} aria-hidden="true" />
             <div className={animation.slime}>
               <Image
@@ -70,430 +260,527 @@ export default function MimCaseStudyPage() {
                 width={160}
                 height={160}
                 priority
-                className="object-contain rounded-3xl"
+                className="object-contain rounded-3xl drop-shadow-[0_15px_25px_rgba(79,70,229,0.4)]"
               />
             </div>
           </div>
+        </motion.section>
 
-          {/* Action CTAs */}
-          <div className={`${styles.heroActions} flex flex-wrap items-center gap-3 pt-2`}>
-            <a
-              href="https://mim-hub.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-lg shadow-indigo-600/20"
-            >
-              <span>{isEs ? "Ver Proyecto → MIM Hub" : "View Project → MIM Hub"}</span>
-              <span>↗</span>
-            </a>
-            <a
-              href="https://github.com/Ian9Franco/MIM"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium px-4 py-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-neutral-200 border border-white/[0.12] transition-all"
-            >
-              <Image
-                src="/icons/readme.png"
-                alt="GitHub"
-                width={16}
-                height={16}
-                className="opacity-80"
-              />
-              <span>{isEs ? "Repositorio GitHub" : "GitHub Repository"}</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </section>
+        {/* Floating Quick Navigation */}
+        <div className={styles.stickyNavContainer}>
+          <nav
+            aria-label={isEs ? "Secciones del caso de estudio" : "Case study sections"}
+            className={styles.stickyNav}
+          >
+            {[
+              ["challenge", isEs ? "Desafío" : "Challenge"],
+              ["engines", isEs ? "Motores" : "Engines"],
+              ["architecture", isEs ? "Arquitectura" : "Architecture"],
+              ["benchmarks", "Benchmarks"],
+              ["product", isEs ? "Producto" : "Product"],
+              ["stack", "Stack"],
+            ].map(([id, label], index) => {
+              const number = String(index + 1).padStart(2, "0")
+              return (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  className={styles.navPill}
+                  aria-label={`${number} ${label}`}
+                >
+                  <span className={styles.navNumber}>{number}</span>
+                  <span className={styles.navLabel}>{label}</span>
+                </a>
+              )
+            })}
+          </nav>
+        </div>
 
-        <nav aria-label={isEs ? "Secciones del caso de estudio" : "Case study sections"} className={styles.sectionNav}>
-          {[
-            ["challenge", isEs ? "El desafío" : "Challenge"],
-            ["engines", isEs ? "Motores" : "Engines"],
-            ["architecture", isEs ? "Arquitectura" : "Architecture"],
-            ["benchmarks", "Benchmarks"],
-            ["product", isEs ? "Producto" : "Product"],
-            ["stack", "Stack"],
-          ].map(([id, label], index) => <a key={id} href={`#${id}`}><span>{String(index + 1).padStart(2, "0")}</span>{label}</a>)}
-        </nav>
-
-        {/* Lead Summary Callout */}
-        <section className="p-6 rounded-2xl bg-gradient-to-br from-indigo-950/30 via-neutral-900/40 to-neutral-950 border border-indigo-500/20 shadow-inner">
-          <p className="text-base sm:text-lg text-neutral-200 leading-relaxed italic">
-            {isEs
-              ? "“MIM comenzó como una herramienta para organizar mods y creció a medida que aparecieron problemas reales de diagnóstico, almacenamiento, recuperación y sincronización.”"
-              : "“MIM began as a tool for organizing mods and grew as real problems emerged around diagnostics, storage, recovery, and synchronization.”"}
+        {/* Lead Quote Callout */}
+        <motion.section
+          className="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-indigo-950/40 via-neutral-900/50 to-neutral-950 border border-indigo-500/25 shadow-xl relative overflow-hidden"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          viewport={{ once: true }}
+        >
+          <div className="absolute top-0 right-0 w-36 h-36 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none" />
+          <p className={`${fira.className} text-[11px] uppercase tracking-wider text-indigo-400 font-medium relative z-10 mb-3`}>
+            {isEs ? "Filosofía del proyecto" : "Project philosophy"}
           </p>
-        </section>
+          <p className="text-base sm:text-lg text-neutral-200 leading-relaxed italic font-normal relative z-10">
+            {isEs
+              ? "“Construir una nave espacial para ir a comprar pan es ridículo si tu meta es el pan. Pero si tu meta era aprender a construir una nave espacial, el valor residió en todo lo que tuviste que romper, aprender y conectar para que esa nave vuele.”"
+              : "“Building a spaceship to go buy bread is ridiculous if your goal was just the bread. But if your goal was to learn how to build a spaceship, the true value lies in everything you had to break, learn, and connect to make that spaceship fly.”"}
+          </p>
+        </motion.section>
 
-        <section className="grid sm:grid-cols-3 gap-4">
-          <div className="sm:col-span-2 p-5 rounded-xl bg-white/[0.02] border border-white/[0.08]">
-            <p className={`${fira.className} text-[11px] uppercase tracking-wider text-indigo-400`}>
-              {isEs ? "Mi trabajo" : "My work"}
+        {/* Role & Status Overview */}
+        <motion.section
+          className="grid sm:grid-cols-3 gap-4"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          viewport={{ once: true }}
+        >
+          <div className="sm:col-span-2 p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] hover:border-white/[0.16] transition-colors">
+            <p className={`${fira.className} text-[11px] uppercase tracking-wider text-indigo-400 font-medium`}>
+              {isEs ? "Mi rol y alcance" : "My role & scope"}
             </p>
-            <p className="text-sm text-neutral-300 leading-relaxed mt-2">
+            <p className="text-sm text-neutral-300 leading-relaxed mt-2.5">
               {isEs
-                ? "Diseño y desarrollo el producto de punta a punta: experiencia de escritorio y web, integraciones, manejo de archivos, contratos entre módulos, documentación técnica y controles automatizados."
-                : "I design and develop the product end to end: desktop and web experiences, integrations, file handling, module contracts, technical documentation, and automated checks."}
+                ? "Único desarrollador activo: ~85k LOC, 8 ADRs, fronteras de arquitectura en CI y suites headless. Diseño Desktop (Electron 42) y Hub (Next.js 16), motores de dominio, gateway multi-proveedor de MIM-Bot (Gemini / OpenRouter) y políticas RLS reales en PostgreSQL."
+                : "Sole active developer: ~85k LOC, 8 ADRs, architecture boundaries in CI, and headless test suites. I own Desktop (Electron 42) and Hub (Next.js 16), the domain engines, MIM-Bot’s multi-provider gateway (Gemini / OpenRouter), and real PostgreSQL RLS policies."}
             </p>
           </div>
-          <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.08]">
-            <p className={`${fira.className} text-[11px] uppercase tracking-wider text-indigo-400`}>
-              {isEs ? "Estado" : "Status"}
-            </p>
-            <p className="text-sm text-neutral-300 leading-relaxed mt-2">
-              {isEs ? "En desarrollo activo" : "Actively developed"}
-            </p>
+          <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] hover:border-white/[0.16] transition-colors flex flex-col justify-between">
+            <div>
+              <p className={`${fira.className} text-[11px] uppercase tracking-wider text-indigo-400 font-medium`}>
+                {isEs ? "Estado" : "Status"}
+              </p>
+              <div className="flex items-center gap-2 mt-2.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <p className="text-sm text-white font-medium">
+                  {isEs ? "Beta activa · v11.4.8" : "Active beta · v11.4.8"}
+                </p>
+              </div>
+            </div>
             <a
               href="https://github.com/Ian9Franco/MIM/commits/main/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block text-xs text-indigo-300 hover:text-indigo-200 mt-2"
+              className="inline-flex items-center gap-1.5 text-xs text-indigo-300 hover:text-indigo-200 mt-4 transition-colors font-medium"
             >
-              {isEs ? "Ver evolución ↗" : "View progress ↗"}
+              <span>{isEs ? "Ver historial de commits" : "View commit history"}</span>
+              <span>↗</span>
             </a>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 1: The Engineering Challenge */}
-        <section id="challenge" className="space-y-4 border-t border-white/[0.08] pt-12">
-          <h2 className="text-xl font-semibold text-white tracking-tight flex items-center gap-2.5">
-            <span className="text-indigo-400 font-mono">01.</span>
-            <span>{isEs ? "El Desafío de Ingeniería" : "The Engineering Challenge"}</span>
-          </h2>
+        <motion.section
+          id="challenge"
+          className="space-y-5 border-t border-white/[0.08] pt-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          viewport={{ once: true }}
+        >
+          <div className="flex items-center gap-3">
+            <span className={`${fira.className} text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/25`}>
+              01
+            </span>
+            <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+              {isEs ? "El Desafío de Ingeniería" : "The Engineering Challenge"}
+            </h2>
+          </div>
           <div className="space-y-4 text-sm sm:text-base text-neutral-300 leading-relaxed">
             <p>
               {isEs
-                ? "Los modpacks acumulan cientos de archivos JAR de distintos autores, y no pasa mucho tiempo antes de que algo se rompa: dos mods pelean por la misma dependencia, un Mixin inyecta bytecode en el momento equivocado, o un archivo de guardado se corrompe en silencio. El stacktrace que da Minecraft es casi ilegible, y para cuando algo falla de forma visible, la causa real ya pasó varios pasos atrás."
-                : "Modpacks pile up hundreds of JAR files from different authors, and it doesn't take long before something breaks: two mods fight over the same dependency, a Mixin injects bytecode at the wrong moment, or a world save gets silently corrupted. The stacktrace Minecraft gives you is barely readable, and by the time something visibly fails, the actual cause happened several steps earlier."}
+                ? "Un usuario que instala modpacks a mano enfrenta cuatro problemas concretos: el mismo JAR llega de Modrinth y CurseForge con distinto nombre; Minecraft no dice qué mod crasheó, solo un stacktrace JVM; los `.dat` de jugador se corrompen; y Forge / Fabric / NeoForge / Quilt no comparten las mismas reglas. MIM ataca cada uno con un motor, no con un chat genérico."
+                : "Someone installing modpacks by hand hits four concrete problems: the same JAR arrives from Modrinth and CurseForge under different names; Minecraft never says which mod crashed, only a raw JVM stacktrace; player `.dat` files corrupt; and Forge / Fabric / NeoForge / Quilt do not share compatibility rules. MIM attacks each with a dedicated engine — not a generic chatbot."}
             </p>
             <p>
               {isEs
-                ? "MIM no es un gestor de descargas con pasos extra. Cada uno de estos modos de falla —conflictos de dependencias, guardados corruptos, mods inseguros, estado fragmentado entre dispositivos— es un tipo de problema distinto, así que los separé en subsistemas independientes, cada uno con su propio contrato y su propia forma de fallar de manera segura sin arrastrar al resto de la app."
-                : "MIM isn't a download manager with extra steps. Every one of these failure modes — dependency conflicts, corrupted saves, unsafe mods, fragmented state across devices — is a different kind of problem, so I split them into separate subsystems, each with its own contract and its own way of failing safely without taking the rest of the app down with it."}
+                ? "Por eso hay siete motores de dominio comunicados solo por eventos tipados. Server Manager (SFTP, logs remotos, RCON) está en desarrollo en Desktop `/servers`: útil en diagnóstico, todavía no cierra el alcance completo de hosting."
+                : "That is why there are seven domain engines that communicate only through typed events. Server Manager (SFTP, remote logs, RCON) is in progress on Desktop `/servers`: useful for diagnosis, not yet a complete hosting product."}
             </p>
           </div>
-        </section>
+        </motion.section>
 
-        {/* Section 2: Decoupled Domain Engines as Capabilities */}
-        <section id="engines" className="space-y-6 border-t border-white/[0.08] pt-12">
+        {/* Section 2: Decoupled Domain Engines */}
+        <motion.section
+          id="engines"
+          className="space-y-6 border-t border-white/[0.08] pt-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          viewport={{ once: true }}
+        >
           <div className="space-y-1">
-            <h2 className="text-xl font-semibold text-white tracking-tight flex items-center gap-2.5">
-              <span className="text-indigo-400 font-mono">02.</span>
-              <span>{isEs ? "Capacidades de los Motores de Dominio" : "Decoupled Domain Engines as Capabilities"}</span>
-            </h2>
-            <p className="text-sm text-neutral-400">
+            <div className="flex items-center gap-3">
+              <span className={`${fira.className} text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/25`}>
+                02
+              </span>
+              <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+                {isEs ? "Motores de Dominio Desacoplados" : "Decoupled Domain Engines"}
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-neutral-400 mt-1">
               {isEs
-                ? "Cinco subsistemas, cada uno haciendo bien una sola cosa:"
-                : "Five subsystems, each doing one job well:"}
+                ? "Siete subsistemas independientes con contratos deterministas y un bus tipado:"
+                : "Seven independent subsystems, each with a deterministic contract and a typed bus:"}
             </p>
           </div>
 
-          <div className="grid gap-4">
-            {/* Engine 1 */}
-            <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] hover:border-indigo-500/30 transition-all space-y-2">
-              <div className={styles.engineHeading}>
-                <h3 className="text-base font-semibold text-white flex items-center gap-2">
-                  <span className="text-indigo-400 text-sm font-mono">✦</span>
-                  <span>SAGE — Crash Intelligence</span>
-                </h3>
-                <span className={`${fira.className} text-[11px] text-indigo-300/80 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20`}>
-                  Deterministic Diagnostics + AI Explanation
-                </span>
-              </div>
-              <p className="text-sm text-neutral-300 leading-relaxed">
-                {isEs
-                  ? "Un motor basado en reglas lee el stacktrace y puntúa a los mods más probables según evidencia, no intuición. Recién después de esa diagnosis, un LLM la traduce a lenguaje natural: explica el veredicto, no lo decide."
-                  : "A rules-based engine reads the stacktrace and scores likely culprits using evidence, not guesswork. Only after that diagnosis exists does an LLM turn it into a plain-language explanation — it explains the verdict, it doesn't make one."}
-              </p>
-            </div>
+          <div className="grid gap-4 sm:gap-5">
+            {domainEngines.map((engine, index) => (
+              <motion.div
+                key={engine.id}
+                className={`${styles.engineCard} ${engine.borderColor}`}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                viewport={{ once: true }}
+              >
+                <div
+                  className={styles.engineGlow}
+                  style={{ backgroundColor: engine.glowColor }}
+                  aria-hidden="true"
+                />
 
-            {/* Engine 2 */}
-            <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] hover:border-indigo-500/30 transition-all space-y-2">
-              <div className={styles.engineHeading}>
-                <h3 className="text-base font-semibold text-white flex items-center gap-2">
-                  <span className="text-indigo-400 text-sm font-mono">✦</span>
-                  <span>Aduana — Content-Addressed Storage</span>
-                </h3>
-                <span className={`${fira.className} text-[11px] text-indigo-300/80 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20`}>
-                  I/O & CAS
-                </span>
-              </div>
-              <p className="text-sm text-neutral-300 leading-relaxed">
-                {isEs
-                  ? "Cada archivo recibe una identidad SHA-512, así que el mismo mod descargado desde Modrinth o CurseForge se reconoce como el mismo archivo y nunca se vuelve a bajar. Un caché indexado por mtime + tamaño evita por completo la I/O redundante."
-                  : "Every file gets a SHA-512 identity, so the same mod downloaded from Modrinth or CurseForge is recognized as the same file and never re-fetched. A cache keyed on mtime + size skips redundant I/O entirely."}
-              </p>
-            </div>
+                <div className="relative z-10 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
+                      <span className="text-indigo-400 text-sm font-mono">✦</span>
+                      <span>{engine.name}</span>
+                    </h3>
+                    <span className={`${fira.className} text-[11px] text-indigo-300 bg-indigo-500/15 px-2.5 py-0.5 rounded-full border border-indigo-500/25`}>
+                      {engine.badge}
+                    </span>
+                  </div>
 
-            {/* Engine 3 */}
-            <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] hover:border-indigo-500/30 transition-all space-y-2">
-              <div className={styles.engineHeading}>
-                <h3 className="text-base font-semibold text-white flex items-center gap-2">
-                  <span className="text-indigo-400 text-sm font-mono">✦</span>
-                  <span>FOMO Cloud — Distributed Synchronization</span>
-                </h3>
-                <span className={`${fira.className} text-[11px] text-indigo-300/80 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20`}>
-                  Distributed Systems
-                </span>
-              </div>
-              <p className="text-sm text-neutral-300 leading-relaxed">
-                {isEs
-                  ? "Funciona offline-first: los cambios se aplican de forma optimista, se encolan en IndexedDB si estás desconectado, y se resuelven con last-write-wins al reconectarte. Row-Level Security en Postgres aísla los datos de cada usuario a nivel de base de datos, no solo en la lógica de la app."
-                  : "Works offline first: changes apply optimistically, queue in IndexedDB if you're disconnected, and resolve with last-write-wins once you're back online. Postgres Row-Level Security keeps each user's data isolated at the database level, not just in app logic."}
-              </p>
-            </div>
+                  <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                    {engine.description}
+                  </p>
 
-            {/* Engine 4 */}
-            <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] hover:border-indigo-500/30 transition-all space-y-2">
-              <div className={styles.engineHeading}>
-                <h3 className="text-base font-semibold text-white flex items-center gap-2">
-                  <span className="text-indigo-400 text-sm font-mono">✦</span>
-                  <span>Security Engine — Static JVM Analysis</span>
-                </h3>
-                <span className={`${fira.className} text-[11px] text-indigo-300/80 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20`}>
-                  Application Security
-                </span>
-              </div>
-              <p className="text-sm text-neutral-300 leading-relaxed">
-                {isEs
-                  ? "Inspecciona el bytecode y el AST de un mod sin ejecutarlo, buscando patrones típicos de malware: creación de procesos, reflexión usada para evadir chequeos, sockets sin autorizar, librerías nativas cargadas sin declarar."
-                  : "Inspects a mod's bytecode and AST without running it, looking for patterns you'd expect from malware: process spawning, reflection used to dodge checks, raw sockets, native libraries loaded without declaring it."}
-              </p>
-            </div>
-
-            {/* Engine 5 */}
-            <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] hover:border-indigo-500/30 transition-all space-y-2">
-              <div className={styles.engineHeading}>
-                <h3 className="text-base font-semibold text-white flex items-center gap-2">
-                  <span className="text-indigo-400 text-sm font-mono">✦</span>
-                  <span>NBT Rescue — Binary Data Recovery</span>
-                </h3>
-                <span className={`${fira.className} text-[11px] text-indigo-300/80 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20`}>
-                  Binary & Storage
-                </span>
-              </div>
-              <p className="text-sm text-neutral-300 leading-relaxed">
-                {isEs
-                  ? "Antes de tocar un guardado, lo respalda, escribe en un archivo temporal, valida el resultado y recién ahí lo reemplaza de forma atómica. Si algo falla a mitad de camino, el original sigue estando ahí."
-                  : "Before touching a world save, it backs it up, writes to a temp file, validates the result, and only then swaps it in atomically. If anything goes wrong mid-write, the original is still there."}
-              </p>
-            </div>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {engine.highlights.map((highlight) => (
+                      <span
+                        key={highlight}
+                        className={`${fira.className} text-[10px] font-medium text-neutral-300 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08]`}
+                      >
+                        ✓ {highlight}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
-        </section>
+
+          <div className="p-5 sm:p-6 rounded-xl bg-indigo-950/30 border border-indigo-500/20">
+            <p className={`${fira.className} text-[11px] uppercase tracking-wider text-indigo-400 font-medium mb-2`}>
+              {isEs ? "Invariante de SAGE" : "SAGE invariant"}
+            </p>
+            <p className="text-sm sm:text-base text-neutral-200 leading-relaxed italic">
+              {isEs
+                ? "“La IA debe explicar la evidencia, no manufacturarla.”"
+                : "“AI must explain evidence, not manufacture it.”"}
+            </p>
+            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed mt-2">
+              {isEs
+                ? "SAGE diagnostica en 0.06 ms con heurísticas locales. El LLM solo traduce un reporte JSON ya verificado: si el modelo falla, el veredicto técnico sigue disponible."
+                : "SAGE diagnoses in 0.06 ms with local heuristics. The LLM only translates an already-verified JSON report: if the model fails, the technical verdict is still there."}
+            </p>
+          </div>
+        </motion.section>
 
         {/* Section 3: Architecture & Event-Driven Topology */}
-        <section id="architecture" className="space-y-6 border-t border-white/[0.08] pt-12">
+        <motion.section
+          id="architecture"
+          className="space-y-6 border-t border-white/[0.08] pt-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          viewport={{ once: true }}
+        >
           <div className="space-y-1">
-            <h2 className="text-xl font-semibold text-white tracking-tight flex items-center gap-2.5">
-              <span className="text-indigo-400 font-mono">03.</span>
-              <span>{isEs ? "Arquitectura Orientada a Eventos" : "Event-Driven System Architecture"}</span>
-            </h2>
-            <p className="text-sm text-neutral-400">
+            <div className="flex items-center gap-3">
+              <span className={`${fira.className} text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/25`}>
+                03
+              </span>
+              <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+                {isEs ? "Arquitectura Orientada a Eventos" : "Event-Driven System Architecture"}
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-neutral-400 mt-1">
               {isEs
-                ? "Cómo se comunican los cinco motores entre sí sin volverse un sistema enredado:"
-                : "How the five engines talk to each other without turning into one tangled system:"}
+                ? "Aislamiento total de fallos a través del contrato reactivo MimEventMap:"
+                : "Total fault isolation through the typed reactive MimEventMap contract:"}
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-neutral-950 border border-white/[0.08] space-y-5">
-            {/* Visual Architecture Schematic */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-              <div className="p-3 rounded-lg bg-white/[0.03] border border-white/[0.08]">
-                <p className={`${fira.className} text-[11px] text-indigo-400 font-mono uppercase tracking-wider`}>Presentation Layer</p>
-                <p className="text-xs text-neutral-300 mt-1">Electron Native Shell + Next.js App Router + Mobile PWA</p>
+          <div className="p-6 sm:p-7 rounded-2xl bg-neutral-950/80 border border-white/[0.08] space-y-6">
+            {/* Visual 3-Tier Architecture Flow */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-center">
+              <div className={styles.archBox}>
+                <p className={`${fira.className} text-[11px] text-indigo-400 font-mono uppercase tracking-wider font-semibold`}>
+                  1. Presentation Layer
+                </p>
+                <p className="text-xs text-neutral-300 mt-1.5 leading-relaxed">
+                  Electron 42 (sandbox) · Next.js 16 App Router · MIM Hub PWA
+                </p>
               </div>
-              <div className="p-3 rounded-lg bg-indigo-950/40 border border-indigo-500/30">
-                <p className={`${fira.className} text-[11px] text-indigo-300 font-mono uppercase tracking-wider`}>Reactive Typed Event Bus</p>
-                <p className="text-xs text-indigo-200 mt-1">MimEventMap Contract · Fault-Isolated Observers</p>
+
+              <div className={styles.archBus}>
+                <p className={`${fira.className} text-[11px] text-indigo-300 font-mono uppercase tracking-wider font-semibold`}>
+                  2. Reactive Typed Event Bus
+                </p>
+                <p className="text-xs text-indigo-200 mt-1.5 leading-relaxed">
+                  MimEventMap Contract · Fault-Isolated Observers
+                </p>
               </div>
-              <div className="p-3 rounded-lg bg-white/[0.03] border border-white/[0.08]">
-                <p className={`${fira.className} text-[11px] text-indigo-400 font-mono uppercase tracking-wider`}>Tiered Persistence</p>
-                <p className="text-xs text-neutral-300 mt-1">IndexedDB + Content-Addressed Local FS + PostgreSQL (RLS)</p>
+
+              <div className={styles.archBox}>
+                <p className={`${fira.className} text-[11px] text-indigo-400 font-mono uppercase tracking-wider font-semibold`}>
+                  3. Tiered Persistence
+                </p>
+                <p className="text-xs text-neutral-300 mt-1.5 leading-relaxed">
+                  IndexedDB SmartCache · CAS Storage · PostgreSQL (RLS)
+                </p>
               </div>
             </div>
 
-            <p className="text-sm text-neutral-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
               {isEs
-                ? "MIM está organizado en torno a cinco motores de dominio aislados, conectados mediante un bus de eventos tipado (MimEventMap). Cada uno es dueño de una única responsabilidad y se comunica solo a través de contratos explícitos, así que una falla en un motor —por ejemplo, NBT Rescue encontrando un guardado corrupto— nunca se propaga a los demás."
-                : "MIM is organized around five isolated domain engines connected through a typed event bus (MimEventMap). Each one owns a single responsibility and talks to the others only through explicit contracts — so a failure in one engine, say NBT Rescue hitting a corrupted save, never cascades into the rest."}
+                ? "Los siete motores se comunican solo por eventos (`MimEventMap`). Ninguno importa a otro: si NBT Rescue ve un archivo dañado o Aduana un hash inesperado, el fallo queda aislado. Hub endurece el perímetro con middleware (HSTS, CSP) y `withApiGuard` (rate limit + Zod) en las rutas públicas. Desktop persiste claves BYOK con Electron `safeStorage`."
+                : "All seven engines communicate only through events (`MimEventMap`). None import another: if NBT Rescue sees a damaged file or Aduana an unexpected hash, the failure stays isolated. Hub hardens the perimeter with middleware (HSTS, CSP) and `withApiGuard` (rate limit + Zod) on public routes. Desktop persists BYOK keys with Electron `safeStorage`."}
             </p>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 4: Empirical Measured Benchmarks */}
-        <section id="benchmarks" className="space-y-6 border-t border-white/[0.08] pt-12">
+        <motion.section
+          id="benchmarks"
+          className="space-y-6 border-t border-white/[0.08] pt-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          viewport={{ once: true }}
+        >
           <div className="space-y-1">
-            <h2 className="text-xl font-semibold text-white tracking-tight flex items-center gap-2.5">
-              <span className="text-indigo-400 font-mono">04.</span>
-              <span>{isEs ? "Rendimiento Medido y Benchmarks" : "Empirical Measured Benchmarks"}</span>
-            </h2>
-            <p className="text-sm text-neutral-400">
+            <div className="flex items-center gap-3">
+              <span className={`${fira.className} text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/25`}>
+                04
+              </span>
+              <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+                {isEs ? "Rendimiento Medido y Benchmarks" : "Empirical Measured Benchmarks"}
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-neutral-400 mt-1">
               {isEs
-                ? "Métricas empíricas auditables verificadas en suites automatizadas:"
-                : "Auditable empirical metrics verified across automated test suites:"}
+                ? "Métricas auditables y reproducibles validadas en suites de pruebas headless:"
+                : "Auditable and reproducible metrics validated across headless test suites:"}
             </p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-1">
-              <p className={`${fira.className} text-xl sm:text-2xl font-bold text-white`}>100%</p>
-              <p className="text-xs text-neutral-400">Macro F1-Score</p>
-              <p className={`${fira.className} text-[10px] text-indigo-400/90`}>SAGE canonical crash corpus</p>
-            </div>
+            {benchmarks.map((item, idx) => (
+              <motion.div
+                key={item.label}
+                className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] hover:border-indigo-500/30 transition-all flex flex-col justify-between"
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.35, delay: idx * 0.04 }}
+                viewport={{ once: true }}
+              >
+                <div>
+                  <p className={`${fira.className} text-2xl sm:text-3xl font-bold text-white tracking-tight`}>
+                    {item.value}
+                  </p>
+                  <p className="text-xs font-medium text-neutral-300 mt-1">
+                    {item.label}
+                  </p>
+                  <p className={`${fira.className} text-[10px] text-indigo-400/90 mt-0.5 leading-snug`}>
+                    {item.detail}
+                  </p>
+                </div>
 
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-1">
-              <p className={`${fira.className} text-xl sm:text-2xl font-bold text-white`}>84%</p>
-              <p className="text-xs text-neutral-400">Top-1 Culprit</p>
-              <p className={`${fira.className} text-[10px] text-indigo-400/90`}>Strict root-cause attribution</p>
-            </div>
+                <div className={styles.benchmarkBarBg}>
+                  <div
+                    className={styles.benchmarkBarFill}
+                    style={{ width: `${item.progress}%` }}
+                  />
+                </div>
+              </motion.div>
+            ))}
+          </div>
 
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-1">
-              <p className={`${fira.className} text-xl sm:text-2xl font-bold text-white`}>8×–8.5×</p>
-              <p className="text-xs text-neutral-400">Warm-Cache Speedup</p>
-              <p className={`${fira.className} text-[10px] text-indigo-400/90`}>Aduana 1k to 25k scaling</p>
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <p className="text-xs text-neutral-400 italic">
+              {isEs
+                ? "* Mediciones empíricas en suites headless. Cobertura V8 reportada ~91%. Logs no canónicos degradan a UNKNOWN_RUNTIME."
+                : "* Empirical measurements from headless suites. Reported V8 coverage ~91%. Non-canonical logs degrade to UNKNOWN_RUNTIME."}
+            </p>
+            <div className="flex flex-wrap gap-4 text-xs font-medium">
+              <a
+                href="https://github.com/Ian9Franco/MIM/blob/main/docs/engines/sage-eval.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-300 hover:text-indigo-200 transition-colors inline-flex items-center gap-1"
+              >
+                <span>{isEs ? "Metodología de SAGE" : "SAGE methodology"}</span>
+                <span>↗</span>
+              </a>
+              <a
+                href="https://github.com/Ian9Franco/MIM/blob/main/scripts/benchmarks/aduana-benchmark.ts"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-300 hover:text-indigo-200 transition-colors inline-flex items-center gap-1"
+              >
+                <span>{isEs ? "Script de benchmark de Aduana" : "Aduana benchmark script"}</span>
+                <span>↗</span>
+              </a>
             </div>
+          </div>
+        </motion.section>
 
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-1">
-              <p className={`${fira.className} text-xl sm:text-2xl font-bold text-white`}>42 ms</p>
-              <p className="text-xs text-neutral-400">Realtime Broadcast</p>
-              <p className={`${fira.className} text-[10px] text-indigo-400/90`}>Supabase WebSocket pub/sub</p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-1">
-              <p className={`${fira.className} text-xl sm:text-2xl font-bold text-white`}>&lt; 8 ms</p>
-              <p className="text-xs text-neutral-400">Optimistic UI Mutation</p>
-              <p className={`${fira.className} text-[10px] text-indigo-400/90`}>React 19 + IndexedDB frame</p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-1">
-              <p className={`${fira.className} text-xl sm:text-2xl font-bold text-white`}>0.06 ms</p>
-              <p className="text-xs text-neutral-400">Mean Inference Latency</p>
-              <p className={`${fira.className} text-[10px] text-indigo-400/90`}>Per crash log evaluation</p>
+        {/* Section 5: Product Features */}
+        <motion.section
+          id="product"
+          className="space-y-6 border-t border-white/[0.08] pt-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          viewport={{ once: true }}
+        >
+          <div className="space-y-1">
+            <div className="flex items-center gap-3">
+              <span className={`${fira.className} text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/25`}>
+                05
+              </span>
+              <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+                {isEs ? "Capacidades de Producto y UX" : "Product Features & User Experience"}
+              </h2>
             </div>
           </div>
 
-          <p className="text-xs text-neutral-400 italic">
-            {isEs
-              ? "* Nota: Los benchmarks representan mediciones específicas del proyecto bajo condiciones de prueba documentadas en suites headless."
-              : "* Note: Benchmarks are project-specific measurements under the documented test conditions in headless suites."}
-          </p>
-          <div className="flex flex-wrap gap-4 text-xs">
-            <a
-              href="https://github.com/Ian9Franco/MIM/blob/main/docs/engines/SAGE_EVALUATION.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-indigo-300 hover:text-indigo-200"
-            >
-              {isEs ? "Metodología de SAGE ↗" : "SAGE methodology ↗"}
-            </a>
-            <a
-              href="https://github.com/Ian9Franco/MIM/blob/main/scripts/benchmarks/aduana-benchmark.ts"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-indigo-300 hover:text-indigo-200"
-            >
-              {isEs ? "Benchmark de Aduana ↗" : "Aduana benchmark ↗"}
-            </a>
-          </div>
-        </section>
-
-        {/* Section 5: Product Features (Secondary) */}
-        <section id="product" className="space-y-4 border-t border-white/[0.08] pt-12">
-          <h2 className="text-xl font-semibold text-white tracking-tight flex items-center gap-2.5">
-            <span className="text-indigo-400 font-mono">05.</span>
-            <span>{isEs ? "Capacidades de Producto" : "Product Features & User Experience"}</span>
-          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-neutral-300">
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+            <div className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.14] transition-colors">
               <p className="font-semibold text-white">Dual-Source Catalog Discovery</p>
-              <p className="text-xs text-neutral-400 mt-1">
+              <p className="text-xs text-neutral-400 mt-1.5 leading-relaxed">
                 {isEs
-                  ? "Búsqueda integrada en Modrinth y CurseForge con normalización de identificadores."
-                  : "Integrated Modrinth and CurseForge search with identifier normalization."}
+                  ? "Búsqueda unificada en Modrinth y CurseForge, normalización de IDs y resolución de dependencias. Fuente por defecto: ambas."
+                  : "Unified search across Modrinth and CurseForge, identifier normalization, and dependency resolution. Default source: both."}
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-              <p className="font-semibold text-white">JVM Tuning & Argument Presets</p>
-              <p className="text-xs text-neutral-400 mt-1">
+            <div className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.14] transition-colors">
+              <p className="font-semibold text-white">MIM-Bot · Model Gateway</p>
+              <p className="text-xs text-neutral-400 mt-1.5 leading-relaxed">
                 {isEs
-                  ? "Presets de memoria y argumentos para distintos perfiles de hardware y recolectores de basura."
-                  : "Memory and argument presets for different hardware profiles and garbage collectors."}
+                  ? "BYOK Gemini + OpenRouter, ruteo por intención (texto vs multimodal), modos bully/standard, grounding con etiquetas de evidencia y fallback heurístico local si hay cuota 429."
+                  : "BYOK Gemini + OpenRouter, intent routing (text vs multimodal), bully/standard modes, evidence-tagged grounding, and a local heuristic fallback on 429 quota errors."}
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-              <p className="font-semibold text-white">3D WebGL Skinview Avatar</p>
-              <p className="text-xs text-neutral-400 mt-1">
+            <div className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.14] transition-colors">
+              <p className="font-semibold text-white">API Guard · Defense in Depth</p>
+              <p className="text-xs text-neutral-400 mt-1.5 leading-relaxed">
                 {isEs
-                  ? "Vista tridimensional del avatar de Minecraft dentro del perfil."
-                  : "Interactive 3D Minecraft avatar rendering inside the user profile."}
+                  ? "`withApiGuard` obligatorio: rate limit sliding-window + Zod. CI falla si una ruta crítica queda desprotegida (`lint:api-guard`)."
+                  : "Mandatory `withApiGuard`: sliding-window rate limits + Zod. CI fails if a critical route ships unprotected (`lint:api-guard`)."}
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-              <p className="font-semibold text-white">Graceful Showcase Video Fallbacks</p>
-              <p className="text-xs text-neutral-400 mt-1">
+            <div className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.14] transition-colors">
+              <p className="font-semibold text-white">Server Manager · In progress</p>
+              <p className="text-xs text-neutral-400 mt-1.5 leading-relaxed">
                 {isEs
-                  ? "Fallback hacia YouTube cuando la extracción o reproducción integrada no está disponible."
-                  : "Fallback to YouTube when embedded extraction or playback is unavailable."}
+                  ? "Pantalla Desktop `/servers`: auditoría SFTP, diagnóstico SAGE de logs remotos, properties/backups/RCON. Sincronización multiplayer en modo diagnóstico — hosting y deploy de mods de cliente siguen pendientes."
+                  : "Desktop `/servers` screen: SFTP audit, SAGE on remote logs, properties/backups/RCON. Multiplayer sync is diagnostic-only — external hosting and client-mod deploy remain open."}
+              </p>
+            </div>
+            <div className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.14] transition-colors">
+              <p className="font-semibold text-white">JVM Tuning & License Audit</p>
+              <p className="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+                {isEs
+                  ? "Presets de argumentos JVM (ZGC, Shenandoah, G1) y auditoría de redistribución de mods, incluyendo manifiestos Quilt."
+                  : "JVM argument presets (ZGC, Shenandoah, G1) and mod redistribution auditing, including Quilt manifests."}
+              </p>
+            </div>
+            <div className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.14] transition-colors">
+              <p className="font-semibold text-white">Hub PWA · MIM Hub</p>
+              <p className="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+                {isEs
+                  ? "Next.js 16 independiente en Vercel (`apps/hub`): catálogo, comunidad, explain/translate y perímetro Edge. La carpeta `web/` ya no existe."
+                  : "Standalone Next.js 16 app on Vercel (`apps/hub`): catalog, community, explain/translate, and Edge perimeter. The old `web/` tree is gone."}
               </p>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 6: Full Tech Stack */}
-        <section id="stack" className="space-y-4 border-t border-white/[0.08] pt-12">
-          <h2 className="text-xl font-semibold text-white tracking-tight flex items-center gap-2.5">
-            <span className="text-indigo-400 font-mono">06.</span>
-            <span>{isEs ? "Stack Tecnológico Completo" : "Full Technology Stack"}</span>
-          </h2>
+        <motion.section
+          id="stack"
+          className="space-y-6 border-t border-white/[0.08] pt-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          viewport={{ once: true }}
+        >
+          <div className="space-y-1">
+            <div className="flex items-center gap-3">
+              <span className={`${fira.className} text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/25`}>
+                06
+              </span>
+              <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+                {isEs ? "Stack Tecnológico Completo" : "Full Technology Stack"}
+              </h2>
+            </div>
+          </div>
+
           <div className="flex flex-wrap gap-2">
             {[
               "Next.js 16 (App Router)",
               "React 19",
               "TypeScript 5",
               "Electron 42",
-              "PostgreSQL",
-              "Supabase Realtime (WebSockets)",
-              "Row-Level Security (RLS)",
+              "PostgreSQL + RLS",
+              "Supabase Realtime",
               "IndexedDB (SmartCache)",
-              "Node.js 22",
-              "Chokidar (File Watching)",
-              "yt-dlp",
+              "Zod + withApiGuard",
+              "Gemini / OpenRouter",
+              "Node.js 20+",
               "Framer Motion",
               "Tailwind CSS v4",
-              "Turbopack"
+              "Turbopack",
             ].map((tech) => (
               <Tag key={tech}>{tech}</Tag>
             ))}
           </div>
-        </section>
+        </motion.section>
 
-        {/* Footer CTAs */}
-        <div className="border-t border-white/[0.08] pt-10 flex flex-wrap items-center justify-between gap-4">
+        {/* Bottom Navigation & CTAs */}
+        <motion.div
+          className="border-t border-white/[0.08] pt-10 flex flex-wrap items-center justify-between gap-4"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          viewport={{ once: true }}
+        >
           <Link
             href="/"
-            className="text-sm text-neutral-400 hover:text-white transition-colors"
+            className="group inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors"
           >
-            {isEs ? "← Volver al Portafolio" : "← Return to Portfolio"}
+            <span className="inline-block transition-transform duration-200 group-hover:-translate-x-1">←</span>
+            <span>{isEs ? "Volver al Portafolio" : "Return to Portfolio"}</span>
           </Link>
           <div className="flex items-center gap-3">
             <a
               href="https://mim-hub.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs sm:text-sm font-medium px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md"
+              className={liveStyles.liveButton}
             >
-              {isEs ? "Abrir MIM Hub ↗" : "Open MIM Hub ↗"}
+              <span>{isEs ? "Abrir MIM Hub" : "Open MIM Hub"}</span>
+              <span className={liveStyles.arrow}>↗</span>
             </a>
             <a
               href="https://github.com/Ian9Franco/MIM"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs sm:text-sm font-medium px-4 py-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-neutral-200 border border-white/[0.1] transition-all"
+              className={liveStyles.githubButton}
             >
-              GitHub ↗
+              <Image
+                src="/icons/readme.png"
+                alt="GitHub"
+                width={14}
+                height={14}
+                className={liveStyles.githubIcon}
+              />
+              <span>GitHub</span>
             </a>
           </div>
-        </div>
+        </motion.div>
 
       </div>
     </main>

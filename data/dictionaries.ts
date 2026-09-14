@@ -102,9 +102,9 @@ const en: Dictionary = {
         {
             id: "mim",
             name: "MIM — Minecraft Intelligent Manager",
-            subtitle: "Desktop & Web Modding Platform",
-            badge: "Current flagship",
-            description: "A desktop and web ecosystem for managing Minecraft mods and modpacks. It combines file management, deterministic crash diagnostics, static bytecode inspection, NBT recovery, and cloud collaboration.",
+            subtitle: "Desktop & Cloud Systems Platform",
+            badge: "Current flagship · v11.4.8",
+            description: "A hybrid Electron + PWA platform with seven decoupled domain engines: content-addressed storage, deterministic crash diagnosis, static JVM bytecode analysis, NBT recovery, and offline-first cloud sync. Active beta, solo-developed.",
             disciplineTags: [
                 "Systems Engineering",
                 "Applied AI",
@@ -140,14 +140,6 @@ const en: Dictionary = {
             technologies: ["Local AI", "Semantic Search", "TypeScript", "Node.js", "Media Processing"]
         },
         {
-            id: "plotter",
-            name: "Plotter",
-            description: "Plotter is a premium web platform for film discovery and review designed especially for film lovers.",
-            url: "https://plotter-reviews.vercel.app/",
-            readme: "https://github.com/Ian9Franco/plotter",
-            technologies: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Framer Motion"],
-        },
-        {
             id: "elseframe",
             name: "Elseframe Comics",
             subtitle: "Interactive Reader & Creative Tools",
@@ -158,12 +150,12 @@ const en: Dictionary = {
             technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion", "Sharp"],
         },
         {
-            id: "produ-estudio",
-            name: "Produ Estudio",
-            description: "Corporate website for Produ Estudio, a specialist in high-quality garments for streetwear and basic brands. Showcases design, production, and packaging services, highlighting the company's expertise and value proposition.",
-            url: "https://produ-estudio.vercel.app/",
-            readme: "https://github.com/Ian9Franco/Produ-Estudio#",
-            technologies: ["Next.js", "React", "Tailwind CSS", "Vercel"],
+            id: "plotter",
+            name: "Plotter",
+            description: "Plotter is a premium web platform for film discovery and review designed especially for film lovers.",
+            url: "https://plotter-reviews.vercel.app/",
+            readme: "https://github.com/Ian9Franco/plotter",
+            technologies: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Framer Motion"],
         },
         {
             id: "web-sling-optimizer",
@@ -172,6 +164,14 @@ const en: Dictionary = {
             url: "https://web-sling-optimizer.vercel.app/",
             readme: "https://github.com/Ian9Franco/Web-Sling-Optimizer",
             technologies: ["Next.js", "TypeScript", "Image Optimization", "EXIF Cleaner", "Tailwind CSS"]
+        },
+        {
+            id: "produ-estudio",
+            name: "Produ Estudio",
+            description: "Corporate website for Produ Estudio, a specialist in high-quality garments for streetwear and basic brands. Showcases design, production, and packaging services, highlighting the company's expertise and value proposition.",
+            url: "https://produ-estudio.vercel.app/",
+            readme: "https://github.com/Ian9Franco/Produ-Estudio#",
+            technologies: ["Next.js", "React", "Tailwind CSS", "Vercel"],
         },
         {
             id: "q-sale",
@@ -196,14 +196,6 @@ const en: Dictionary = {
             url: "https://netherious-ten.vercel.app/",
             readme: "https://github.com/Ian9Franco/netherious",
             technologies: ["Next.js 14 ", "TypeScript", "Tailwind CSS", "Framer Motion", "Lucide React", "Cloudflare r2", " Radix UI"],
-        },
-        {
-            id: "conversorio",
-            name: "Conversorio",
-            description: "Convert between different currencies, calculate taxes in USD, and track subscription expenses effortlessly.",
-            url: "https://conversorio.vercel.app/",
-            readme: "https://github.com/Ian9Franco/conversorio#readme",
-            technologies: ["React", "JavaScript", "JS"],
         },
     ],
     activitiesList: [
@@ -352,9 +344,9 @@ const es: Dictionary = {
         {
             id: "mim",
             name: "MIM — Minecraft Intelligent Manager",
-            subtitle: "Plataforma de modding para escritorio y web",
-            badge: "Proyecto principal actual",
-            description: "Un ecosistema de escritorio y web para gestionar mods y modpacks de Minecraft. Combina manejo de archivos, diagnóstico determinista de errores, inspección estática de bytecode, recuperación NBT y colaboración en la nube.",
+            subtitle: "Plataforma de sistemas para escritorio y nube",
+            badge: "Proyecto principal · v11.4.8",
+            description: "Plataforma híbrida Electron + PWA con siete motores de dominio desacoplados: almacenamiento por contenido, diagnóstico determinista de crashes, análisis estático de bytecode JVM, recuperación NBT y sync offline-first. Beta activa, un solo desarrollador.",
             disciplineTags: [
                 "Ingeniería de Sistemas",
                 "IA Aplicada",
@@ -390,14 +382,6 @@ const es: Dictionary = {
             technologies: ["IA Local", "Búsqueda Semántica", "TypeScript", "Node.js", "Procesamiento Media"]
         },
         {
-            id: "plotter",
-            name: "Plotter",
-            description: "Plotter es una plataforma web premium de descubrimiento y crítica cinematográfica diseñada especialmente para cinéfilos",
-            url: "https://plotter-reviews.vercel.app/",
-            readme: "https://github.com/Ian9Franco/plotter",
-            technologies: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Framer Motion"],
-        },
-        {
             id: "elseframe",
             name: "Elseframe Comics",
             subtitle: "Lector interactivo y herramientas creativas",
@@ -408,12 +392,12 @@ const es: Dictionary = {
             technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion", "Sharp"],
         },
         {
-            id: "produ-estudio",
-            name: "Produ Estudio",
-            description: "Sitio web corporativo para Produ Estudio, especialista en prendas de alta calidad para marcas de streetwear y básicos. Muestra servicios de diseño, producción y packaging, destacando la experiencia y propuesta de valor de la empresa.",
-            url: "https://produ-estudio.vercel.app/",
-            readme: "https://github.com/Ian9Franco/Produ-Estudio#",
-            technologies: ["Next.js", "React", "Tailwind CSS", "Vercel"],
+            id: "plotter",
+            name: "Plotter",
+            description: "Plotter es una plataforma web premium de descubrimiento y crítica cinematográfica diseñada especialmente para cinéfilos",
+            url: "https://plotter-reviews.vercel.app/",
+            readme: "https://github.com/Ian9Franco/plotter",
+            technologies: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Framer Motion"],
         },
         {
             id: "web-sling-optimizer",
@@ -422,6 +406,14 @@ const es: Dictionary = {
             url: "https://web-sling-optimizer.vercel.app/",
             readme: "https://github.com/Ian9Franco/Web-Sling-Optimizer",
             technologies: ["Next.js", "TypeScript", "Optimización de Imágenes", "Limpiador EXIF", "Tailwind CSS"]
+        },
+        {
+            id: "produ-estudio",
+            name: "Produ Estudio",
+            description: "Sitio web corporativo para Produ Estudio, especialista en prendas de alta calidad para marcas de streetwear y básicos. Muestra servicios de diseño, producción y packaging, destacando la experiencia y propuesta de valor de la empresa.",
+            url: "https://produ-estudio.vercel.app/",
+            readme: "https://github.com/Ian9Franco/Produ-Estudio#",
+            technologies: ["Next.js", "React", "Tailwind CSS", "Vercel"],
         },
         {
             id: "q-sale",
@@ -446,14 +438,6 @@ const es: Dictionary = {
             url: "https://netherious-ten.vercel.app/",
             readme: "https://github.com/Ian9Franco/netherious",
             technologies: ["Next.js 14 ", "TypeScript", "Tailwind CSS", "Framer Motion", "Lucide React", "Cloudflare r2", " Radix UI"],
-        },
-        {
-            id: "conversorio",
-            name: "Conversorio",
-            description: "Convierte entre diferentes monedas, calcula impuestos en USD y rastrea gastos de suscripción sin esfuerzo.",
-            url: "https://conversorio.vercel.app/",
-            readme: "https://github.com/Ian9Franco/conversorio#readme",
-            technologies: ["React", "JavaScript", "JS"],
         },
     ],
     activitiesList: [

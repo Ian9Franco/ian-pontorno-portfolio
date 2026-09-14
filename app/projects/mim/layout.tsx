@@ -3,14 +3,14 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "MIM Case Study | Ian Pontorno",
   description:
-    "How MIM evolved into a desktop and web platform for modpack management, crash diagnostics, safe file recovery, and cloud collaboration.",
+    "MIM v11.4.8 — hybrid desktop and cloud systems platform: seven domain engines, deterministic crash diagnosis, content-addressed storage, static bytecode analysis, and offline-first sync.",
   alternates: {
     canonical: "/projects/mim",
   },
   openGraph: {
     title: "MIM — Engineering Case Study",
     description:
-      "Product evolution, architecture decisions, validation, and lessons from Ian Pontorno's current flagship project.",
+      "Active-beta systems platform (Electron + PWA): event-driven engines, measured benchmarks, ADRs, and honest solo-dev scope.",
     url: "/projects/mim",
     type: "article",
   },
