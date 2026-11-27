@@ -21,6 +21,7 @@ export type Activity = {
     tags: string[]
     link?: string
     certificateImage?: string
+    slug?: string
 }
 
 export type Experience = {
@@ -233,6 +234,7 @@ const en: Dictionary = {
             date: "2022",
             tags: ["JavaScript", "Web Development"],
             certificateImage: "/certificates/javascript-development-certificate.png",
+            slug: "javascript-development",
         },
         {
             title: "Advanced Backend Development",
@@ -242,6 +244,7 @@ const en: Dictionary = {
             date: "2024",
             tags: ["Backend", "Node.js", "APIs"],
             certificateImage: "/certificates/advanced-backend-development-certificate.png",
+            slug: "advanced-backend-development",
         },
         {
             title: "Java Development",
@@ -251,6 +254,7 @@ const en: Dictionary = {
             date: "2024",
             tags: ["Java", "OOP", "Backend"],
             certificateImage: "/certificates/java-development-certificate.png",
+            slug: "java-development",
         },
         {
             title: "Data Analytics",
@@ -260,6 +264,7 @@ const en: Dictionary = {
             date: "2024",
             tags: ["Data Analysis", "Analytics", "Business Intelligence"],
             certificateImage: "/certificates/data-analytics-certificate.png",
+            slug: "data-analytics",
         },
         {
             title: "Web Development",
@@ -269,6 +274,7 @@ const en: Dictionary = {
             date: "2021",
             tags: ["HTML", "CSS", "JavaScript"],
             certificateImage: "/certificates/web-development-certificate.png",
+            slug: "web-development",
         },
         {
             title: "Fundamentals of Artificial Intelligence",
@@ -278,6 +284,7 @@ const en: Dictionary = {
             date: "2023",
             tags: ["AI", "Machine Learning", "Technology"],
             certificateImage: "/certificates/fundamentals-of-artificial-intelligence-certificate.png",
+            slug: "fundamentals-of-artificial-intelligence",
         },
     ],
     experiences: [
@@ -475,6 +482,7 @@ const es: Dictionary = {
             date: "2022",
             tags: ["JavaScript", "Desarrollo Web"],
             certificateImage: "/certificates/javascript-development-certificate.png",
+            slug: "javascript-development",
         },
         {
             title: "Desarrollo Backend Avanzado",
@@ -484,6 +492,7 @@ const es: Dictionary = {
             date: "2024",
             tags: ["Backend", "Node.js", "APIs"],
             certificateImage: "/certificates/advanced-backend-development-certificate.png",
+            slug: "advanced-backend-development",
         },
         {
             title: "Desarrollo Java",
@@ -493,6 +502,7 @@ const es: Dictionary = {
             date: "2024",
             tags: ["Java", "OOP", "Backend"],
             certificateImage: "/certificates/java-development-certificate.png",
+            slug: "java-development",
         },
         {
             title: "Data Analytics",
@@ -502,6 +512,7 @@ const es: Dictionary = {
             date: "2024",
             tags: ["Análisis de Datos", "Analytics", "Business Intelligence"],
             certificateImage: "/certificates/data-analytics-certificate.png",
+            slug: "data-analytics",
         },
         {
             title: "Desarrollo Web",
@@ -511,6 +522,7 @@ const es: Dictionary = {
             date: "2021",
             tags: ["HTML", "CSS", "JavaScript"],
             certificateImage: "/certificates/web-development-certificate.png",
+            slug: "web-development",
         },
         {
             title: "Fundamentos de Inteligencia Artificial",
@@ -520,6 +532,7 @@ const es: Dictionary = {
             date: "2023",
             tags: ["IA", "Machine Learning", "Tecnología"],
             certificateImage: "/certificates/fundamentals-of-artificial-intelligence-certificate.png",
+            slug: "fundamentals-of-artificial-intelligence",
         },
     ],
     experiences: [

@@ -2,6 +2,8 @@
 
 import { motion, AnimatePresence } from "framer-motion"
 import { useEffect, useState, useRef } from "react"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { Eye, ExternalLink, X } from "lucide-react"
 import { useLanguage } from "./language-context"
 import { dictionaries, Activity } from "@/data/dictionaries"
@@ -10,6 +12,7 @@ import { Tag } from "./tag"
 
 export function ActivitiesAchievements() {
   const { language } = useLanguage()
+  const router = useRouter()
   const t = dictionaries[language]
   const activities = t.activitiesList
 
@@ -173,7 +176,12 @@ export function ActivitiesAchievements() {
                 activity.certificateImage ? "cursor-pointer" : ""
               }`}
               onClick={() => {
-                if (!isDragging && activity.certificateImage) {
+                if (isDragging) return
+                if (activity.slug) {
+                  router.push(`/certificates/${activity.slug}`)
+                  return
+                }
+                if (activity.certificateImage) {
                   setSelectedImage(activity.certificateImage)
                 }
               }}
@@ -221,7 +229,16 @@ export function ActivitiesAchievements() {
               {/* Certificate & Validation links */}
               {(activity.certificateImage || activity.link) && (
                 <div className="flex flex-wrap items-center gap-3 mt-1">
-                  {activity.certificateImage && (
+                  {activity.slug ? (
+                    <Link
+                      href={`/certificates/${activity.slug}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-xs text-violet-400 hover:text-violet-300 hover:underline flex items-center gap-1.5 cursor-pointer font-medium group"
+                    >
+                      <Eye className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />
+                      {language === "es" ? "Ver Certificado" : "View Certificate"}
+                    </Link>
+                  ) : activity.certificateImage ? (
                     <button
                       type="button"
                       onClick={(e) => {
@@ -233,7 +250,7 @@ export function ActivitiesAchievements() {
                       <Eye className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />
                       {language === "es" ? "Ver Certificado" : "View Certificate"}
                     </button>
-                  )}
+                  ) : null}
                   {activity.link && (
                     <a
                       href={activity.link}
