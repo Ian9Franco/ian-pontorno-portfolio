@@ -66,7 +66,7 @@ export function AgentGreetingForm() {
     >
       <h3
         id="agent-greeting-form-title"
-        className="text-xs font-medium text-white text-left"
+        className="text-xs font-medium text-muted-foreground text-left tracking-wide"
       >
         {t.title}
       </h3>

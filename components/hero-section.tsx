@@ -122,7 +122,7 @@ export function HeroSection() {
               <p className="mt-2 max-w-sm sm:max-w-md">
                 <a
                   href="#guestbook"
-                  className="text-[0.7rem] sm:text-xs text-gray-400 hover:text-gray-200 underline decoration-gray-500/50 underline-offset-2 transition-colors duration-300 ease-in-out leading-snug sm:leading-relaxed text-shadow-sm"
+                  className="text-[0.7rem] sm:text-xs text-gray-500/90 hover:text-gray-400 transition-colors duration-300 ease-in-out leading-snug sm:leading-relaxed"
                 >
                   {t.guestbookHint}
                 </a>

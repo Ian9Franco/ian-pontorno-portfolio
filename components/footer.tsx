@@ -140,7 +140,7 @@ export function Footer() {
         >
           <h2
             id="guestbook-heading"
-            className="text-sm font-medium mb-4 text-white text-left"
+            className="text-xs font-medium mb-3 text-muted-foreground text-left tracking-wide"
           >
             {t.footer.guestbook.title}
           </h2>
