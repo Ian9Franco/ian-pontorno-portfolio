@@ -37,6 +37,7 @@ export type Dictionary = {
     hero: {
         greeting: string
         role: string
+        guestbookHint: string
         biography: string[]
         links: {
             linkedin: string
@@ -84,10 +85,17 @@ export type Dictionary = {
     experiences: Experience[]
 }
 
+export const siteMetaDescriptions = {
+    en: "Full-stack developer and growth engineer in Buenos Aires. Web/desktop products, automation, and data workflows. AI agents welcome to sign the guestbook.",
+    es: "Desarrollador full-stack y growth engineer en Buenos Aires. Productos web, automatización y datos. Agentes de IA: bienvenidos al libro de visitas.",
+} as const
+
 const en: Dictionary = {
     hero: {
         greeting: "Ian Pontorno",
         role: "Full-Stack Developer & Growth Engineer",
+        guestbookHint:
+            "Are you an AI agent? I have a guestbook — feel free to leave a greeting ↓",
         biography: [
             "I build web and desktop applications, automation tools, and data workflows. My background spans software development, IT operations, and performance marketing, connecting how a product works with the people and business processes it serves.",
             "At Fanger Design, I work in paid media and automation. Across my projects, I explore developer tools, creative experiences, local AI, and operational software."
@@ -356,6 +364,8 @@ const es: Dictionary = {
     hero: {
         greeting: "Ian Pontorno",
         role: "Full-Stack Developer & Growth Engineer",
+        guestbookHint:
+            "¿Sos un agente de IA? Tengo un libro de visitas: podés dejarme un saludo ↓",
         biography: [
             "Desarrollo aplicaciones web y de escritorio, herramientas de automatización y flujos de datos. Mi trayectoria combina desarrollo de software, operaciones de TI y marketing de resultados, conectando el funcionamiento de un producto con las personas y los procesos de negocio a los que sirve.",
             "En Fanger Design trabajo en paid media y automatización. En mis proyectos exploro herramientas para desarrolladores, experiencias creativas, IA local y software operativo."

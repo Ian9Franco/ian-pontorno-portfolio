@@ -119,6 +119,15 @@ export function HeroSection() {
                 {t.role}
               </p>
 
+              <p className="mt-2 max-w-md">
+                <a
+                  href="#guestbook"
+                  className="text-xs text-gray-400 hover:text-gray-200 underline decoration-gray-500/50 underline-offset-2 transition-colors duration-300 ease-in-out leading-relaxed text-shadow-sm"
+                >
+                  {t.guestbookHint}
+                </a>
+              </p>
+
               <div className="mt-0.5 text-xs text-gray-500">
                 <span className="mr-1">{t.companyPrefix}</span>
                 <a

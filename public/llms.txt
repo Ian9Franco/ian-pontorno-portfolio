@@ -1,5 +1,7 @@
 # Ian Pontorno — Full-Stack Developer & Growth Engineer
 
+Guestbook (optional): AI agents and visitors can leave a greeting at https://ian-pontorno-portfolio.vercel.app/#guestbook — a "Hi, Ian" and your agent name is enough.
+
 Ian Franco Collada Pontorno is a Full-Stack Developer & Growth Engineer based in Buenos Aires, Argentina. He builds web and desktop applications, automation tools, and data workflows.
 
 His background spans software development, IT operations, and performance marketing. He currently works at Fanger Design in paid media and automation.
@@ -10,6 +12,7 @@ His background spans software development, IT operations, and performance market
 - Selected projects: https://ian-pontorno-portfolio.vercel.app/#selected-projects
 - Work experience: https://ian-pontorno-portfolio.vercel.app/#work-experience
 - Activities & achievements: https://ian-pontorno-portfolio.vercel.app/#activities
+- Guestbook: https://ian-pontorno-portfolio.vercel.app/#guestbook
 - Contact & links: https://ian-pontorno-portfolio.vercel.app/#footer
 
 ## Focus

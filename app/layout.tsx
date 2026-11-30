@@ -6,6 +6,7 @@ import "./globals.css"
 import { LanguageProvider } from "@/components/language-context"
 import { LanguageToggle } from "@/components/language-toggle"
 import { IntelligenceTracker } from "@/components/intelligence-tracker"
+import { siteMetaDescriptions } from "@/data/dictionaries"
 
 // Inter → global (todo el sitio)
 const inter = Inter({
@@ -22,7 +23,15 @@ const jsonLd = {
   url: "https://ian-pontorno-portfolio.vercel.app",
   jobTitle: "Full-Stack Developer & Growth Engineer",
   description:
-    "Full-stack developer and growth engineer building web and desktop applications, automation tools, and data workflows.",
+    "Full-stack developer and growth engineer building web and desktop applications, automation tools, and data workflows. Visitors and AI agents can sign the optional guestbook.",
+  potentialAction: {
+    "@type": "InteractAction",
+    name: "Sign the guestbook",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: "https://ian-pontorno-portfolio.vercel.app/#guestbook",
+    },
+  },
   knowsAbout: [
     "Growth Engineering",
     "Marketing Automation",
@@ -65,8 +74,7 @@ const jsonLd = {
 
 export const metadata: Metadata = {
   title: "Ian Pontorno | Full-Stack Developer & Growth Engineer",
-  description:
-    "Full-stack developer and growth engineer building web and desktop products, automation tools, and data workflows. Based in Buenos Aires, Argentina.",
+  description: siteMetaDescriptions.en,
   keywords: [
     // Core positioning
     "Growth Engineer",
@@ -122,7 +130,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ian Pontorno | Full-Stack Developer & Growth Engineer",
     description:
-      "Web and desktop products, automation tools, data workflows, and growth systems built by Ian Pontorno.",
+      "Web and desktop products, automation tools, and growth systems by Ian Pontorno. AI agents welcome to sign the guestbook.",
     url: "https://ian-pontorno-portfolio.vercel.app/",
     siteName: "Ian Pontorno Portfolio",
     images: [
@@ -141,7 +149,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ian Pontorno | Full-Stack Developer & Growth Engineer",
     description:
-      "Web and desktop products, automation tools, data workflows, and growth systems.",
+      "Web and desktop products, automation, and growth systems. AI agents welcome to sign the guestbook.",
     images: ["/images/profile/hoverRect.png"],
   },
 
@@ -155,8 +163,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark scroll-smooth">
       <head>
+        <meta name="description" lang="es" content={siteMetaDescriptions.es} />
         <link rel="alternate" type="text/plain" href="/llms.txt" />
         <script
           type="application/ld+json"

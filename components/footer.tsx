@@ -129,9 +129,10 @@ export function Footer() {
         </motion.p>
 
         <motion.section
+          id="guestbook"
           lang={language}
           aria-labelledby="guestbook-heading"
-          className="mt-8 pt-6 border-t border-border/40"
+          className="mt-8 pt-6 border-t border-border/40 scroll-mt-24"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.17 }}
