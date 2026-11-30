@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "MIM Case Study | Ian Pontorno",
   description:
-    "MIM v11.4.8 — hybrid desktop and cloud systems platform: seven domain engines, deterministic crash diagnosis, content-addressed storage, static bytecode analysis, and offline-first sync.",
+    "MIM v13.0.9 — hybrid desktop and cloud systems platform: seven domain engines, deterministic crash diagnosis, content-addressed storage, static bytecode analysis, and offline-first sync.",
   alternates: {
     canonical: "/projects/mim",
   },

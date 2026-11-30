@@ -174,8 +174,9 @@ const en: Dictionary = {
             id: "mim",
             name: "MIM — Minecraft Intelligent Manager",
             subtitle: "Desktop & Cloud Systems Platform",
-            badge: "Current flagship · v11.4.8",
-            description: "A hybrid Electron + PWA platform with seven decoupled domain engines: content-addressed storage, deterministic crash diagnosis, static JVM bytecode analysis, NBT recovery, and offline-first cloud sync. Active beta, solo-developed.",
+            badge: "Current flagship · v13.0.9",
+            description:
+                "Problem: manual modpack installs collide with duplicate jars across Modrinth/CurseForge, opaque JVM crash logs, corrupt player NBT, and incompatible loaders. Architecture: an npm workspaces monorepo (`apps/desktop`, `apps/hub`, `packages/*`) with seven domain engines on a typed `MimEventMap` bus (deterministic SAGE before any LLM, SHA-512 CAS, offline-first FOMO, static bytecode checks, atomic NBT)—documented in eight ADRs. State: active solo beta; MIM Hub deployed at mim-hub.vercel.app; public source on GitHub.",
             disciplineTags: [
                 "Systems Engineering",
                 "Applied AI",
@@ -214,7 +215,8 @@ const en: Dictionary = {
             id: "elseframe",
             name: "Elseframe Comics",
             subtitle: "Interactive Reader & Creative Tools",
-            description: "A comic-reading and authoring platform connecting software with visual storytelling through guided panel navigation, dialogue editing, camera sequencing, and an interactive lore hub.",
+            description:
+                "Problem: long-form web comics need a cinematic reader and progressive lore without burning Vercel bandwidth on full-size art. Decisions: Next.js App Router with a cinematic panel reader, in-browser dialogue/camera-path editing, V.O.P.S. lore gated by reading progress, and comic assets in a separate GitHub repo served via jsDelivr (per README). Deployed at elseframe-comics.vercel.app with source on GitHub.",
             disciplineTags: ["Creative Tooling", "Interaction Design", "Web Platform"],
             url: "https://elseframe-comics.vercel.app/",
             readme: "https://github.com/Ian9Franco/ElseframeComics",
@@ -223,7 +225,8 @@ const en: Dictionary = {
         {
             id: "plotter",
             name: "Plotter",
-            description: "Plotter is a premium web platform for film discovery and review designed especially for film lovers.",
+            description:
+                "Problem: film lovers want more than a database—they need expressive, shareable reviews. Decisions: Next.js 14 App Router with a deep-neumorphism/glass UI and a cinematic review-card generator (ratings, copy, imagery) sized for social posts, backed by dynamic hero discovery carousels (README). Live at plotter-reviews.vercel.app; code on GitHub.",
             url: "https://plotter-reviews.vercel.app/",
             readme: "https://github.com/Ian9Franco/plotter",
             technologies: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Framer Motion"],
@@ -231,7 +234,8 @@ const en: Dictionary = {
         {
             id: "web-sling-optimizer",
             name: "Web-Sling Optimizer",
-            description: "E-commerce image optimization web app. Compresses assets, converts formats (WebP/AVIF), strips sensitive EXIF/GPS metadata, and adds custom watermarks to protect product catalogs.",
+            description:
+                "Problem: product catalogs need smaller, safer images without exposing EXIF/GPS or running a heavy self-hosted pipeline. Decisions: serverless Next.js + Sharp/Libvips processing (WebP/AVIF, watermarks, story crops) with Vitest-covered flows per README v2.0. Deployed at web-sling-optimizer.vercel.app; MIT-licensed on GitHub.",
             url: "https://web-sling-optimizer.vercel.app/",
             readme: "https://github.com/Ian9Franco/Web-Sling-Optimizer",
             technologies: ["Next.js", "TypeScript", "Image Optimization", "EXIF Cleaner", "Tailwind CSS"]
@@ -239,7 +243,8 @@ const en: Dictionary = {
         {
             id: "produ-estudio",
             name: "Produ Estudio",
-            description: "Corporate website for Produ Estudio, a specialist in high-quality garments for streetwear and basic brands. Showcases design, production, and packaging services, highlighting the company's expertise and value proposition.",
+            description:
+                "Problem: Produ Estudio needed a single site that explains end-to-end garment production for streetwear and basics brands (design through packaging). Decisions: a Next.js marketing site structured around the studio’s service ladder and value props in the README, hosted on Vercel. Live at produ-estudio.vercel.app with source on GitHub.",
             url: "https://produ-estudio.vercel.app/",
             readme: "https://github.com/Ian9Franco/Produ-Estudio#",
             technologies: ["Next.js", "React", "Tailwind CSS", "Vercel"],
@@ -247,7 +252,8 @@ const en: Dictionary = {
         {
             id: "q-sale",
             name: "Q-Sale",
-            description: "Tactical Progressive Web App (PWA) to coordinate gaming sessions, track real-time availability and Discord voice status, and organize 5/5 squads for Rainbow Six Siege.",
+            description:
+                "Problem: a friend group needed one place to see who can play Rainbow Six Siege now, when, and who is already in Discord. Decisions: installable PWA with instant availability states, Discord voice cues, 5/5 squad tracking with Web Audio alerts, and shared state via the app’s API (README). Live at q-sale.vercel.app; open source on GitHub.",
             url: "https://q-sale.vercel.app/",
             readme: "https://github.com/Ian9Franco/q_sale",
             technologies: ["Next.js 16", "React", "TypeScript", "PWA", "Web Audio API"]
@@ -255,7 +261,8 @@ const en: Dictionary = {
         {
             id: "tormentica",
             name: "Tormentica",
-            description: "Check the weather conditions based on your location before heading out, with a clean and interactive interface.",
+            description:
+                "Problem: check local weather and short-range forecasts before heading out without a heavy native app. Decisions: a responsive React SPA consuming the OpenWeather API for current, hourly, 5-day, and air-quality views (README). Hosted on GitHub Pages (ian9franco.github.io/tormentica); repo on GitHub.",
             url: "https://ian9franco.github.io/tormentica/#/weather?lat=51.5073219&lon=-0.1276474",
             readme: "https://github.com/Ian9Franco/tormentica#readme",
             technologies: ["React", "JavaScript"],
@@ -263,10 +270,11 @@ const en: Dictionary = {
         {
             id: "netherious",
             name: "Netherious",
-            description: "Private Minecraft server modpack for Netherious. Download Forge 1.20.1, modpacks, texture packs, and shader recommendations.",
+            description:
+                "Problem: the Netherious Minecraft community needed one hub for season lore, install guidance, and server identity—not a plain wiki. Decisions: Next.js 14 book-style RPG UI, Framer Motion, contextual Minecraft SFX, and lore/codex content in-repo (README); deployed on Vercel. Live at netherious-ten.vercel.app; source on GitHub.",
             url: "https://netherious-ten.vercel.app/",
             readme: "https://github.com/Ian9Franco/netherious",
-            technologies: ["Next.js 14 ", "TypeScript", "Tailwind CSS", "Framer Motion", "Lucide React", "Cloudflare r2", " Radix UI"],
+            technologies: ["Next.js 14", "TypeScript", "Tailwind CSS", "Framer Motion", "Lucide React", "Radix UI"],
         },
     ],
     activitiesList: [
@@ -465,8 +473,9 @@ const es: Dictionary = {
             id: "mim",
             name: "MIM — Minecraft Intelligent Manager",
             subtitle: "Plataforma de sistemas para escritorio y nube",
-            badge: "Proyecto principal · v11.4.8",
-            description: "Plataforma híbrida Electron + PWA con siete motores de dominio desacoplados: almacenamiento por contenido, diagnóstico determinista de crashes, análisis estático de bytecode JVM, recuperación NBT y sync offline-first. Beta activa, un solo desarrollador.",
+            badge: "Proyecto principal · v13.0.9",
+            description:
+                "Problema: instalar modpacks a mano choca con JAR duplicados entre Modrinth/CurseForge, crash logs JVM opacos, NBT de jugador corrupto y loaders incompatibles. Arquitectura: monorepo npm (`apps/desktop`, `apps/hub`, `packages/*`) con siete motores en un bus tipado `MimEventMap` (SAGE determinista antes que el LLM, CAS SHA-512, FOMO offline-first, bytecode estático, NBT atómico)—ocho ADRs en el repo. Estado: beta activa en solitario; MIM Hub en mim-hub.vercel.app; código público en GitHub.",
             disciplineTags: [
                 "Ingeniería de Sistemas",
                 "IA Aplicada",
@@ -505,7 +514,8 @@ const es: Dictionary = {
             id: "elseframe",
             name: "Elseframe Comics",
             subtitle: "Lector interactivo y herramientas creativas",
-            description: "Una plataforma de lectura y creación de cómics que conecta software y narrativa visual mediante navegación guiada por viñetas, edición de diálogos, secuencias de cámara y un espacio interactivo de lore.",
+            description:
+                "Problema: cómics web largos necesitan lectura cinemática y lore progresivo sin quemar ancho de banda de Vercel en arte pesado. Decisiones: Next.js App Router con lector por viñetas, editor de diálogos/trayectorias de cámara, lore V.O.P.S. desbloqueable por lectura y assets en un repo GitHub aparte vía jsDelivr (README). En producción en elseframe-comics.vercel.app; código en GitHub.",
             disciplineTags: ["Herramientas creativas", "Diseño de interacción", "Plataforma web"],
             url: "https://elseframe-comics.vercel.app/",
             readme: "https://github.com/Ian9Franco/ElseframeComics",
@@ -514,7 +524,8 @@ const es: Dictionary = {
         {
             id: "plotter",
             name: "Plotter",
-            description: "Plotter es una plataforma web premium de descubrimiento y crítica cinematográfica diseñada especialmente para cinéfilos",
+            description:
+                "Problema: cinéfilos necesitan más que un catálogo—reseñas expresivas listas para compartir. Decisiones: Next.js 14 con UI neumorfismo/vidrio y generador de tarjetas de reseña cinematográfica para redes, más carruseles de descubrimiento (README). Online en plotter-reviews.vercel.app; repo en GitHub.",
             url: "https://plotter-reviews.vercel.app/",
             readme: "https://github.com/Ian9Franco/plotter",
             technologies: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Framer Motion"],
@@ -522,7 +533,8 @@ const es: Dictionary = {
         {
             id: "web-sling-optimizer",
             name: "Web-Sling Optimizer",
-            description: "Optimizador web de imágenes pensado para e-commerce. Comprime archivos, convierte formatos (WebP/AVIF), limpia metadatos sensibles EXIF/GPS y permite añadir marcas de agua personalizadas.",
+            description:
+                "Problema: catálogos de producto necesitan imágenes más livianas y seguras, sin EXIF/GPS ni infra propia pesada. Decisiones: Next.js serverless + Sharp/Libvips (WebP/AVIF, marcas de agua, crops 9:16) con flujos cubiertos por Vitest según README v2.0. Desplegado en web-sling-optimizer.vercel.app; MIT en GitHub.",
             url: "https://web-sling-optimizer.vercel.app/",
             readme: "https://github.com/Ian9Franco/Web-Sling-Optimizer",
             technologies: ["Next.js", "TypeScript", "Optimización de Imágenes", "Limpiador EXIF", "Tailwind CSS"]
@@ -530,7 +542,8 @@ const es: Dictionary = {
         {
             id: "produ-estudio",
             name: "Produ Estudio",
-            description: "Sitio web corporativo para Produ Estudio, especialista en prendas de alta calidad para marcas de streetwear y básicos. Muestra servicios de diseño, producción y packaging, destacando la experiencia y propuesta de valor de la empresa.",
+            description:
+                "Problema: Produ Estudio necesitaba un sitio único que explicara producción integral de prendas para marcas streetwear y básicos (diseño a packaging). Decisiones: sitio marketing en Next.js organizado según la escalera de servicios del README, en Vercel. En producción en produ-estudio.vercel.app; código en GitHub.",
             url: "https://produ-estudio.vercel.app/",
             readme: "https://github.com/Ian9Franco/Produ-Estudio#",
             technologies: ["Next.js", "React", "Tailwind CSS", "Vercel"],
@@ -538,7 +551,8 @@ const es: Dictionary = {
         {
             id: "q-sale",
             name: "Q-Sale",
-            description: "Progressive Web App (PWA) táctica para coordinar partidas en tiempo real con amigos, consultar disponibilidad y estado de voz en Discord, y organizar escuadras de 5/5 para Rainbow Six Siege.",
+            description:
+                "Problema: un grupo de amigos necesitaba ver quién puede jugar Rainbow Six Siege ya, a qué hora y quién está en Discord. Decisiones: PWA instalable con estados de disponibilidad, pistas de voz en Discord, tracker 5/5 con alertas Web Audio y estado compartido vía API (README). En q-sale.vercel.app; código en GitHub.",
             url: "https://q-sale.vercel.app/",
             readme: "https://github.com/Ian9Franco/q_sale",
             technologies: ["Next.js 16", "React", "TypeScript", "PWA", "Web Audio API"]
@@ -546,7 +560,8 @@ const es: Dictionary = {
         {
             id: "tormentica",
             name: "Tormentica",
-            description: "Consulta las condiciones climáticas basadas en tu ubicación antes de salir, con una interfaz limpia e interactiva.",
+            description:
+                "Problema: consultar clima y pronóstico corto antes de salir sin instalar una app nativa pesada. Decisiones: SPA React con API OpenWeather para actual, por hora, 5 días y calidad del aire (README). En GitHub Pages (ian9franco.github.io/tormentica); repo en GitHub.",
             url: "https://ian9franco.github.io/tormentica/#/weather?lat=51.5073219&lon=-0.1276474",
             readme: "https://github.com/Ian9Franco/tormentica#readme",
             technologies: ["React", "JavaScript"],
@@ -554,10 +569,11 @@ const es: Dictionary = {
         {
             id: "netherious",
             name: "Netherious",
-            description: "Modpack de servidor privado de Minecraft para Netherious. Descarga Forge 1.20.1, modpacks, paquetes de texturas y recomendaciones de shaders.",
+            description:
+                "Problema: la comunidad Netherious necesitaba un hub de lore, guías de instalación e identidad del servidor—no un wiki plano. Decisiones: UI tipo libro RPG en Next.js 14, Framer Motion, audio contextual Minecraft y codex en el repo (README); desplegado en Vercel. En netherious-ten.vercel.app; código en GitHub.",
             url: "https://netherious-ten.vercel.app/",
             readme: "https://github.com/Ian9Franco/netherious",
-            technologies: ["Next.js 14 ", "TypeScript", "Tailwind CSS", "Framer Motion", "Lucide React", "Cloudflare r2", " Radix UI"],
+            technologies: ["Next.js 14", "TypeScript", "Tailwind CSS", "Framer Motion", "Lucide React", "Radix UI"],
         },
     ],
     activitiesList: [

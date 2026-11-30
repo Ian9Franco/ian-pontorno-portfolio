@@ -217,6 +217,140 @@
   box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.25);
 }
 
+.archFlow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem;
+  padding-top: 0.5rem;
+}
+
+.archFlowRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.archFlowNode {
+  flex: 1 1 9rem;
+  min-width: 8.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  text-align: center;
+}
+
+.archFlowTitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e0e7ff;
+  font-family: var(--font-mono, monospace);
+}
+
+.archFlowSub {
+  font-size: 0.65rem;
+  color: #a1a1aa;
+  margin-top: 0.35rem;
+  line-height: 1.35;
+}
+
+.archFlowArrow {
+  text-align: center;
+  color: #818cf8;
+  font-size: 1.1rem;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.archFlowBus {
+  width: 100%;
+  text-align: center;
+}
+
+.archFlowEngineGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.archFlowChip {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: #d4d4d8;
+  padding: 0.35rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.archFlowChipWide {
+  flex: 1 1 7.5rem;
+  text-align: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.62rem;
+  color: #a1a1aa;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.65rem;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mermaidDetails {
+  border-radius: 0.75rem;
+  border: 1px dashed rgba(129, 140, 248, 0.25);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.65rem 0.85rem;
+}
+
+.mermaidSummary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: #a5b4fc;
+  font-weight: 500;
+  list-style: none;
+}
+
+.mermaidSummary::-webkit-details-marker {
+  display: none;
+}
+
+.mermaidPre {
+  margin-top: 0.65rem;
+  font-size: 0.62rem;
+  line-height: 1.45;
+  color: #a1a1aa;
+  overflow-x: auto;
+  white-space: pre;
+  font-family: var(--font-mono, monospace);
+}
+
+.codeExample {
+  padding: 1rem;
+  border-radius: 0.85rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.codeExampleLabel {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  color: #818cf8;
+  margin-bottom: 0.5rem;
+}
+
+.codeExamplePre {
+  font-size: 0.62rem;
+  line-height: 1.5;
+  color: #d4d4d8;
+  overflow-x: auto;
+  white-space: pre;
+  font-family: var(--font-mono, monospace);
+}
+
 @media (min-width: 1100px) {
   .stickyNav {
     gap: 0.35rem;

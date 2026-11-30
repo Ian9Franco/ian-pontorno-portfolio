@@ -52,8 +52,8 @@ export default function MimCaseStudyPage() {
         ? "Pipeline determinista: parsea crash.log, clasifica 8 categorías (Mixin, conflictos de versión, OOM…), correlaciona frames con mods y puntúa evidencia. El LLM (`SageExplainer` / MIM-Bot) solo traduce el JSON ya verificado. La IA explica evidencia; no la inventa."
         : "Deterministic pipeline: parses crash.log, classifies 8 failure categories (Mixin, version conflict, OOM…), correlates frames to mods, and scores evidence. The LLM (`SageExplainer` / MIM-Bot) only translates an already-verified JSON report. AI explains evidence; it does not invent it.",
       highlights: isEs
-        ? ["0.06 ms/log de latencia media", "100% Macro F1 · 125 casos reales", "84% Top-1 / 100% Top-3"]
-        : ["0.06 ms/log mean latency", "100% Macro F1 · 125 real cases", "84% Top-1 / 100% Top-3"],
+        ? ["~0.018 ms media · 0.062 ms máx (sage-eval.md)", "100% Macro F1 · puerta 125 sintéticos", "84% Top-1 histórico (informativo)"]
+        : ["~0.018 ms mean · 0.062 ms max (sage-eval.md)", "100% Macro F1 · 125-case synthetic gate", "84% historical Top-1 (informative)"],
     },
     {
       id: "aduana",
@@ -62,8 +62,8 @@ export default function MimCaseStudyPage() {
       glowColor: "rgba(16, 185, 129, 0.35)",
       borderColor: "hover:border-emerald-500/40",
       description: isEs
-        ? "Identidad criptográfica SHA-512 ≻ SHA-1. El mismo JAR servido por Modrinth y CurseForge con distinto nombre se desduplica; el mismo nombre con distinto hash nunca se colapsa. Caché indexada por mtime + size: 8.0×–8.5× en escaneos de 1k a 25k archivos."
-        : "Cryptographic identity SHA-512 ≻ SHA-1. The same JAR served by Modrinth and CurseForge under different names is deduplicated; matching names with different hashes never collapse. Cache keyed on mtime + size: 8.0×–8.5× speedup from 1k to 25k files.",
+        ? "Identidad criptográfica SHA-512 ≻ SHA-1. El mismo JAR servido por Modrinth y CurseForge con distinto nombre se desduplica; el mismo nombre con distinto hash nunca se colapsa. Caché indexada por mtime + size: ~7.7×–8.5× en benchmarks documentados (aduana.md / README)."
+        : "Cryptographic identity SHA-512 ≻ SHA-1. The same JAR served by Modrinth and CurseForge under different names is deduplicated; matching names with different hashes never collapse. Cache keyed on mtime + size: ~7.7×–8.5× in documented benchmarks (aduana.md / README).",
       highlights: isEs
         ? ["SHA-1 2.083 MB/s · SHA-512 940 MB/s", "Hit rate de caché 99.4%", "Fast-path O(1) por nombre + hash"]
         : ["SHA-1 2,083 MB/s · SHA-512 940 MB/s", "99.4% cache hit rate", "O(1) name + hash fast-path"],
@@ -113,7 +113,9 @@ export default function MimCaseStudyPage() {
     {
       value: "100%",
       label: "Macro F1-Score",
-      detail: "SAGE canonical crash corpus",
+      detail: isEs
+        ? "Puerta SAGE-03 · corpus de regresión sintético"
+        : "SAGE-03 gate · synthetic regression corpus",
       progress: 100,
     },
     {
@@ -141,10 +143,55 @@ export default function MimCaseStudyPage() {
       progress: 96,
     },
     {
-      value: "0.06 ms",
-      label: isEs ? "Latencia Media de Inferencia" : "Mean Inference Latency",
-      detail: isEs ? "Por reporte de crash analizado" : "Per crash log evaluation",
+      value: "0.018 ms",
+      label: isEs ? "Latencia Media Local SAGE" : "SAGE Mean Local Latency",
+      detail: isEs ? "max 0.062 ms · docs/engines/sage-eval.md" : "max 0.062 ms · docs/engines/sage-eval.md",
       progress: 98,
+    },
+  ]
+
+  const architectureDecisions = [
+    {
+      id: "adr-001",
+      title: "ADR-001 · Deterministic diagnosis vs LLM",
+      rationale: isEs
+        ? "SAGE clasifica crashes con heurísticas locales; el LLM solo explica JSON verificado (ADR-001)."
+        : "SAGE classifies crashes with local heuristics; the LLM only explains verified JSON (ADR-001).",
+    },
+    {
+      id: "adr-002",
+      title: "ADR-002 · Content-addressed caching",
+      rationale: isEs
+        ? "Aduana usa SHA-512 como identidad primaria para deduplicar sin colapsar nombres distintos (ADR-002)."
+        : "Aduana uses SHA-512 as primary identity to dedupe without collapsing different names (ADR-002).",
+    },
+    {
+      id: "adr-003",
+      title: "ADR-003 · Offline-first synchronization",
+      rationale: isEs
+        ? "FOMO persiste en IndexedDB, replay FIFO y LWW antes de reconciliar con PostgreSQL + RLS (ADR-003)."
+        : "FOMO persists in IndexedDB, FIFO replay, and LWW before reconciling with PostgreSQL + RLS (ADR-003).",
+    },
+    {
+      id: "adr-006",
+      title: "ADR-006 · Typed event bus",
+      rationale: isEs
+        ? "Motores publican por `MimEventMap`; fronteras de importación verificadas con `lint:architecture` (ADR-006)."
+        : "Engines publish through `MimEventMap`; import boundaries checked with `lint:architecture` (ADR-006).",
+    },
+    {
+      id: "adr-007",
+      title: "ADR-007 · MIM-Bot model gateway",
+      rationale: isEs
+        ? "BYOK Gemini/OpenRouter con ruteo por intención y fallback local en cuota (ADR-007)."
+        : "BYOK Gemini/OpenRouter with intent routing and local fallback on quota errors (ADR-007).",
+    },
+    {
+      id: "adr-008",
+      title: "ADR-008 · Server Manager surface",
+      rationale: isEs
+        ? "Server Manager vive en Desktop `/servers`; diagnóstico SFTP/RCON sin prometer hosting completo (ADR-008)."
+        : "Server Manager lives on Desktop `/servers`; SFTP/RCON diagnostics without promising full hosting (ADR-008).",
     },
   ]
 
@@ -329,8 +376,8 @@ export default function MimCaseStudyPage() {
             </p>
             <p className="text-sm text-neutral-300 leading-relaxed mt-2.5">
               {isEs
-                ? "Único desarrollador activo: ~85k LOC, 8 ADRs, fronteras de arquitectura en CI y suites headless. Diseño Desktop (Electron 42) y Hub (Next.js 16), motores de dominio, gateway multi-proveedor de MIM-Bot (Gemini / OpenRouter) y políticas RLS reales en PostgreSQL."
-                : "Sole active developer: ~85k LOC, 8 ADRs, architecture boundaries in CI, and headless test suites. I own Desktop (Electron 42) and Hub (Next.js 16), the domain engines, MIM-Bot’s multi-provider gateway (Gemini / OpenRouter), and real PostgreSQL RLS policies."}
+                ? "Único desarrollador activo: monorepo npm con 8 ADRs, `lint:architecture` / `lint:api-guard` en CI y suites headless. Diseño Desktop (Electron 42) y Hub (Next.js 16 en `apps/hub`), motores de dominio, gateway MIM-Bot (Gemini / OpenRouter) y políticas RLS documentadas en PostgreSQL."
+                : "Sole active developer: npm monorepo with 8 ADRs, `lint:architecture` / `lint:api-guard` in CI, and headless test suites. I own Desktop (Electron 42) and Hub (Next.js 16 in `apps/hub`), the domain engines, MIM-Bot’s gateway (Gemini / OpenRouter), and documented PostgreSQL RLS policies."}
             </p>
           </div>
           <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] hover:border-white/[0.16] transition-colors flex flex-col justify-between">
@@ -341,7 +388,7 @@ export default function MimCaseStudyPage() {
               <div className="flex items-center gap-2 mt-2.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <p className="text-sm text-white font-medium">
-                  {isEs ? "Beta activa · v11.4.8" : "Active beta · v11.4.8"}
+                  {isEs ? "Beta activa · v13.0.9" : "Active beta · v13.0.9"}
                 </p>
               </div>
             </div>
@@ -470,8 +517,8 @@ export default function MimCaseStudyPage() {
             </p>
             <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed mt-2">
               {isEs
-                ? "SAGE diagnostica en 0.06 ms con heurísticas locales. El LLM solo traduce un reporte JSON ya verificado: si el modelo falla, el veredicto técnico sigue disponible."
-                : "SAGE diagnoses in 0.06 ms with local heuristics. The LLM only translates an already-verified JSON report: if the model fails, the technical verdict is still there."}
+                ? "SAGE corre heurísticas locales en ~0.018 ms de media (máx. 0.062 ms según sage-eval.md). El LLM solo traduce un reporte JSON ya verificado: si el modelo falla, el veredicto técnico sigue disponible."
+                : "SAGE runs local heuristics at ~0.018 ms mean latency (0.062 ms max per sage-eval.md). The LLM only translates an already-verified JSON report: if the model fails, the technical verdict is still there."}
             </p>
           </div>
         </motion.section>
@@ -537,6 +584,167 @@ export default function MimCaseStudyPage() {
                 ? "Los siete motores se comunican solo por eventos (`MimEventMap`). Ninguno importa a otro: si NBT Rescue ve un archivo dañado o Aduana un hash inesperado, el fallo queda aislado. Hub endurece el perímetro con middleware (HSTS, CSP) y `withApiGuard` (rate limit + Zod) en las rutas públicas. Desktop persiste claves BYOK con Electron `safeStorage`."
                 : "All seven engines communicate only through events (`MimEventMap`). None import another: if NBT Rescue sees a damaged file or Aduana an unexpected hash, the failure stays isolated. Hub hardens the perimeter with middleware (HSTS, CSP) and `withApiGuard` (rate limit + Zod) on public routes. Desktop persists BYOK keys with Electron `safeStorage`."}
             </p>
+
+            {/* Repo-aligned topology (mirrors README structure) */}
+            <div className={styles.archFlow} aria-label={isEs ? "Diagrama de capas" : "Layer diagram"}>
+              <div className={styles.archFlowRow}>
+                <motion.div className={styles.archFlowNode} whileHover={{ scale: 1.02 }}>
+                  <p className={styles.archFlowTitle}>apps/desktop</p>
+                  <p className={styles.archFlowSub}>Electron 42 · sandbox</p>
+                </motion.div>
+                <motion.div className={styles.archFlowNode} whileHover={{ scale: 1.02 }}>
+                  <p className={styles.archFlowTitle}>apps/hub</p>
+                  <p className={styles.archFlowSub}>Next.js 16 PWA · Vercel</p>
+                </motion.div>
+              </div>
+              <div className={styles.archFlowArrow} aria-hidden="true">↓</div>
+              <motion.div className={`${styles.archBus} ${styles.archFlowBus}`} whileHover={{ scale: 1.01 }}>
+                <p className={`${fira.className} text-[11px] text-indigo-200 font-mono uppercase tracking-wider font-semibold`}>
+                  lib/events · MimEventMap + eventBus
+                </p>
+                <p className="text-xs text-indigo-100/90 mt-1.5 leading-relaxed">
+                  {isEs
+                    ? "Contrato tipado (`lib/events/map.ts`) + observadores aislados"
+                    : "Typed contract (`lib/events/map.ts`) + fault-isolated observers"}
+                </p>
+              </motion.div>
+              <div className={styles.archFlowArrow} aria-hidden="true">↓</div>
+              <div className={styles.archFlowEngineGrid}>
+                {["SAGE", "Aduana", "FOMO", "Security", "NBT", "Modpack", "Core"].map((name) => (
+                  <span key={name} className={styles.archFlowChip}>
+                    {name}
+                  </span>
+                ))}
+              </div>
+              <div className={styles.archFlowArrow} aria-hidden="true">↓</div>
+              <div className={styles.archFlowRow}>
+                <span className={styles.archFlowChipWide}>IndexedDB · SmartCache</span>
+                <span className={styles.archFlowChipWide}>CAS · lib/fomo/aduana</span>
+                <span className={styles.archFlowChipWide}>PostgreSQL · RLS</span>
+              </div>
+            </div>
+
+            <details className={styles.mermaidDetails}>
+              <summary className={styles.mermaidSummary}>
+                {isEs ? "Fuente Mermaid (equivalente al repo)" : "Mermaid source (repo-equivalent)"}
+              </summary>
+              <pre className={styles.mermaidPre}>{`flowchart TB
+  subgraph clients["Presentation"]
+    DT["apps/desktop · Electron"]
+    HUB["apps/hub · Next.js PWA"]
+  end
+  BUS["lib/events · MimEventMap / eventBus"]
+  subgraph engines["Domain engines"]
+    SAGE["SAGE"]
+    ADU["Aduana CAS"]
+    FOMO["FOMO sync"]
+    SEC["Security bytecode"]
+    NBT["NBT Rescue"]
+    MP["Modpack"]
+    CORE["MIM Core"]
+  end
+  subgraph persist["Persistence"]
+    IDB["IndexedDB"]
+    CAS["Content-addressed store"]
+    PG["PostgreSQL + RLS"]
+  end
+  DT --> BUS
+  HUB --> BUS
+  BUS --> engines
+  engines --> persist`}</pre>
+            </details>
+
+            <div className="space-y-3 pt-2">
+              <p className={`${fira.className} text-[11px] uppercase tracking-wider text-indigo-400 font-medium`}>
+                {isEs ? "Decisiones técnicas (ADRs)" : "Technical decisions (ADRs)"}
+              </p>
+              <ul className="space-y-2.5">
+                {architectureDecisions.map((item) => (
+                  <li
+                    key={item.id}
+                    className="text-xs sm:text-sm text-neutral-300 leading-relaxed p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]"
+                  >
+                    <p className="font-medium text-white text-sm">{item.title}</p>
+                    <p className="text-neutral-400 mt-1">{item.rationale}</p>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="https://github.com/Ian9Franco/MIM/tree/main/docs/adr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs text-indigo-300 hover:text-indigo-200 transition-colors font-medium"
+              >
+                <span>{isEs ? "Ver los 8 ADR en GitHub" : "Read all 8 ADRs on GitHub"}</span>
+                <span>↗</span>
+              </a>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <motion.div
+                className={styles.codeExample}
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+              >
+                <p className={styles.codeExampleLabel}>lib/events/map.ts</p>
+                <pre className={styles.codeExamplePre}>{`import type { MimEventMap as CoreMimEventMap } from "./taxonomy";
+import type { ServerEventMap } from "./server";
+
+export type MimEventMap = CoreMimEventMap & ServerEventMap;`}</pre>
+                <p className="text-[11px] text-neutral-500 mt-2 leading-snug">
+                  {isEs
+                    ? "El bus unifica taxonomía core + eventos de servidor sin un solo archivo monolítico."
+                    : "The bus composes core taxonomy + server events without a monolithic map file."}
+                </p>
+              </motion.div>
+              <motion.div
+                className={styles.codeExample}
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.05 }}
+              >
+                <p className={styles.codeExampleLabel}>Hub API guard pattern</p>
+                <pre className={styles.codeExamplePre}>{`// lib/apiGuard.ts — Zod + sliding-window rate limit
+export interface ApiGuardConfig {
+  rateLimit?: { windowMs?: number; maxRequests?: number };
+  querySchema?: z.ZodTypeAny;
+  bodySchema?: z.ZodTypeAny;
+}`}</pre>
+                <p className="text-[11px] text-neutral-500 mt-2 leading-snug">
+                  {isEs
+                    ? "CI falla rutas públicas sin `withApiGuard` (`lint:api-guard`)."
+                    : "CI fails public routes missing `withApiGuard` (`lint:api-guard`)."}
+                </p>
+              </motion.div>
+            </div>
+
+            <div
+              id="limitations"
+              className="p-5 sm:p-6 rounded-xl border border-amber-500/25 bg-amber-950/20 space-y-3"
+            >
+              <p className={`${fira.className} text-[11px] uppercase tracking-wider text-amber-300/90 font-medium`}>
+                {isEs ? "Limitaciones y próximos pasos" : "Limitations & next steps"}
+              </p>
+              <ul className="text-xs sm:text-sm text-neutral-300 space-y-2 list-disc pl-4 leading-relaxed">
+                <li>
+                  {isEs
+                    ? "SAGE: 100% Macro F1 aplica al corpus de regresión sintético (`crash-corpus-regression.json`); el holdout real en `crash-corpus.json` es mínimo (1 caso en sage-eval.md) — no prueba generalización amplia."
+                    : "SAGE: 100% Macro F1 applies to the synthetic regression corpus (`crash-corpus-regression.json`); the real holdout in `crash-corpus.json` is tiny (1 case in sage-eval.md) — not broad generalization proof."}
+                </li>
+                <li>
+                  {isEs
+                    ? "Server Manager: SFTP, logs remotos y RCON en Desktop; hosting externo y deploy de mods de cliente siguen abiertos (ADR-008 / README)."
+                    : "Server Manager: SFTP, remote logs, and RCON on Desktop; external hosting and client-mod deploy remain open (ADR-008 / README)."}
+                </li>
+                <li>
+                  {isEs
+                    ? "Beta activa: un solo desarrollador; cobertura y benchmarks citados provienen de scripts y docs del repo, no de métricas de usuarios en producción."
+                    : "Active beta: solo developer; cited coverage and benchmarks come from repo scripts and docs, not production user metrics."}
+                </li>
+              </ul>
+            </div>
           </div>
         </motion.section>
 
@@ -598,10 +806,10 @@ export default function MimCaseStudyPage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <p className="text-xs text-neutral-400 italic">
+            <p className="text-xs text-neutral-400 italic max-w-3xl">
               {isEs
-                ? "* Mediciones empíricas en suites headless. Cobertura V8 reportada ~91%. Logs no canónicos degradan a UNKNOWN_RUNTIME."
-                : "* Empirical measurements from headless suites. Reported V8 coverage ~91%. Non-canonical logs degrade to UNKNOWN_RUNTIME."}
+                ? "* SAGE F1 según puerta SAGE-03 sobre corpus de regresión sintético (ver sage-eval.md). Otras métricas desde README / scripts de benchmark. Cobertura V8 ~91% en badge CI. Logs no canónicos → UNKNOWN_RUNTIME."
+                : "* SAGE F1 per SAGE-03 gate on the synthetic regression corpus (see sage-eval.md). Other metrics from README / benchmark scripts. V8 coverage ~91% per CI badge. Non-canonical logs → UNKNOWN_RUNTIME."}
             </p>
             <div className="flex flex-wrap gap-4 text-xs font-medium">
               <a
