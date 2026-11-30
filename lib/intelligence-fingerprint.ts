@@ -215,7 +215,7 @@ export async function collectVisitorFingerprint(): Promise<VisitorFingerprint | 
   const clientMeta = getCachedClientForFingerprint()
   const payload = {
     components_hash,
-    client: clientMeta,
+    client: clientMeta ?? {},
   }
   const hash = await sha256Hex(stableStringify(payload))
 

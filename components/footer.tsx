@@ -117,6 +117,7 @@ export function Footer() {
 
         {/* Credits */}
         <motion.p
+          lang={language}
           className="text-xs text-muted-foreground text-left mt-6 max-w-prose leading-relaxed"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

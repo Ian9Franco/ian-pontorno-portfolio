@@ -143,7 +143,7 @@ Runs in `requestIdleCallback` after the first `page_view`, capped at ~150ms, onc
 - **audio** — `OfflineAudioContext` oscillator render sum  
 - **fonts** — availability among ~30 common families via `measureText`
 
-Overall **`hash`** = SHA-256 of stable JSON of `{ components_hash, client }` where `client` is the cached first-session metadata **excluding** `viewport` and `online`.
+Overall **`hash`** = SHA-256 of stable JSON of `{ components_hash, client }` where `client` includes only **stable** session metadata: `platform`, `languages`, `timezone`, `screen` (`w`, `h`, `dpr`, `color_depth`), `hardware` (`cores`, `memory`, `touch_points`). Volatile fields (`connection`, `online`, `viewport`, avail sizes, `prefers`, `ua_data` version lists, etc.) are excluded so the hash is stable across sessions in the same browser.
 
 ### On-site disclosure
 
@@ -159,7 +159,7 @@ No-JS bots and AI crawlers are not covered by the client tracker. **Next.js midd
 
 **Humans are never reported here** (only bot UA matches). The POST is scheduled with `event.waitUntil(fetch(…))`, ~1s timeout, errors swallowed. Outbound header: `x-intelligence-server: 1`.
 
-`visitor_id` and `session_id` are the same daily-stable SHA-256 of `ua + x-forwarded-for + UTC date` (raw IP is not sent).
+`visitor_id` and `session_id` are the same daily-stable SHA-256 hex of `ua + first client IP + UTC date` (first hop from `x-forwarded-for`, else `x-real-ip`, else `x-vercel-forwarded-for`). Raw IP is **not** in the JSON; when the endpoint URL is HTTPS, middleware sends header **`x-intelligence-client-ip`** for Copenhagen to HMAC (never store raw).
 
 #### Middleware `page_view` props (in addition to standard envelope)
 

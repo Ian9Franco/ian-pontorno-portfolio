@@ -95,8 +95,25 @@ async function sha256Hex(input: string): Promise<string> {
     .join("")
 }
 
-async function botStableId(ua: string, xff: string): Promise<string> {
-  return sha256Hex(`${ua}\x1e${xff}\x1e${utcDayKey()}`)
+/** First client IP from proxy headers (never included in JSON body). */
+export function resolveFirstClientIp(request: NextRequest): string {
+  const xff = request.headers.get("x-forwarded-for")
+  if (xff) {
+    const first = xff.split(",")[0]?.trim()
+    if (first) return first
+  }
+  const realIp = request.headers.get("x-real-ip")?.trim()
+  if (realIp) return realIp
+  const vercelForwarded = request.headers.get("x-vercel-forwarded-for")
+  if (vercelForwarded) {
+    const first = vercelForwarded.split(",")[0]?.trim()
+    if (first) return first
+  }
+  return ""
+}
+
+export async function botStableId(ua: string, clientIp: string): Promise<string> {
+  return sha256Hex(`${ua}\x1e${clientIp}\x1e${utcDayKey()}`)
 }
 
 function parseUtm(search: string): {
@@ -139,8 +156,8 @@ export async function postBotPageView(request: NextRequest): Promise<void> {
   if (!endpoint) return
 
   const ua = request.headers.get("user-agent") ?? ""
-  const xff = request.headers.get("x-forwarded-for") ?? ""
-  const stableId = await botStableId(ua, xff)
+  const clientIp = resolveFirstClientIp(request)
+  const stableId = await botStableId(ua, clientIp)
 
   const pathname = request.nextUrl.pathname
   const search = request.nextUrl.search
@@ -178,13 +195,18 @@ export async function postBotPageView(request: NextRequest): Promise<void> {
   const controller = new AbortController()
   const timeoutId = setTimeout(() => controller.abort(), POST_TIMEOUT_MS)
 
+  const headers: Record<string, string> = {
+    "Content-Type": "text/plain;charset=UTF-8",
+    "x-intelligence-server": "1",
+  }
+  if (clientIp && endpoint.startsWith("https://")) {
+    headers["x-intelligence-client-ip"] = clientIp
+  }
+
   try {
     await fetch(endpoint, {
       method: "POST",
-      headers: {
-        "Content-Type": "text/plain;charset=UTF-8",
-        "x-intelligence-server": "1",
-      },
+      headers,
       body: JSON.stringify(payload),
       signal: controller.signal,
     })

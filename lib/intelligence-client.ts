@@ -162,20 +162,23 @@ export function markClientSnapshotSent(snapshot: ClientSnapshot): void {
   }
 }
 
-/** Subset of client fields included in the overall fingerprint hash (excludes viewport, online). */
+/** Stable client fields for the overall fingerprint hash (excludes volatile network/viewport/online data). */
 export function clientForFingerprintHash(snapshot: ClientSnapshot): Record<string, unknown> {
   return {
-    ua_data: snapshot.ua_data,
     platform: snapshot.platform,
     languages: snapshot.languages,
     timezone: snapshot.timezone,
-    tz_offset: snapshot.tz_offset,
-    screen: snapshot.screen,
-    hardware: snapshot.hardware,
-    connection: snapshot.connection,
-    cookies_enabled: snapshot.cookies_enabled,
-    prefers: snapshot.prefers,
-    pdf_viewer: snapshot.pdf_viewer,
+    screen: {
+      w: snapshot.screen.w,
+      h: snapshot.screen.h,
+      dpr: snapshot.screen.dpr,
+      color_depth: snapshot.screen.color_depth,
+    },
+    hardware: {
+      cores: snapshot.hardware.cores,
+      memory: snapshot.hardware.memory,
+      touch_points: snapshot.hardware.touch_points,
+    },
   }
 }
 
