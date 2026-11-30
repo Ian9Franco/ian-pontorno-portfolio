@@ -44,21 +44,20 @@ const SESSION_KEY = "intelligence_session_id"
 const UTM_KEY = "intelligence_utm"
 const OPTOUT_KEY = "intelligence_optout"
 
-function readEnv(name: string): string | undefined {
-  const v = process.env[name]
-  return v && v.trim() !== "" ? v.trim() : undefined
+function trimEnv(value: string | undefined): string | undefined {
+  return value && value.trim() !== "" ? value.trim() : undefined
 }
 
 export function getIntelligenceEndpoint(): string | undefined {
-  return readEnv("NEXT_PUBLIC_INTELLIGENCE_URL")
+  return trimEnv(process.env.NEXT_PUBLIC_INTELLIGENCE_URL)
 }
 
 export function getIntelligenceSite(): string {
-  return readEnv("NEXT_PUBLIC_INTELLIGENCE_SITE") ?? "portfolio"
+  return trimEnv(process.env.NEXT_PUBLIC_INTELLIGENCE_SITE) ?? "portfolio"
 }
 
 export function isIntelligenceDebug(): boolean {
-  return readEnv("NEXT_PUBLIC_INTELLIGENCE_DEBUG") === "1"
+  return trimEnv(process.env.NEXT_PUBLIC_INTELLIGENCE_DEBUG) === "1"
 }
 
 function isBrowser(): boolean {
