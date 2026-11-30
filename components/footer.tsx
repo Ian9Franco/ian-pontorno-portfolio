@@ -4,6 +4,7 @@ import { motion } from "framer-motion"
 import { useLanguage } from "./language-context"
 import { dictionaries, contactLinks } from "@/data/dictionaries"
 import { AgentGreetingForm } from "./agent-greeting-form"
+import { openConsentPreferences } from "@/lib/analytics-consent"
 
 const socialLinks = [
   {
@@ -118,6 +119,7 @@ export function Footer() {
 
         {/* Credits */}
         <motion.p
+          id="footer-analytics-privacy"
           lang={language}
           className="text-xs text-muted-foreground text-left mt-6 max-w-prose leading-relaxed"
           initial={{ opacity: 0, y: 20 }}
@@ -125,7 +127,14 @@ export function Footer() {
           transition={{ duration: 0.6, delay: 0.15 }}
           viewport={{ once: true }}
         >
-          {t.footer.analyticsPrivacy}
+          {t.footer.analyticsPrivacy}{" "}
+          <button
+            type="button"
+            onClick={() => openConsentPreferences()}
+            className="underline decoration-muted-foreground/50 underline-offset-2 hover:text-foreground transition-colors"
+          >
+            {t.footer.privacyPreferences}
+          </button>
         </motion.p>
 
         <motion.section

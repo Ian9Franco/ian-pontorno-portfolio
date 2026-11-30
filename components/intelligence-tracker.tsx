@@ -22,6 +22,7 @@ import {
   markFingerprintSent,
 } from "@/lib/intelligence-client"
 import { collectVisitorFingerprint } from "@/lib/intelligence-fingerprint"
+import { shouldCollectClientMetadata } from "@/lib/track"
 
 const SCROLL_THRESHOLDS = [25, 50, 75, 100] as const
 const MIN_SECTION_VIEW_MS = 1000
@@ -150,6 +151,7 @@ export function IntelligenceTracker() {
   )
 
   const scheduleFingerprint = useCallback(() => {
+    if (!shouldCollectClientMetadata()) return
     if (isFingerprintSentInSession()) return
 
     const run = () => {
@@ -178,6 +180,16 @@ export function IntelligenceTracker() {
   }, [])
 
   useEffect(() => {
+    const onConsentChanged = () => {
+      if (!shouldCollectClientMetadata()) return
+      if (!firstPageViewCaptureRef.current) return
+      scheduleFingerprint()
+    }
+    window.addEventListener("analytics-consent-changed", onConsentChanged)
+    return () => window.removeEventListener("analytics-consent-changed", onConsentChanged)
+  }, [scheduleFingerprint])
+
+  useEffect(() => {
     const pageKey = `${pathname}?${searchKey}`
     if (lastPageKeyRef.current === pageKey) return
 
@@ -198,14 +210,16 @@ export function IntelligenceTracker() {
     if (isFirstPageViewInSession() && !firstPageViewCaptureRef.current) {
       firstPageViewCaptureRef.current = true
       void (async () => {
-        let client
-        try {
-          client = await collectClientSnapshot()
-        } catch {
-          client = null
-        }
-        if (client) {
-          markClientSnapshotSent(client)
+        let client: Awaited<ReturnType<typeof collectClientSnapshot>> | null = null
+        if (shouldCollectClientMetadata()) {
+          try {
+            client = await collectClientSnapshot()
+          } catch {
+            client = null
+          }
+          if (client) {
+            markClientSnapshotSent(client)
+          }
         }
         track("page_view", client ? { ...basePageViewProps, client } : basePageViewProps)
         scheduleFingerprint()

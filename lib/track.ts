@@ -3,6 +3,11 @@
  * Silent no-op when NEXT_PUBLIC_INTELLIGENCE_URL is unset.
  */
 
+import {
+  hasFullAnalyticsConsent,
+  isRestrictedAnalytics,
+} from "@/lib/analytics-consent"
+
 export type DeviceClass = "mobile" | "tablet" | "desktop"
 
 export type OutboundKind =
@@ -42,7 +47,6 @@ export type IntelligenceEvent = {
 const VISITOR_KEY = "intelligence_visitor_id"
 const SESSION_KEY = "intelligence_session_id"
 const UTM_KEY = "intelligence_utm"
-const OPTOUT_KEY = "intelligence_optout"
 
 function trimEnv(value: string | undefined): string | undefined {
   return value && value.trim() !== "" ? value.trim() : undefined
@@ -77,6 +81,7 @@ function randomId(): string {
 
 export function getVisitorId(): string {
   if (!isBrowser()) return ""
+  if (isRestrictedAnalytics()) return ""
   try {
     let id = localStorage.getItem(VISITOR_KEY)
     if (!id) {
@@ -91,6 +96,7 @@ export function getVisitorId(): string {
 
 export function getSessionId(): string {
   if (!isBrowser()) return ""
+  if (isRestrictedAnalytics()) return ""
   try {
     let id = sessionStorage.getItem(SESSION_KEY)
     if (!id) {
@@ -155,24 +161,13 @@ export function shouldSkipTracking(): boolean {
   const endpoint = getIntelligenceEndpoint()
   if (!endpoint) return true
 
-  try {
-    if (localStorage.getItem(OPTOUT_KEY) === "1") return true
-  } catch {
-    /* ignore */
-  }
-
-  const dnt =
-    navigator.doNotTrack === "1" ||
-    (typeof (window as Window & { doNotTrack?: string }).doNotTrack === "string" &&
-      (window as Window & { doNotTrack?: string }).doNotTrack === "1")
-  if (dnt) return true
-
-  const nav = navigator as Navigator & { globalPrivacyControl?: boolean }
-  if (nav.globalPrivacyControl === true) return true
-
   if (process.env.NODE_ENV === "development" && !isIntelligenceDebug()) return true
 
   return false
+}
+
+export function shouldCollectClientMetadata(): boolean {
+  return hasFullAnalyticsConsent()
 }
 
 export function getDeviceClass(): DeviceClass {
