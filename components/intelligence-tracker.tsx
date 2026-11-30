@@ -14,6 +14,14 @@ import {
   type EventEnvelopeOverride,
   type OutboundKind,
 } from "@/lib/track"
+import {
+  collectClientSnapshot,
+  isFirstPageViewInSession,
+  isFingerprintSentInSession,
+  markClientSnapshotSent,
+  markFingerprintSent,
+} from "@/lib/intelligence-client"
+import { collectVisitorFingerprint } from "@/lib/intelligence-fingerprint"
 
 const SCROLL_THRESHOLDS = [25, 50, 75, 100] as const
 const MIN_SECTION_VIEW_MS = 1000
@@ -75,6 +83,7 @@ export function IntelligenceTracker() {
   const sectionMsRef = useRef<Record<string, number>>({})
   const engagementFlushedRef = useRef(false)
   const pageEnvelopeRef = useRef<EventEnvelopeOverride | null>(null)
+  const firstPageViewCaptureRef = useRef(false)
 
   /** Add elapsed time since lastTick while the document was visible (force on hide/route flush). */
   const accumulateVisibleDelta = useCallback((force = false) => {
@@ -140,6 +149,30 @@ export function IntelligenceTracker() {
     [flushDwellMetrics, sendEngagement],
   )
 
+  const scheduleFingerprint = useCallback(() => {
+    if (isFingerprintSentInSession()) return
+
+    const run = () => {
+      void (async () => {
+        try {
+          if (isFingerprintSentInSession()) return
+          const fingerprint = await collectVisitorFingerprint()
+          if (!fingerprint) return
+          markFingerprintSent()
+          track("visitor_fingerprint", { fingerprint })
+        } catch {
+          /* ignore */
+        }
+      })()
+    }
+
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(run, { timeout: 3000 })
+    } else {
+      window.setTimeout(run, 1)
+    }
+  }, [])
+
   useEffect(() => {
     captureAndPersistUtm()
   }, [])
@@ -156,11 +189,30 @@ export function IntelligenceTracker() {
     lastPageKeyRef.current = pageKey
     resetPageMetrics()
 
-    track("page_view", {
+    const basePageViewProps = {
       path: pathname,
       search: searchKey || null,
       webdriver: typeof navigator !== "undefined" && navigator.webdriver === true,
-    })
+    }
+
+    if (isFirstPageViewInSession() && !firstPageViewCaptureRef.current) {
+      firstPageViewCaptureRef.current = true
+      void (async () => {
+        let client
+        try {
+          client = await collectClientSnapshot()
+        } catch {
+          client = null
+        }
+        if (client) {
+          markClientSnapshotSent(client)
+        }
+        track("page_view", client ? { ...basePageViewProps, client } : basePageViewProps)
+        scheduleFingerprint()
+      })()
+    } else {
+      track("page_view", basePageViewProps)
+    }
 
     const { type, slug } = slugFromPath(pathname)
     if (type === "certificate" && slug) {
@@ -170,7 +222,7 @@ export function IntelligenceTracker() {
     }
 
     pageEnvelopeRef.current = pageEnvelope(pathname, searchKey)
-  }, [pathname, searchKey, resetPageMetrics, flushBeforeRouteChange])
+  }, [pathname, searchKey, resetPageMetrics, flushBeforeRouteChange, scheduleFingerprint])
 
   useEffect(() => {
     const onScroll = () => {

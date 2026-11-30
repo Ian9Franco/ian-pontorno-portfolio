@@ -61,6 +61,7 @@ export type Dictionary = {
         title: string
         rights: string
         madeBy: string
+        analyticsPrivacy: string
     }
     projects: Project[]
     activitiesList: Activity[]
@@ -97,7 +98,9 @@ const en: Dictionary = {
     footer: {
         title: "elsewhere",
         rights: "All rights reserved.",
-        madeBy: "Made by"
+        madeBy: "Made by",
+        analyticsPrivacy:
+            "This site records anonymous browsing and device data for first-party analytics.",
     },
     projects: [
         {
@@ -345,7 +348,9 @@ const es: Dictionary = {
     footer: {
         title: "otros canales",
         rights: "Todos los derechos reservados.",
-        madeBy: "Hecho por"
+        madeBy: "Hecho por",
+        analyticsPrivacy:
+            "Este sitio registra datos anónimos de navegación y del dispositivo para analítica propia.",
     },
     projects: [
         {

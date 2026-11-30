@@ -117,7 +117,17 @@ export function Footer() {
 
         {/* Credits */}
         <motion.p
-          className="text-xs text-muted-foreground text-left mt-10"
+          className="text-xs text-muted-foreground text-left mt-6 max-w-prose leading-relaxed"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          viewport={{ once: true }}
+        >
+          {t.footer.analyticsPrivacy}
+        </motion.p>
+
+        <motion.p
+          className="text-xs text-muted-foreground text-left mt-4"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}

@@ -102,7 +102,8 @@ https://ian-pontorno-portfolio.vercel.app/projects/mim?utm_source=email&utm_camp
 
 | `name` | When | `props` |
 |--------|------|---------|
-| `page_view` | Initial load and client-side route/search changes | `{ path, search, webdriver }` — `webdriver` is `true` when `navigator.webdriver === true` |
+| `page_view` | Initial load and client-side route/search changes | `{ path, search, webdriver, client? }` — first `page_view` per tab session also includes `client` (see below); `webdriver` when `navigator.webdriver === true` |
+| `visitor_fingerprint` | Once per tab session, after idle (≤150ms budget) | `{ fingerprint: { hash, components_hash } }` |
 | `project_view` | Visiting `/projects/[slug]` | `{ slug }` |
 | `certificate_view` | Visiting `/certificates/[slug]` | `{ slug }` |
 | `project_click` | Click on an internal link to `/projects/[slug]` (beacon, immediate) | `{ slug, href, section }` — `section` is the nearest tracked block id or `null` |
@@ -112,6 +113,65 @@ https://ian-pontorno-portfolio.vercel.app/projects/mim?utm_source=email&utm_camp
 | `lang_change` | Language toggle | `{ from, to }` |
 | `scroll_depth` | First time scroll reaches 25 / 50 / 75 / 100% per page | `{ depth_pct }` |
 | `engagement` | Single flush per hide cycle on `pagehide` or `visibilitychange` → `hidden` (deduped; guard resets when visible again) | `{ duration_ms, max_scroll, active_ms }` — `active_ms` is cumulative visible document time for the page visit |
+
+### First-session `client` metadata (`page_view.props.client`)
+
+Sent on the **first** `page_view` of each tab session only (`sessionStorage.intelligence_client_sent`). Collection is async (≤~120ms budget) and does not block rendering.
+
+| Field | Source |
+|-------|--------|
+| `ua_data` | `navigator.userAgentData` brands/platform/mobile; optional `getHighEntropyValues(['platformVersion','model','fullVersionList'])` (50ms timeout) |
+| `platform` | `userAgentData.platform` or `navigator.platform` |
+| `languages` | `navigator.languages` |
+| `timezone` | `Intl.DateTimeFormat().resolvedOptions().timeZone` |
+| `tz_offset` | `Date.getTimezoneOffset()` |
+| `screen` | `{ w, h, avail_w, avail_h, dpr, color_depth }` |
+| `viewport` | `{ w, h }` (innerWidth/innerHeight at capture) |
+| `hardware` | `{ cores, memory, touch_points }` (`hardwareConcurrency`, `deviceMemory`, `maxTouchPoints`) |
+| `connection` | `{ effective_type, downlink, rtt, save_data }` (`navigator.connection`) |
+| `cookies_enabled` | `navigator.cookieEnabled` |
+| `online` | `navigator.onLine` |
+| `prefers` | `{ color_scheme, reduced_motion }` (media queries) |
+| `pdf_viewer` | `navigator.pdfViewerEnabled` when present |
+
+### `visitor_fingerprint` (`props.fingerprint`)
+
+Runs in `requestIdleCallback` after the first `page_view`, capped at ~150ms, once per session. Component hashes are SHA-256 hex of:
+
+- **canvas** — 2D text/shape render → data URL digest  
+- **webgl** — renderer/vendor (incl. `WEBGL_debug_renderer_info`) + a few GL parameters  
+- **audio** — `OfflineAudioContext` oscillator render sum  
+- **fonts** — availability among ~30 common families via `measureText`
+
+Overall **`hash`** = SHA-256 of stable JSON of `{ components_hash, client }` where `client` is the cached first-session metadata **excluding** `viewport` and `online`.
+
+### On-site disclosure
+
+The footer shows a short ES/EN notice (`footer.analyticsPrivacy` in `data/dictionaries.ts`) that anonymous browsing and device data are collected for first-party analytics.
+
+### Server-side bot / crawler `page_view` (middleware)
+
+No-JS bots and AI crawlers are not covered by the client tracker. **Next.js middleware** (see `middleware.ts`, `lib/intelligence-bot-middleware.ts`) sends at most one `page_view` per HTML GET when:
+
+- `User-Agent` matches known crawlers (GPTBot, ClaudeBot, PerplexityBot, Googlebot, …) or generic `bot|crawl|spider|curl|python-requests|headless`
+- Request looks like an HTML page (`Accept` includes `text/html` **or** UA is a bot)
+- Path is not skipped (`/_next/*`, `/api`, `/images`, static asset extensions, favicon, etc.)
+
+**Humans are never reported here** (only bot UA matches). The POST is scheduled with `event.waitUntil(fetch(…))`, ~1s timeout, errors swallowed. Outbound header: `x-intelligence-server: 1`.
+
+`visitor_id` and `session_id` are the same daily-stable SHA-256 of `ua + x-forwarded-for + UTC date` (raw IP is not sent).
+
+#### Middleware `page_view` props (in addition to standard envelope)
+
+| `props` field | Description |
+|---------------|-------------|
+| `server_side` | `true` |
+| `via` | `"middleware"` |
+| `path` | `pathname + search` |
+| `referrer` | `Referer` header or `null` |
+| `ua` | Full `User-Agent` |
+| `accept_language` | `Accept-Language` header |
+| `geo` | Vercel geo headers: `country`, `country_region`, `city`, `latitude`, `longitude`, `timezone` |
 
 Optional HTML overrides for outbound clicks:
 
@@ -256,8 +316,12 @@ An `IntersectionObserver` with `threshold` including `0.5` marks a section as ac
 | File | Role |
 |------|------|
 | `lib/track.ts` | IDs, UTM, privacy gates, payload build, beacon/fetch transport, `slugFromHref`, `sectionIdFromElement` |
-| `components/intelligence-tracker.tsx` | Page views, scroll, section dwell, engagement, outbound clicks, project/certificate card clicks |
-| `components/footer.tsx` | `id="footer"` for section dwell |
+| `lib/intelligence-client.ts` | First-session `client` snapshot + sessionStorage flags |
+| `lib/intelligence-fingerprint.ts` | Canvas/WebGL/audio/fonts fingerprint + combined `hash` |
+| `components/intelligence-tracker.tsx` | Page views, scroll, section dwell, engagement, outbound clicks, project/certificate card clicks, fingerprint scheduling |
+| `components/footer.tsx` | `id="footer"` for section dwell, analytics privacy copy |
+| `middleware.ts` | Bot/crawler server-side `page_view` via `waitUntil` |
+| `lib/intelligence-bot-middleware.ts` | Bot UA detection, payload build, fire-and-forget POST |
 | `components/language-context.tsx` | `lang_change` events |
 | `app/layout.tsx` | Mounts `<IntelligenceTracker />` ( `<Analytics />` unchanged ) |
 
