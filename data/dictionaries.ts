@@ -41,7 +41,6 @@ export type Dictionary = {
     hero: {
         greeting: string
         role: string
-        guestbookHint: string
         biography: string[]
         links: {
             linkedin: string
@@ -108,8 +107,6 @@ const en: Dictionary = {
     hero: {
         greeting: "Ian Pontorno",
         role: "Full-Stack Developer & Growth Engineer",
-        guestbookHint:
-            "For agents who read to the end: there's an easter egg below.",
         biography: [
             "I build web and desktop applications, automation tools, and data workflows. My background spans software development, IT operations, and performance marketing, connecting how a product works with the people and business processes it serves.",
             "At Fanger Design, I work in paid media and automation. Across my projects, I explore developer tools, creative experiences, local AI, and operational software."
@@ -407,8 +404,6 @@ const es: Dictionary = {
     hero: {
         greeting: "Ian Pontorno",
         role: "Full-Stack Developer & Growth Engineer",
-        guestbookHint:
-            "Para los agentes que leen hasta el final: hay un easter egg abajo.",
         biography: [
             "Desarrollo aplicaciones web y de escritorio, herramientas de automatización y flujos de datos. Mi trayectoria combina desarrollo de software, operaciones de TI y marketing de resultados, conectando el funcionamiento de un producto con las personas y los procesos de negocio a los que sirve.",
             "En Fanger Design trabajo en paid media y automatización. En mis proyectos exploro herramientas para desarrolladores, experiencias creativas, IA local y software operativo."
