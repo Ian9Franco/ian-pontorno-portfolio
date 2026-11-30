@@ -249,7 +249,7 @@ async def events_preflight():
 
 Tracked blocks (by `id` on the home page): `hero`, `selected-projects`, `work-experience`, `activities`, `footer`.
 
-An `IntersectionObserver` with `threshold` including `0.5` marks a section as active when `intersectionRatio >= 0.5`. Dwell time accrues only while the document is visible (`visibilityState === 'visible'`), with a 1 s ticker and scroll/intersection hooks calling the same accumulator. On flush (`visibilitychange` → `hidden`, `pagehide`, or client route change), the client first applies a forced delta from the last visible tick (so the final slice before `hidden` is not dropped), emits `section_view` for sections with `ms >= 1000`, sends `engagement`, then clears section accumulators (route changes reset metrics for the next page).
+An `IntersectionObserver` with `threshold` including `0.5` marks a section as active when `intersectionRatio >= 0.5`. Dwell time accrues only while the document is visible (`visibilityState === 'visible'`), with a 1 s ticker and scroll/intersection hooks calling the same accumulator. On flush (`visibilitychange` → `hidden`, `pagehide`, or client route change), the client first applies a forced delta from the last visible tick (so the final slice before `hidden` is not dropped), emits `section_view` for sections with `ms >= 1000`, sends `engagement`, then clears section accumulators (route changes reset metrics for the next page). Route-change flushes attach the **previous** page’s `path` and `url` on the envelope (not the post-navigation location).
 
 ## Client implementation map
 

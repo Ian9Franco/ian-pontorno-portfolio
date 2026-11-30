@@ -199,14 +199,22 @@ function getViewport(): { w: number; h: number } {
   return { w: window.innerWidth, h: window.innerHeight }
 }
 
+export type EventEnvelopeOverride = {
+  path?: string
+  url?: string
+}
+
 export function buildEvent(
   name: string,
   props: Record<string, unknown> = {},
+  envelope?: EventEnvelopeOverride,
 ): IntelligenceEvent {
   const utm = getPersistedUtm()
   const path =
-    isBrowser() ? window.location.pathname + window.location.search : ""
-  const url = isBrowser() ? window.location.href : ""
+    envelope?.path ??
+    (isBrowser() ? window.location.pathname + window.location.search : "")
+  const url =
+    envelope?.url ?? (isBrowser() ? window.location.href : "")
 
   return {
     event_id: randomId(),
@@ -252,14 +260,18 @@ async function postEvent(payload: IntelligenceEvent): Promise<void> {
   }
 }
 
-export function track(name: string, props: Record<string, unknown> = {}): void {
+export function track(
+  name: string,
+  props: Record<string, unknown> = {},
+  envelope?: EventEnvelopeOverride,
+): void {
   if (shouldSkipTracking()) {
     if (isIntelligenceDebug() && getIntelligenceEndpoint()) {
       console.debug("[intelligence] skipped (privacy/dev)", name, props)
     }
     return
   }
-  const event = buildEvent(name, props)
+  const event = buildEvent(name, props, envelope)
   void postEvent(event)
 }
 

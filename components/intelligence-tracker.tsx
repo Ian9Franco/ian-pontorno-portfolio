@@ -11,6 +11,7 @@ import {
   sectionIdFromElement,
   captureAndPersistUtm,
   TRACKED_SECTION_IDS,
+  type EventEnvelopeOverride,
   type OutboundKind,
 } from "@/lib/track"
 
@@ -49,6 +50,15 @@ function isDocumentVisible(): boolean {
   return typeof document !== "undefined" && document.visibilityState === "visible"
 }
 
+function pageEnvelope(pathname: string, searchKey: string): EventEnvelopeOverride {
+  const path = pathname + (searchKey ? `?${searchKey}` : "")
+  const url =
+    typeof window !== "undefined"
+      ? `${window.location.origin}${path}${window.location.hash}`
+      : path
+  return { path, url }
+}
+
 export function IntelligenceTracker() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -64,6 +74,7 @@ export function IntelligenceTracker() {
   const visibleSectionsRef = useRef<Set<string>>(new Set())
   const sectionMsRef = useRef<Record<string, number>>({})
   const engagementFlushedRef = useRef(false)
+  const pageEnvelopeRef = useRef<EventEnvelopeOverride | null>(null)
 
   /** Add elapsed time since lastTick while the document was visible (force on hide/route flush). */
   const accumulateVisibleDelta = useCallback((force = false) => {
@@ -79,12 +90,12 @@ export function IntelligenceTracker() {
     }
   }, [])
 
-  const flushDwellMetrics = useCallback(() => {
+  const flushDwellMetrics = useCallback((envelope?: EventEnvelopeOverride) => {
     accumulateVisibleDelta(true)
     for (const section of TRACKED_SECTION_IDS) {
       const ms = sectionMsRef.current[section] ?? 0
       if (ms >= MIN_SECTION_VIEW_MS) {
-        track("section_view", { section, ms })
+        track("section_view", { section, ms }, envelope)
       }
     }
     sectionMsRef.current = {}
@@ -101,12 +112,16 @@ export function IntelligenceTracker() {
     engagementFlushedRef.current = false
   }, [])
 
-  const sendEngagement = useCallback(() => {
-    track("engagement", {
-      duration_ms: Date.now() - pageEnterRef.current,
-      max_scroll: maxScrollRef.current,
-      active_ms: activeMsRef.current,
-    })
+  const sendEngagement = useCallback((envelope?: EventEnvelopeOverride) => {
+    track(
+      "engagement",
+      {
+        duration_ms: Date.now() - pageEnterRef.current,
+        max_scroll: maxScrollRef.current,
+        active_ms: activeMsRef.current,
+      },
+      envelope,
+    )
   }, [])
 
   const flushOnPageHide = useCallback(() => {
@@ -117,10 +132,13 @@ export function IntelligenceTracker() {
     sendEngagement()
   }, [flushDwellMetrics, sendEngagement])
 
-  const flushBeforeRouteChange = useCallback(() => {
-    flushDwellMetrics()
-    sendEngagement()
-  }, [flushDwellMetrics, sendEngagement])
+  const flushBeforeRouteChange = useCallback(
+    (envelope: EventEnvelopeOverride) => {
+      flushDwellMetrics(envelope)
+      sendEngagement(envelope)
+    },
+    [flushDwellMetrics, sendEngagement],
+  )
 
   useEffect(() => {
     captureAndPersistUtm()
@@ -131,8 +149,8 @@ export function IntelligenceTracker() {
     if (lastPageKeyRef.current === pageKey) return
 
     const hadPreviousPage = lastPageKeyRef.current !== null
-    if (hadPreviousPage) {
-      flushBeforeRouteChange()
+    if (hadPreviousPage && pageEnvelopeRef.current) {
+      flushBeforeRouteChange(pageEnvelopeRef.current)
     }
 
     lastPageKeyRef.current = pageKey
@@ -150,6 +168,8 @@ export function IntelligenceTracker() {
     } else if (type === "project" && slug) {
       track("project_view", { slug })
     }
+
+    pageEnvelopeRef.current = pageEnvelope(pathname, searchKey)
   }, [pathname, searchKey, resetPageMetrics, flushBeforeRouteChange])
 
   useEffect(() => {
