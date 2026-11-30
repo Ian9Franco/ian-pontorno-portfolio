@@ -7,11 +7,15 @@ import {
   isExternalHref,
   classifyOutboundKind,
   slugFromPath,
+  slugFromHref,
+  sectionIdFromElement,
   captureAndPersistUtm,
+  TRACKED_SECTION_IDS,
   type OutboundKind,
 } from "@/lib/track"
 
 const SCROLL_THRESHOLDS = [25, 50, 75, 100] as const
+const MIN_SECTION_VIEW_MS = 1000
 
 function linkLabel(anchor: HTMLAnchorElement): string {
   const dataLabel = anchor.getAttribute("data-track-label")
@@ -40,6 +44,10 @@ function resolveOutboundKind(anchor: HTMLAnchorElement, href: string): OutboundK
   return classifyOutboundKind(href)
 }
 
+function isDocumentVisible(): boolean {
+  return typeof document !== "undefined" && document.visibilityState === "visible"
+}
+
 export function IntelligenceTracker() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -50,18 +58,62 @@ export function IntelligenceTracker() {
   const firedScrollRef = useRef<Set<number>>(new Set())
   const lastPageKeyRef = useRef<string | null>(null)
 
+  const activeMsRef = useRef(0)
+  const lastTimeSyncRef = useRef<number>(Date.now())
+  const visibleSectionsRef = useRef<Set<string>>(new Set())
+  const sectionMsRef = useRef<Record<string, number>>({})
+  const engagementFlushedRef = useRef(false)
+
+  const syncVisibleTime = useCallback(() => {
+    const now = Date.now()
+    const delta = now - lastTimeSyncRef.current
+    lastTimeSyncRef.current = now
+    if (!isDocumentVisible() || delta <= 0) return
+
+    activeMsRef.current += delta
+    for (const section of visibleSectionsRef.current) {
+      sectionMsRef.current[section] = (sectionMsRef.current[section] ?? 0) + delta
+    }
+  }, [])
+
   const resetPageMetrics = useCallback(() => {
     pageEnterRef.current = Date.now()
     maxScrollRef.current = 0
     firedScrollRef.current = new Set()
+    activeMsRef.current = 0
+    sectionMsRef.current = {}
+    visibleSectionsRef.current = new Set()
+    lastTimeSyncRef.current = Date.now()
+    engagementFlushedRef.current = false
   }, [])
 
   const sendEngagement = useCallback(() => {
     track("engagement", {
       duration_ms: Date.now() - pageEnterRef.current,
       max_scroll: maxScrollRef.current,
+      active_ms: activeMsRef.current,
     })
   }, [])
+
+  const flushSectionViews = useCallback(() => {
+    syncVisibleTime()
+    for (const section of TRACKED_SECTION_IDS) {
+      const ms = sectionMsRef.current[section] ?? 0
+      if (ms >= MIN_SECTION_VIEW_MS) {
+        track("section_view", { section, ms })
+      }
+    }
+    sectionMsRef.current = {}
+  }, [syncVisibleTime])
+
+  const flushOnPageHide = useCallback(() => {
+    if (engagementFlushedRef.current) return
+    engagementFlushedRef.current = true
+
+    syncVisibleTime()
+    flushSectionViews()
+    sendEngagement()
+  }, [flushSectionViews, sendEngagement, syncVisibleTime])
 
   useEffect(() => {
     captureAndPersistUtm()
@@ -76,6 +128,7 @@ export function IntelligenceTracker() {
     track("page_view", {
       path: pathname,
       search: searchKey || null,
+      webdriver: typeof navigator !== "undefined" && navigator.webdriver === true,
     })
 
     const { type, slug } = slugFromPath(pathname)
@@ -115,6 +168,17 @@ export function IntelligenceTracker() {
       if (!anchor) return
 
       const href = anchor.getAttribute("href") ?? ""
+
+      const { type: internalType, slug: internalSlug } = slugFromHref(href)
+      if (internalType && internalSlug) {
+        const section = sectionIdFromElement(anchor)
+        if (internalType === "project") {
+          track("project_click", { slug: internalSlug, href, section })
+        } else {
+          track("certificate_click", { slug: internalSlug, href, section })
+        }
+      }
+
       const forceTrack = anchor.hasAttribute("data-track")
       if (!forceTrack && !isExternalHref(href)) return
 
@@ -139,9 +203,40 @@ export function IntelligenceTracker() {
   }, [pathname])
 
   useEffect(() => {
-    const onPageHide = () => sendEngagement()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        syncVisibleTime()
+        for (const entry of entries) {
+          const id = entry.target.id
+          if (!(TRACKED_SECTION_IDS as readonly string[]).includes(id)) continue
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            visibleSectionsRef.current.add(id)
+          } else {
+            visibleSectionsRef.current.delete(id)
+          }
+        }
+      },
+      { threshold: [0, 0.5, 1] },
+    )
+
+    for (const id of TRACKED_SECTION_IDS) {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    }
+
+    return () => observer.disconnect()
+  }, [pathname, syncVisibleTime])
+
+  useEffect(() => {
+    const onPageHide = () => flushOnPageHide()
+
     const onVisibility = () => {
-      if (document.visibilityState === "hidden") sendEngagement()
+      if (document.visibilityState === "hidden") {
+        flushOnPageHide()
+      } else {
+        engagementFlushedRef.current = false
+        lastTimeSyncRef.current = Date.now()
+      }
     }
 
     window.addEventListener("pagehide", onPageHide)
@@ -150,7 +245,7 @@ export function IntelligenceTracker() {
       window.removeEventListener("pagehide", onPageHide)
       document.removeEventListener("visibilitychange", onVisibility)
     }
-  }, [pathname, searchKey, sendEngagement])
+  }, [pathname, searchKey, flushOnPageHide])
 
   return null
 }

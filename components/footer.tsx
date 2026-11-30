@@ -69,7 +69,7 @@ export function Footer() {
   const t = dictionaries[language]
 
   return (
-    <footer className="py-10 px-6">
+    <footer id="footer" className="py-10 px-6">
       <div className="max-w-2xl mx-auto">
         {/* Title */}
         <motion.h2

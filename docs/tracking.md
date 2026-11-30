@@ -102,13 +102,16 @@ https://ian-pontorno-portfolio.vercel.app/projects/mim?utm_source=email&utm_camp
 
 | `name` | When | `props` |
 |--------|------|---------|
-| `page_view` | Initial load and client-side route/search changes | `{ path, search }` |
+| `page_view` | Initial load and client-side route/search changes | `{ path, search, webdriver }` — `webdriver` is `true` when `navigator.webdriver === true` |
 | `project_view` | Visiting `/projects/[slug]` | `{ slug }` |
 | `certificate_view` | Visiting `/certificates/[slug]` | `{ slug }` |
+| `project_click` | Click on an internal link to `/projects/[slug]` (beacon, immediate) | `{ slug, href, section }` — `section` is the nearest tracked block id or `null` |
+| `certificate_click` | Click on an internal link to `/certificates/[slug]` (beacon, immediate) | `{ slug, href, section }` |
+| `section_view` | Tab hidden or `pagehide` (one batch per hide) | `{ section, ms }` — dwell time while the block was ≥50% visible and the document was visible; only sections with `ms >= 1000` |
 | `outbound_click` | Delegated click on external links (`<a href>` off-origin, `mailto:`, `tel:`) | `{ href, label, kind, context? }` — `kind`: `github` \| `linkedin` \| `instagram` \| `demo` \| `credential` \| `mailto` \| `other`; `context` is project/certificate slug when on those pages |
 | `lang_change` | Language toggle | `{ from, to }` |
 | `scroll_depth` | First time scroll reaches 25 / 50 / 75 / 100% per page | `{ depth_pct }` |
-| `engagement` | `pagehide` or `visibilitychange` → `hidden` | `{ duration_ms, max_scroll }` |
+| `engagement` | Single flush per hide cycle on `pagehide` or `visibilitychange` → `hidden` (deduped; guard resets when visible again) | `{ duration_ms, max_scroll, active_ms }` — `active_ms` is cumulative visible document time for the page visit |
 
 Optional HTML overrides for outbound clicks:
 
@@ -242,12 +245,19 @@ async def events_preflight():
 4. In the Vercel project, set `NEXT_PUBLIC_INTELLIGENCE_URL` to that URL (include path).
 5. Redeploy the portfolio so the client picks up the env var.
 
+### Section dwell (`section_view`)
+
+Tracked blocks (by `id` on the home page): `hero`, `selected-projects`, `work-experience`, `activities`, `footer`.
+
+An `IntersectionObserver` with `threshold` including `0.5` marks a section as active when `intersectionRatio >= 0.5`. Dwell time accrues only while the document is visible (`visibilityState === 'visible'`). On `visibilitychange` → `hidden` or `pagehide`, the client flushes one `section_view` per section with at least 1000 ms accumulated, then clears section accumulators so later hides do not double-count.
+
 ## Client implementation map
 
 | File | Role |
 |------|------|
-| `lib/track.ts` | IDs, UTM, privacy gates, payload build, beacon/fetch transport |
-| `components/intelligence-tracker.tsx` | Page views, scroll, engagement, outbound clicks |
+| `lib/track.ts` | IDs, UTM, privacy gates, payload build, beacon/fetch transport, `slugFromHref`, `sectionIdFromElement` |
+| `components/intelligence-tracker.tsx` | Page views, scroll, section dwell, engagement, outbound clicks, project/certificate card clicks |
+| `components/footer.tsx` | `id="footer"` for section dwell |
 | `components/language-context.tsx` | `lang_change` events |
 | `app/layout.tsx` | Mounts `<IntelligenceTracker />` ( `<Analytics />` unchanged ) |
 

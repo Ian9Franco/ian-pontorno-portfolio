@@ -293,3 +293,42 @@ export function slugFromPath(pathname: string): { type: "project" | "certificate
   if (project) return { type: "project", slug: project[1] }
   return { type: null, slug: null }
 }
+
+/** Resolve project/certificate slug from an internal `<a href>`. */
+export function slugFromHref(href: string): {
+  type: "project" | "certificate" | null
+  slug: string | null
+} {
+  if (!href || (!href.startsWith("/") && !href.startsWith("http"))) {
+    return { type: null, slug: null }
+  }
+  try {
+    const path = href.startsWith("/")
+      ? href.split("?")[0].split("#")[0]
+      : new URL(href).pathname
+    return slugFromPath(path)
+  } catch {
+    return { type: null, slug: null }
+  }
+}
+
+export const TRACKED_SECTION_IDS = [
+  "hero",
+  "selected-projects",
+  "work-experience",
+  "activities",
+  "footer",
+] as const
+
+export type TrackedSectionId = (typeof TRACKED_SECTION_IDS)[number]
+
+export function sectionIdFromElement(el: Element): TrackedSectionId | null {
+  const node = el.closest(
+    "section[id], footer[id]",
+  ) as HTMLElement | null
+  const id = node?.id
+  if (!id) return null
+  return (TRACKED_SECTION_IDS as readonly string[]).includes(id)
+    ? (id as TrackedSectionId)
+    : null
+}
