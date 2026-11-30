@@ -1,20 +1,29 @@
 User-agent: *
 Allow: /
 
+# Public pages include the case studies under /projects/.
+# Copenhagen's job listings and Pontorno Vault ciphertext are not hosted here.
+
 # Content usage preferences for AI systems (contentsignals.org)
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 
-# AI Crawlers — explicitly allowed
+# AI crawlers — allowed to read the public portfolio
 User-agent: GPTBot
 Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: Claude-Web
 Allow: /
 
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: Google-Extended

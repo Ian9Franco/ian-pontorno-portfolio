@@ -151,6 +151,49 @@
   transform: scale(1.05) rotate(0deg);
 }
 
+/* Windows release download */
+.downloadButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgba(16, 185, 129, 0.1);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.downloadButton:hover {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+  transform: translateY(-1px);
+}
+
+.downloadButton:active {
+  transform: translateY(0);
+}
+
+.downloadIcon {
+  opacity: 0.8;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+  transform-origin: center;
+}
+
+.downloadButton:hover .downloadIcon {
+  opacity: 1;
+  transform: translateY(2px) scale(1.12);
+}
+
+.downloadButton:active .downloadIcon {
+  transform: translateY(3.5px) scale(1.08);
+}
+
 @keyframes live-border-beam {
   0% {
     background-position: 0% 0%;
@@ -169,7 +212,8 @@
   }
   .arrow,
   .caseStudyArrow,
-  .githubIcon {
+  .githubIcon,
+  .downloadIcon {
     transition: none;
     transform: none !important;
   }

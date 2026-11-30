@@ -3,6 +3,7 @@
 import React from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { Download } from "lucide-react"
 import { motion } from "framer-motion"
 import { useLanguage } from "@/components/language-context"
 import { fira } from "@/lib/utils"
@@ -215,8 +216,8 @@ export default function MimCaseStudyPage() {
             <span className="inline-block transition-transform duration-200 group-hover:-translate-x-1">←</span>
             <span>{isEs ? "Ian Pontorno / Portafolio" : "Ian Pontorno / Portfolio"}</span>
           </Link>
-          <div className="flex items-center gap-3">
-            <span className={`${fira.className} text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 shadow-sm flex items-center gap-2`}>
+          <div className="flex max-w-full flex-wrap items-center gap-3">
+            <span className={`${fira.className} max-w-full text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 shadow-sm flex items-center gap-2`}>
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
               <span>{isEs ? "Caso de estudio · Flagship actual" : "Case study · Current flagship"}</span>
             </span>
@@ -236,7 +237,7 @@ export default function MimCaseStudyPage() {
                 Minecraft Intelligent Manager
               </p>
               <div>
-                <h1 className="text-5xl sm:text-6xl font-bold text-white tracking-tight">
+                <h1 className="text-4xl sm:text-6xl font-bold text-white tracking-tight">
                   MIM<span className="text-indigo-400">.</span>
                 </h1>
                 <p className={`${fira.className} text-sm sm:text-base text-indigo-300 font-medium tracking-tight mt-3`}>
@@ -276,6 +277,11 @@ export default function MimCaseStudyPage() {
               >
                 <span>{isEs ? "MIM Hub (Live PWA)" : "MIM Hub (Live PWA)"}</span>
                 <span className={liveStyles.arrow}>↗</span>
+              </a>
+
+              <a href="/api/download/mim" className={liveStyles.downloadButton}>
+                <Download className={`w-3.5 h-3.5 ${liveStyles.downloadIcon}`} aria-hidden="true" />
+                <span>{isEs ? "Descargar Windows" : "Download for Windows"}</span>
               </a>
 
               <a
@@ -413,7 +419,7 @@ export default function MimCaseStudyPage() {
           transition={{ duration: 0.45 }}
           viewport={{ once: true }}
         >
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 flex-wrap items-center gap-3">
             <span className={`${fira.className} text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/25`}>
               01
             </span>
@@ -445,7 +451,7 @@ export default function MimCaseStudyPage() {
           viewport={{ once: true }}
         >
           <div className="space-y-1">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
               <span className={`${fira.className} text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/25`}>
                 02
               </span>
@@ -533,7 +539,7 @@ export default function MimCaseStudyPage() {
           viewport={{ once: true }}
         >
           <div className="space-y-1">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
               <span className={`${fira.className} text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/25`}>
                 03
               </span>
@@ -758,7 +764,7 @@ export interface ApiGuardConfig {
           viewport={{ once: true }}
         >
           <div className="space-y-1">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
               <span className={`${fira.className} text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/25`}>
                 04
               </span>
@@ -773,7 +779,7 @@ export interface ApiGuardConfig {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-1 min-[460px]:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {benchmarks.map((item, idx) => (
               <motion.div
                 key={item.label}
@@ -844,7 +850,7 @@ export interface ApiGuardConfig {
           viewport={{ once: true }}
         >
           <div className="space-y-1">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
               <span className={`${fira.className} text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/25`}>
                 05
               </span>
@@ -916,7 +922,7 @@ export interface ApiGuardConfig {
           viewport={{ once: true }}
         >
           <div className="space-y-1">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
               <span className={`${fira.className} text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/25`}>
                 06
               </span>
@@ -962,7 +968,7 @@ export interface ApiGuardConfig {
             <span className="inline-block transition-transform duration-200 group-hover:-translate-x-1">←</span>
             <span>{isEs ? "Volver al Portafolio" : "Return to Portfolio"}</span>
           </Link>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href="https://mim-hub.vercel.app/"
               target="_blank"

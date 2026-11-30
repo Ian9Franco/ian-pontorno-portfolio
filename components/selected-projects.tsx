@@ -8,13 +8,17 @@ import animation from "./mim-animation.module.css"
 import liveStyles from "./live-demo-button.module.css"
 import { useLanguage } from "./language-context"
 import { dictionaries, Project } from "@/data/dictionaries"
+import { Download } from "lucide-react"
 import { Tag } from "./tag"
 import { fira } from "../lib/utils"
 
-const featuredProjectIds = ["mim", "elseframe", "smart-scan"]
+const featuredProjectIds = ["mim", "elseframe", "companion-explorer", "informes-fng", "copenhagen", "pontorno-vault"]
+
+const windowsDownloadIds = new Set(["mim", "companion-explorer"])
 
 const projectColors: Record<string, string> = {
   mim: "#4F46E5",
+  "companion-explorer": "#000000",
   "smart-scan": "#064E3B",
   "web-sling-optimizer": "#000000",
   "q-sale": "#831843",
@@ -25,10 +29,15 @@ const projectColors: Record<string, string> = {
   theboyz: "#1b4332",
   elseframe: "#1b4332",
   netherious: "#FF0000",
+  "informes-fng": "#101a2e",
+  copenhagen: "#0B1220",
+  maestro: "#000000",
+  "pontorno-vault": "#1c1410",
 }
 
 const projectIcons: Record<string, string> = {
   mim: "/images/projects/mim.png",
+  "companion-explorer": "/images/projects/companion.png",
   "smart-scan": "/images/projects/smartscan.png",
   "web-sling-optimizer": "/images/projects/websling_logo.png",
   "q-sale": "/images/projects/qsale.png",
@@ -39,10 +48,15 @@ const projectIcons: Record<string, string> = {
   theboyz: "/images/projects/elseframe.webp",
   elseframe: "/images/projects/elseframe.webp",
   netherious: "/images/projects/netherious.png",
+  "informes-fng": "/images/projects/informes-fng.svg",
+  copenhagen: "/images/projects/copenhagen.svg",
+  maestro: "/images/projects/maestro.svg",
+  "pontorno-vault": "/images/projects/pontorno-vault.png",
 }
 
 const logoSizes: Record<string, number> = {
   mim: 32,
+  "companion-explorer": 32,
   "smart-scan": 32,
   "web-sling-optimizer": 32,
   "q-sale": 32,
@@ -53,6 +67,10 @@ const logoSizes: Record<string, number> = {
   tormentica: 24,
   calculatorio: 24,
   plotter: 32,
+  "informes-fng": 32,
+  copenhagen: 32,
+  maestro: 32,
+  "pontorno-vault": 32,
 }
 
 export function SelectedProjects() {
@@ -284,6 +302,17 @@ export function SelectedProjects() {
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-2 pt-3">
+                {windowsDownloadIds.has(project.id) && (
+                  <a
+                    href={`/api/download/${project.id}`}
+                    className={liveStyles.downloadButton}
+                  >
+                    <Download className={`w-3.5 h-3.5 ${liveStyles.downloadIcon}`} aria-hidden="true" />
+                    <span>
+                      {language === "es" ? "Descargar Windows" : "Download for Windows"}
+                    </span>
+                  </a>
+                )}
                 {project.url && (
                   <a
                     href={project.url}
@@ -304,7 +333,11 @@ export function SelectedProjects() {
                     href={project.caseStudyUrl}
                     className={liveStyles.caseStudyButton}
                   >
-                    <span>{language === "es" ? "Arquitectura & Deep Dive" : "Architecture & Deep Dive"}</span>
+                    <span>
+                      {project.id === "mim"
+                        ? (language === "es" ? "Arquitectura & Deep Dive" : "Architecture & Deep Dive")
+                        : (language === "es" ? "Caso de estudio" : "Case study")}
+                    </span>
                     <span className={liveStyles.caseStudyArrow}>→</span>
                   </Link>
                 )}

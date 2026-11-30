@@ -185,6 +185,13 @@ export function Footer() {
           </span>
           . {t.footer.rights}
         </motion.p>
+
+        <details className="mt-6 max-w-xl text-left [&:not([open])>p]:hidden">
+          <summary className="w-fit cursor-pointer list-none text-[11px] text-neutral-600 hover:text-neutral-400 [&::-webkit-details-marker]:hidden">
+            {t.footer.noteLabel}
+          </summary>
+          <p className="mt-2 text-[11px] leading-relaxed text-neutral-500">{t.footer.note}</p>
+        </details>
       </div>
     </footer>
   )

@@ -1,5 +1,6 @@
 .page {
   position: relative;
+  overflow-x: clip;
   overflow-wrap: anywhere;
   background-color: #030305;
   background-image: 
@@ -31,8 +32,8 @@
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 2.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
   align-items: center;
 }
 
@@ -40,7 +41,10 @@
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 18rem;
+  width: 100%;
+  max-width: 28rem;
+  min-height: 14rem;
+  margin-inline: auto;
   border: 1px solid rgba(129, 140, 248, 0.25);
   border-radius: 1.25rem;
   background: linear-gradient(145deg, rgba(79, 70, 229, 0.16), rgba(255, 255, 255, 0.02));
@@ -91,13 +95,12 @@
 
 .stickyNavContainer {
   position: sticky;
-  top: 1.25rem;
+  top: 4.75rem;
   z-index: 40;
   display: flex;
   justify-content: center;
   width: 100%;
-  /* Keep the last pills clear of the fixed ES/EN toggle (right: 1.5rem). */
-  padding-right: max(0.25rem, calc(8.75rem - (100vw - 100%) / 2));
+  max-width: 100%;
   pointer-events: none;
 }
 
@@ -106,7 +109,7 @@
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.2rem 0.15rem;
   padding: 0.35rem 0.45rem;
   border-radius: 9999px;
@@ -115,6 +118,12 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6), 0 0 15px rgba(99, 102, 241, 0.12);
   max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.stickyNav::-webkit-scrollbar {
+  display: none;
 }
 
 .navPill {
@@ -351,6 +360,18 @@
   font-family: var(--font-mono, monospace);
 }
 
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 1fr);
+    gap: 2.5rem;
+  }
+
+  .mascotStage {
+    min-height: 18rem;
+    margin-inline: 0;
+  }
+}
+
 @media (min-width: 1100px) {
   .stickyNav {
     gap: 0.35rem;
@@ -381,16 +402,6 @@
 
   .navNumber {
     font-size: 0.7rem;
-  }
-}
-
-@media (max-width: 639px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-  }
-  .mascotStage {
-    min-height: 16rem;
   }
 }
 

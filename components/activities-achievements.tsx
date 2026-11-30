@@ -160,7 +160,7 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage }: ActivityC
               <motion.div
                 key={cardKey}
                 aria-hidden={loopClone || undefined}
-                {...(loopClone ? { inert: "" as const } : {})}
+                {...(loopClone ? { inert: true } : {})}
                 className={`flex-shrink-0 w-[85vw] sm:w-80 bg-[#0D0D0D] rounded-lg p-4 sm:p-6 border border-[#1A1A1A] text-[10px] sm:text-base transition-all duration-300 ease-out hover:scale-105 hover:shadow-lg hover:border-[#333] ${
                   activity.certificateImage || activity.slug ? "cursor-pointer" : ""
                 } ${loopClone ? "pointer-events-none" : ""}`}
