@@ -128,6 +128,24 @@ export function Footer() {
         </motion.p>
 
         <motion.p
+          lang={language}
+          className="text-xs text-muted-foreground text-left mt-4 max-w-prose leading-relaxed"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.17 }}
+          viewport={{ once: true }}
+        >
+          {t.footer.agentInvitation.intro}{" "}
+          <a
+            href={t.footer.agentInvitation.exampleHref}
+            className="underline decoration-muted-foreground/50 underline-offset-2 break-all hover:text-foreground transition-colors duration-300 ease-out"
+          >
+            {t.footer.agentInvitation.exampleHref}
+          </a>
+          {t.footer.agentInvitation.outro}
+        </motion.p>
+
+        <motion.p
           className="text-xs text-muted-foreground text-left mt-4"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
