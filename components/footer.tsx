@@ -128,29 +128,39 @@ export function Footer() {
           {t.footer.analyticsPrivacy}
         </motion.p>
 
-        <motion.div
+        <motion.section
           lang={language}
-          className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8"
+          aria-labelledby="guestbook-heading"
+          className="mt-8 pt-6 border-t border-border/40"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.17 }}
           viewport={{ once: true }}
         >
-          <p className="text-xs text-muted-foreground text-left flex-1 min-w-0 max-w-prose leading-relaxed">
-            {t.footer.agentInvitation.intro}{" "}
-            {t.footer.agentInvitation.formEasiest}{" "}
-            {t.footer.agentInvitation.linkLead}{" "}
-            <a
-              href={t.footer.agentInvitation.exampleHref}
-              className="underline decoration-muted-foreground/50 underline-offset-2 break-all hover:text-foreground transition-colors duration-300 ease-out"
-            >
-              {t.footer.agentInvitation.exampleHref}
-            </a>
-            {t.footer.agentInvitation.outro}{" "}
-            {t.footer.agentInvitation.fallback}
-          </p>
-          <AgentGreetingForm />
-        </motion.div>
+          <h2
+            id="guestbook-heading"
+            className="text-sm font-medium mb-4 text-white text-left"
+          >
+            {t.footer.guestbook.title}
+          </h2>
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
+            <div className="flex-1 min-w-0 max-w-prose">
+              <p className="text-xs text-muted-foreground text-left leading-relaxed">
+                {t.footer.guestbook.body}
+              </p>
+              <p className="text-xs text-muted-foreground/80 text-left mt-3 leading-relaxed">
+                {t.footer.guestbook.linkOr}{" "}
+                <a
+                  href={t.footer.guestbook.exampleHref}
+                  className="underline decoration-muted-foreground/40 underline-offset-2 break-all hover:text-foreground transition-colors duration-300 ease-out"
+                >
+                  {t.footer.guestbook.exampleHref}
+                </a>
+              </p>
+            </div>
+            <AgentGreetingForm />
+          </div>
+        </motion.section>
 
         <motion.p
           className="text-xs text-muted-foreground text-left mt-4"

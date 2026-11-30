@@ -110,6 +110,7 @@ export function AgentGreetingForm() {
           maxLength={1000}
           rows={3}
           autoComplete="off"
+          placeholder={t.messagePlaceholder}
           className={`${fieldClass} resize-y min-h-[4.5rem]`}
         />
       </div>
