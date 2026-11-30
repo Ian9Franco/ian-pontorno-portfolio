@@ -16,6 +16,7 @@ import {
 
 const SCROLL_THRESHOLDS = [25, 50, 75, 100] as const
 const MIN_SECTION_VIEW_MS = 1000
+const VISIBLE_TICK_MS = 1000
 
 function linkLabel(anchor: HTMLAnchorElement): string {
   const dataLabel = anchor.getAttribute("data-track-label")
@@ -59,22 +60,35 @@ export function IntelligenceTracker() {
   const lastPageKeyRef = useRef<string | null>(null)
 
   const activeMsRef = useRef(0)
-  const lastTimeSyncRef = useRef<number>(Date.now())
+  const lastTickRef = useRef<number>(Date.now())
   const visibleSectionsRef = useRef<Set<string>>(new Set())
   const sectionMsRef = useRef<Record<string, number>>({})
   const engagementFlushedRef = useRef(false)
 
-  const syncVisibleTime = useCallback(() => {
+  /** Add elapsed time since lastTick while the document was visible (force on hide/route flush). */
+  const accumulateVisibleDelta = useCallback((force = false) => {
     const now = Date.now()
-    const delta = now - lastTimeSyncRef.current
-    lastTimeSyncRef.current = now
-    if (!isDocumentVisible() || delta <= 0) return
+    const delta = now - lastTickRef.current
+    if (delta <= 0) return
+    if (!force && !isDocumentVisible()) return
 
+    lastTickRef.current = now
     activeMsRef.current += delta
     for (const section of visibleSectionsRef.current) {
       sectionMsRef.current[section] = (sectionMsRef.current[section] ?? 0) + delta
     }
   }, [])
+
+  const flushDwellMetrics = useCallback(() => {
+    accumulateVisibleDelta(true)
+    for (const section of TRACKED_SECTION_IDS) {
+      const ms = sectionMsRef.current[section] ?? 0
+      if (ms >= MIN_SECTION_VIEW_MS) {
+        track("section_view", { section, ms })
+      }
+    }
+    sectionMsRef.current = {}
+  }, [accumulateVisibleDelta])
 
   const resetPageMetrics = useCallback(() => {
     pageEnterRef.current = Date.now()
@@ -83,7 +97,7 @@ export function IntelligenceTracker() {
     activeMsRef.current = 0
     sectionMsRef.current = {}
     visibleSectionsRef.current = new Set()
-    lastTimeSyncRef.current = Date.now()
+    lastTickRef.current = Date.now()
     engagementFlushedRef.current = false
   }, [])
 
@@ -95,25 +109,18 @@ export function IntelligenceTracker() {
     })
   }, [])
 
-  const flushSectionViews = useCallback(() => {
-    syncVisibleTime()
-    for (const section of TRACKED_SECTION_IDS) {
-      const ms = sectionMsRef.current[section] ?? 0
-      if (ms >= MIN_SECTION_VIEW_MS) {
-        track("section_view", { section, ms })
-      }
-    }
-    sectionMsRef.current = {}
-  }, [syncVisibleTime])
-
   const flushOnPageHide = useCallback(() => {
     if (engagementFlushedRef.current) return
     engagementFlushedRef.current = true
 
-    syncVisibleTime()
-    flushSectionViews()
+    flushDwellMetrics()
     sendEngagement()
-  }, [flushSectionViews, sendEngagement, syncVisibleTime])
+  }, [flushDwellMetrics, sendEngagement])
+
+  const flushBeforeRouteChange = useCallback(() => {
+    flushDwellMetrics()
+    sendEngagement()
+  }, [flushDwellMetrics, sendEngagement])
 
   useEffect(() => {
     captureAndPersistUtm()
@@ -122,6 +129,12 @@ export function IntelligenceTracker() {
   useEffect(() => {
     const pageKey = `${pathname}?${searchKey}`
     if (lastPageKeyRef.current === pageKey) return
+
+    const hadPreviousPage = lastPageKeyRef.current !== null
+    if (hadPreviousPage) {
+      flushBeforeRouteChange()
+    }
+
     lastPageKeyRef.current = pageKey
     resetPageMetrics()
 
@@ -137,10 +150,11 @@ export function IntelligenceTracker() {
     } else if (type === "project" && slug) {
       track("project_view", { slug })
     }
-  }, [pathname, searchKey, resetPageMetrics])
+  }, [pathname, searchKey, resetPageMetrics, flushBeforeRouteChange])
 
   useEffect(() => {
     const onScroll = () => {
+      accumulateVisibleDelta()
       const doc = document.documentElement
       const scrollTop = window.scrollY || doc.scrollTop
       const height = doc.scrollHeight - window.innerHeight
@@ -158,7 +172,14 @@ export function IntelligenceTracker() {
     window.addEventListener("scroll", onScroll, { passive: true })
     onScroll()
     return () => window.removeEventListener("scroll", onScroll)
-  }, [pathname, searchKey])
+  }, [pathname, searchKey, accumulateVisibleDelta])
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      accumulateVisibleDelta()
+    }, VISIBLE_TICK_MS)
+    return () => window.clearInterval(id)
+  }, [accumulateVisibleDelta])
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -205,7 +226,7 @@ export function IntelligenceTracker() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        syncVisibleTime()
+        accumulateVisibleDelta()
         for (const entry of entries) {
           const id = entry.target.id
           if (!(TRACKED_SECTION_IDS as readonly string[]).includes(id)) continue
@@ -225,7 +246,7 @@ export function IntelligenceTracker() {
     }
 
     return () => observer.disconnect()
-  }, [pathname, syncVisibleTime])
+  }, [pathname, accumulateVisibleDelta])
 
   useEffect(() => {
     const onPageHide = () => flushOnPageHide()
@@ -235,7 +256,7 @@ export function IntelligenceTracker() {
         flushOnPageHide()
       } else {
         engagementFlushedRef.current = false
-        lastTimeSyncRef.current = Date.now()
+        lastTickRef.current = Date.now()
       }
     }
 
