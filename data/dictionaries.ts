@@ -61,8 +61,8 @@ export type Dictionary = {
     }
     activities: {
         title: string
-        coderhouseGroup: string
-        basicsGroup: string
+        featuredGroup: string
+        certificatesGroup: string
     }
     consent: {
         title: string
@@ -132,8 +132,8 @@ const en: Dictionary = {
     },
     activities: {
         title: "Activities & Achievements",
-        coderhouseGroup: "Coderhouse",
-        basicsGroup: "Earlier courses",
+        featuredGroup: "Featured",
+        certificatesGroup: "Certificates",
     },
     consent: {
         title: "Analytics preferences",
@@ -423,8 +423,8 @@ const es: Dictionary = {
     },
     activities: {
         title: "Actividades y Logros",
-        coderhouseGroup: "Coderhouse",
-        basicsGroup: "Cursos anteriores",
+        featuredGroup: "Destacados",
+        certificatesGroup: "Certificados",
     },
     consent: {
         title: "Preferencias de analítica",
