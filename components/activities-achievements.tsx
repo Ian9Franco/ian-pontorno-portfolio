@@ -30,15 +30,38 @@ type ActivityCarouselProps = {
   onOpenImage: (src: string) => void
 }
 
+type CarouselEntry = {
+  activity: Activity
+  copyIndex: number
+  loopClone: boolean
+}
+
 function ActivityCarousel({ items, language, ariaLabel, onOpenImage }: ActivityCarouselProps) {
   const router = useRouter()
+  const [loopReady, setLoopReady] = useState(false)
   const [offset, setOffset] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
   const [direction, setDirection] = useState(1)
   const containerRef = useRef<HTMLDivElement>(null)
 
+  useEffect(() => {
+    setLoopReady(true)
+  }, [])
+
   const totalWidth = (CARD_WIDTH + CARD_GAP) * items.length
+
+  const carouselEntries: CarouselEntry[] = []
+  const copyCount = loopReady ? 3 : 1
+  for (let copyIndex = 0; copyIndex < copyCount; copyIndex++) {
+    for (const activity of items) {
+      carouselEntries.push({
+        activity,
+        copyIndex,
+        loopClone: copyIndex > 0,
+      })
+    }
+  }
 
   useEffect(() => {
     let animationFrame: number
@@ -129,102 +152,112 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage }: ActivityC
             })
           }}
         >
-          {[...items, ...items, ...items].map((activity, index) => (
-            <motion.div
-              key={`${activity.title}-${index}`}
-              className={`flex-shrink-0 w-[85vw] sm:w-80 bg-[#0D0D0D] rounded-lg p-4 sm:p-6 border border-[#1A1A1A] text-[10px] sm:text-base transition-all duration-300 ease-out hover:scale-105 hover:shadow-lg hover:border-[#333] ${
-                activity.certificateImage || activity.slug ? "cursor-pointer" : ""
-              }`}
-              onClick={() => {
-                if (isDragging) return
-                if (activity.slug) {
-                  router.push(`/certificates/${activity.slug}`)
-                  return
-                }
-                if (activity.certificateImage) {
-                  onOpenImage(activity.certificateImage)
-                }
-              }}
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span
-                  className={`text-xs font-medium px-2 py-1 rounded-full border ${categoryColors[activity.category]}`}
-                >
-                  {categoryLabels[activity.category]?.[language] || activity.category}
-                </span>
-                <span className={`${fira.className} text-xs font-light text-gray-400`}>
-                  {activity.date}
-                </span>
-              </div>
+          {carouselEntries.map(({ activity, copyIndex, loopClone }) => {
+            const cardKey = `${activity.title}-copy${copyIndex}`
+            const linkTabIndex = loopClone ? -1 : undefined
 
-              <h3 className="font-medium text-white mb-1 text-sm sm:text-base break-words">
-                {activity.title}
-              </h3>
-              <p className={`${fira.className} text-gray-300 mb-3 text-xs sm:text-sm break-words`}>
-                {activity.subtitle}
-              </p>
-
-              <div
-                className={`${fira.className} text-gray-400 font-light leading-relaxed mb-4 text-[12px] sm:text-[13px] drop-shadow-sm`}
+            return (
+              <motion.div
+                key={cardKey}
+                aria-hidden={loopClone || undefined}
+                {...(loopClone ? { inert: "" as const } : {})}
+                className={`flex-shrink-0 w-[85vw] sm:w-80 bg-[#0D0D0D] rounded-lg p-4 sm:p-6 border border-[#1A1A1A] text-[10px] sm:text-base transition-all duration-300 ease-out hover:scale-105 hover:shadow-lg hover:border-[#333] ${
+                  activity.certificateImage || activity.slug ? "cursor-pointer" : ""
+                } ${loopClone ? "pointer-events-none" : ""}`}
+                onClick={() => {
+                  if (loopClone || isDragging) return
+                  if (activity.slug) {
+                    router.push(`/certificates/${activity.slug}`)
+                    return
+                  }
+                  if (activity.certificateImage) {
+                    onOpenImage(activity.certificateImage)
+                  }
+                }}
               >
-                {activity.description.split(/\n/).map((line, i) =>
-                  line.length > 0 ? (
-                    <p key={i} className="mb-2 break-words">
-                      {line.trim()}
-                      {line.trim().endsWith(".") ? "" : "."}
-                    </p>
-                  ) : null,
-                )}
-              </div>
+                <div className="flex items-center justify-between mb-2">
+                  <span
+                    className={`text-xs font-medium px-2 py-1 rounded-full border ${categoryColors[activity.category]}`}
+                  >
+                    {categoryLabels[activity.category]?.[language] || activity.category}
+                  </span>
+                  <span className={`${fira.className} text-xs font-light text-gray-400`}>
+                    {activity.date}
+                  </span>
+                </div>
 
-              <div className="flex flex-wrap gap-2 mb-4">
-                {activity.tags.map((tag) => (
-                  <Tag key={tag} className="text-[11px] px-2 py-1">
-                    {tag}
-                  </Tag>
-                ))}
-              </div>
+                <h3 className="font-medium text-white mb-1 text-sm sm:text-base break-words">
+                  {activity.title}
+                </h3>
+                <p className={`${fira.className} text-gray-300 mb-3 text-xs sm:text-sm break-words`}>
+                  {activity.subtitle}
+                </p>
 
-              {(activity.certificateImage || activity.link) && (
-                <div className="flex flex-wrap items-center gap-3 mt-1">
-                  {activity.slug ? (
-                    <Link
-                      href={`/certificates/${activity.slug}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="text-xs text-violet-400 hover:text-violet-300 hover:underline flex items-center gap-1.5 cursor-pointer font-medium group"
-                    >
-                      <Eye className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />
-                      {language === "es" ? "Ver Certificado" : "View Certificate"}
-                    </Link>
-                  ) : activity.certificateImage ? (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        onOpenImage(activity.certificateImage!)
-                      }}
-                      className="text-xs text-violet-400 hover:text-violet-300 hover:underline flex items-center gap-1.5 cursor-pointer font-medium group"
-                    >
-                      <Eye className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />
-                      {language === "es" ? "Ver Certificado" : "View Certificate"}
-                    </button>
-                  ) : null}
-                  {activity.link && (
-                    <a
-                      href={activity.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs text-blue-400 hover:text-blue-300 hover:underline flex items-center gap-1.5 group"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />
-                      {language === "es" ? "Ver Validación" : "View Accreditation"}
-                    </a>
+                <div
+                  className={`${fira.className} text-gray-400 font-light leading-relaxed mb-4 text-[12px] sm:text-[13px] drop-shadow-sm`}
+                >
+                  {activity.description.split(/\n/).map((line, i) =>
+                    line.length > 0 ? (
+                      <p key={i} className="mb-2 break-words">
+                        {line.trim()}
+                        {line.trim().endsWith(".") ? "" : "."}
+                      </p>
+                    ) : null,
                   )}
                 </div>
-              )}
-            </motion.div>
-          ))}
+
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {activity.tags.map((tag) => (
+                    <Tag key={tag} className="text-[11px] px-2 py-1">
+                      {tag}
+                    </Tag>
+                  ))}
+                </div>
+
+                {(activity.certificateImage || activity.link) && (
+                  <div className="flex flex-wrap items-center gap-3 mt-1">
+                    {activity.slug ? (
+                      <Link
+                        href={`/certificates/${activity.slug}`}
+                        tabIndex={linkTabIndex}
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-xs text-violet-400 hover:text-violet-300 hover:underline flex items-center gap-1.5 cursor-pointer font-medium group"
+                      >
+                        <Eye className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />
+                        {language === "es" ? "Ver Certificado" : "View Certificate"}
+                      </Link>
+                    ) : activity.certificateImage ? (
+                      <button
+                        type="button"
+                        tabIndex={linkTabIndex ?? 0}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          if (!loopClone) onOpenImage(activity.certificateImage!)
+                        }}
+                        className="text-xs text-violet-400 hover:text-violet-300 hover:underline flex items-center gap-1.5 cursor-pointer font-medium group"
+                      >
+                        <Eye className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />
+                        {language === "es" ? "Ver Certificado" : "View Certificate"}
+                      </button>
+                    ) : null}
+                    {activity.link && (
+                      <a
+                        href={activity.link}
+                        tabIndex={linkTabIndex}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-blue-400 hover:text-blue-300 hover:underline flex items-center gap-1.5 group"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />
+                        {language === "es" ? "Ver Validación" : "View Accreditation"}
+                      </a>
+                    )}
+                  </div>
+                )}
+              </motion.div>
+            )
+          })}
         </motion.div>
       </div>
     </div>
