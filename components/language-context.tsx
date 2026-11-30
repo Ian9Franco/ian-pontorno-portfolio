@@ -1,6 +1,7 @@
 "use client"
 
-import React, { createContext, useContext, useState, useEffect } from "react"
+import React, { createContext, useContext, useState, useEffect, useRef } from "react"
+import { track } from "@/lib/track"
 
 type Language = "en" | "es"
 
@@ -14,6 +15,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>("en")
+  const hydratedRef = useRef(false)
 
   // Initialize from localStorage if available, or default to 'en'
   // We utilize useEffect to avoid hydration mismatch
@@ -22,6 +24,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     if (savedLang && (savedLang === "en" || savedLang === "es")) {
       setLanguage(savedLang)
     }
+    hydratedRef.current = true
   }, [])
 
   useEffect(() => {
@@ -29,8 +32,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, [language])
 
   const handleSetLanguage = (lang: Language) => {
+    const from = language
     setLanguage(lang)
     localStorage.setItem("language", lang)
+    if (hydratedRef.current && from !== lang) {
+      track("lang_change", { from, to: lang })
+    }
   }
 
   const toggleLanguage = () => {

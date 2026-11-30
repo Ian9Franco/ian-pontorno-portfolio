@@ -1,24 +1,17 @@
 import type { Metadata } from "next"
-import { Inter, Fira_Code } from "next/font/google"
+import { Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider } from "@/components/language-context"
 import { LanguageToggle } from "@/components/language-toggle"
+import { IntelligenceTracker } from "@/components/intelligence-tracker"
 
 // Inter → global (todo el sitio)
 const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   variable: "--font-inter",
-})
-
-// Fira Code → solo para fechas/lugares
-const fira = Fira_Code({
-  subsets: ["latin"],
-  weight: ["400"], // Regular 400 solamente
-  variable: "--font-fira",
 })
 
 const jsonLd = {
@@ -179,6 +172,9 @@ export default function RootLayout({
         <LanguageProvider>
           <LanguageToggle />
           <Suspense fallback={null}>{children}</Suspense>
+          <Suspense fallback={null}>
+            <IntelligenceTracker />
+          </Suspense>
           <Analytics />
         </LanguageProvider>
       </body>
