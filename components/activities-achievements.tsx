@@ -38,30 +38,19 @@ type CarouselEntry = {
 
 function ActivityCarousel({ items, language, ariaLabel, onOpenImage }: ActivityCarouselProps) {
   const router = useRouter()
-  const [loopReady, setLoopReady] = useState(false)
   const [offset, setOffset] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
   const [direction, setDirection] = useState(1)
   const containerRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    setLoopReady(true)
-  }, [])
-
   const totalWidth = (CARD_WIDTH + CARD_GAP) * items.length
 
-  const carouselEntries: CarouselEntry[] = []
-  const copyCount = loopReady ? 3 : 1
-  for (let copyIndex = 0; copyIndex < copyCount; copyIndex++) {
-    for (const activity of items) {
-      carouselEntries.push({
-        activity,
-        copyIndex,
-        loopClone: copyIndex > 0,
-      })
-    }
-  }
+  const carouselEntries: CarouselEntry[] = items.map((activity) => ({
+    activity,
+    copyIndex: 0,
+    loopClone: false,
+  }))
 
   useEffect(() => {
     let animationFrame: number
