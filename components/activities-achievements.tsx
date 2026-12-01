@@ -28,6 +28,7 @@ type ActivityCarouselProps = {
   language: "en" | "es"
   ariaLabel: string
   onOpenImage: (src: string) => void
+  layout?: "carousel" | "grid"
 }
 
 type CarouselEntry = {
@@ -36,7 +37,7 @@ type CarouselEntry = {
   loopClone: boolean
 }
 
-function ActivityCarousel({ items, language, ariaLabel, onOpenImage }: ActivityCarouselProps) {
+function ActivityCarousel({ items, language, ariaLabel, onOpenImage, layout = "carousel" }: ActivityCarouselProps) {
   const router = useRouter()
   const [offset, setOffset] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
@@ -119,51 +120,26 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage }: ActivityC
 
   if (items.length === 0) return null
 
-  return (
-    <div className="relative overflow-hidden" aria-label={ariaLabel}>
-      <div className="absolute left-0 top-0 w-12 sm:w-16 h-full bg-gradient-to-r from-background via-background/80 to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 w-12 sm:w-16 h-full bg-gradient-to-l from-background via-background/80 to-transparent z-10 pointer-events-none" />
+  const cards = carouselEntries.map(({ activity, copyIndex }) => {
+    const cardKey = `${activity.id}-${copyIndex}`
 
-      <div className="flex gap-6 px-6 z-20" ref={containerRef}>
-        <motion.div
-          className="flex gap-6 cursor-grab active:cursor-grabbing"
-          style={{ x: -offset, touchAction: "pan-y" }}
-          onHoverStart={() => setIsHovered(true)}
-          onHoverEnd={() => setIsHovered(false)}
-          onPanStart={() => setIsDragging(true)}
-          onPanEnd={() => setIsDragging(false)}
-          onPan={(_e, info) => {
-            setOffset((prev) => {
-              let next = prev - info.delta.x
-              if (next < 0) next = 0
-              if (next > totalWidth) next = totalWidth
-              return next
-            })
-          }}
-        >
-          {carouselEntries.map(({ activity, copyIndex, loopClone }) => {
-            const cardKey = `${activity.title}-copy${copyIndex}`
-            const linkTabIndex = loopClone ? -1 : undefined
-
-            return (
-              <motion.div
-                key={cardKey}
-                aria-hidden={loopClone || undefined}
-                {...(loopClone ? { inert: true } : {})}
-                className={`flex-shrink-0 w-[85vw] sm:w-80 bg-[#0D0D0D] rounded-lg p-4 sm:p-6 border border-[#1A1A1A] text-[10px] sm:text-base transition-all duration-300 ease-out hover:scale-105 hover:shadow-lg hover:border-[#333] ${
-                  activity.certificateImage || activity.slug ? "cursor-pointer" : ""
-                } ${loopClone ? "pointer-events-none" : ""}`}
-                onClick={() => {
-                  if (loopClone || isDragging) return
-                  if (activity.slug) {
-                    router.push(`/certificates/${activity.slug}`)
-                    return
-                  }
-                  if (activity.certificateImage) {
-                    onOpenImage(activity.certificateImage)
-                  }
-                }}
-              >
+    return (
+      <motion.div
+        key={cardKey}
+        className={`bg-[#0D0D0D] rounded-lg p-4 sm:p-6 border border-[#1A1A1A] text-[10px] sm:text-base transition-all duration-300 ease-out hover:shadow-lg hover:border-[#333] ${
+          layout === "carousel" ? "flex-shrink-0 w-[85vw] sm:w-80" : "h-full"
+        } ${activity.certificateImage || activity.slug ? "cursor-pointer" : ""}`}
+        onClick={() => {
+          if (isDragging) return
+          if (activity.slug) {
+            router.push(`/certificates/${activity.slug}`)
+            return
+          }
+          if (activity.certificateImage) {
+            onOpenImage(activity.certificateImage)
+          }
+        }}
+      >
                 <div className="flex items-center justify-between mb-2">
                   <span
                     className={`text-xs font-medium px-2 py-1 rounded-full border ${categoryColors[activity.category]}`}
@@ -208,7 +184,7 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage }: ActivityC
                     {activity.slug ? (
                       <Link
                         href={`/certificates/${activity.slug}`}
-                        tabIndex={linkTabIndex}
+                        tabIndex={0}
                         onClick={(e) => e.stopPropagation()}
                         className="text-xs text-violet-400 hover:text-violet-300 hover:underline flex items-center gap-1.5 cursor-pointer font-medium group"
                       >
@@ -218,10 +194,10 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage }: ActivityC
                     ) : activity.certificateImage ? (
                       <button
                         type="button"
-                        tabIndex={linkTabIndex ?? 0}
+                        tabIndex={0}
                         onClick={(e) => {
                           e.stopPropagation()
-                          if (!loopClone) onOpenImage(activity.certificateImage!)
+                          onOpenImage(activity.certificateImage!)
                         }}
                         className="text-xs text-violet-400 hover:text-violet-300 hover:underline flex items-center gap-1.5 cursor-pointer font-medium group"
                       >
@@ -232,7 +208,7 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage }: ActivityC
                     {activity.link && (
                       <a
                         href={activity.link}
-                        tabIndex={linkTabIndex}
+                        tabIndex={0}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-xs text-blue-400 hover:text-blue-300 hover:underline flex items-center gap-1.5 group"
@@ -246,7 +222,39 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage }: ActivityC
                 )}
               </motion.div>
             )
-          })}
+  })
+
+  if (layout === "grid") {
+    return (
+      <div className="max-w-6xl mx-auto px-6 grid gap-4 md:grid-cols-3" aria-label={ariaLabel}>
+        {cards}
+      </div>
+    )
+  }
+
+  return (
+    <div className="relative overflow-hidden" aria-label={ariaLabel}>
+      <div className="absolute left-0 top-0 w-12 sm:w-16 h-full bg-gradient-to-r from-background via-background/80 to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 w-12 sm:w-16 h-full bg-gradient-to-l from-background via-background/80 to-transparent z-10 pointer-events-none" />
+
+      <div className="flex gap-6 px-6 z-20" ref={containerRef}>
+        <motion.div
+          className="flex gap-6 cursor-grab active:cursor-grabbing"
+          style={{ x: -offset, touchAction: "pan-y" }}
+          onHoverStart={() => setIsHovered(true)}
+          onHoverEnd={() => setIsHovered(false)}
+          onPanStart={() => setIsDragging(true)}
+          onPanEnd={() => setIsDragging(false)}
+          onPan={(_e, info) => {
+            setOffset((prev) => {
+              let next = prev - info.delta.x
+              if (next < 0) next = 0
+              if (next > totalWidth) next = totalWidth
+              return next
+            })
+          }}
+        >
+          {cards}
         </motion.div>
       </div>
     </div>
@@ -315,6 +323,7 @@ export function ActivitiesAchievements() {
             language={language}
             ariaLabel={t.activities.featuredGroup}
             onOpenImage={setSelectedImage}
+            layout="grid"
           />
         </motion.div>
 

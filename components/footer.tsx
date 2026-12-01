@@ -137,41 +137,6 @@ export function Footer() {
           </button>
         </motion.p>
 
-        <motion.section
-          id="guestbook"
-          lang={language}
-          aria-labelledby="guestbook-heading"
-          className="mt-8 pt-6 border-t border-border/40 scroll-mt-24"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.17 }}
-          viewport={{ once: true }}
-        >
-          <h2
-            id="guestbook-heading"
-            className="text-xs font-medium mb-3 text-muted-foreground text-left tracking-wide"
-          >
-            {t.footer.guestbook.title}
-          </h2>
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
-            <div className="flex-1 min-w-0 max-w-prose">
-              <p className="text-xs text-muted-foreground text-left leading-relaxed">
-                {t.footer.guestbook.body}
-              </p>
-              <p className="text-xs text-muted-foreground/80 text-left mt-3 leading-relaxed">
-                {t.footer.guestbook.linkOr}{" "}
-                <a
-                  href={t.footer.guestbook.exampleHref}
-                  className="underline decoration-muted-foreground/40 underline-offset-2 break-all hover:text-foreground transition-colors duration-300 ease-out"
-                >
-                  {t.footer.guestbook.exampleHref}
-                </a>
-              </p>
-            </div>
-            <AgentGreetingForm />
-          </div>
-        </motion.section>
-
         <motion.p
           className="text-xs text-muted-foreground text-left mt-4"
           initial={{ opacity: 0, y: 20 }}
@@ -186,11 +151,19 @@ export function Footer() {
           . {t.footer.rights}
         </motion.p>
 
-        <details className="mt-6 max-w-xl text-left [&:not([open])>p]:hidden">
+        <details
+          id="guestbook"
+          lang={language}
+          className="mt-6 max-w-xl text-left [&:not([open])>*:not(summary)]:hidden"
+        >
           <summary className="w-fit cursor-pointer list-none text-[11px] text-neutral-600 hover:text-neutral-400 [&::-webkit-details-marker]:hidden">
             {t.footer.noteLabel}
           </summary>
-          <p className="mt-2 text-[11px] leading-relaxed text-neutral-500">{t.footer.note}</p>
+          <p className="mt-3 text-[11px] leading-relaxed text-neutral-500">{t.footer.note}</p>
+          <div className="mt-4 flex flex-col gap-4">
+            <p className="text-[11px] leading-relaxed text-neutral-500">{t.footer.guestbook.body}</p>
+            <AgentGreetingForm />
+          </div>
         </details>
       </div>
     </footer>
