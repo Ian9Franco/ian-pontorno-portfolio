@@ -13,8 +13,10 @@ import { Tag } from "./tag"
 const CARD_GAP = 24
 
 const categoryColors: Record<Activity["category"], string> = {
-  certificate: "bg-violet-500/20 text-violet-300 border-violet-500/30",
-  career: "bg-yellow-500/20 text-yellow-300 border-yellow-500/30",
+  certificate:
+    "bg-violet-500/12 text-violet-800 border-violet-500/30 dark:bg-violet-500/20 dark:text-violet-300 dark:border-violet-500/30",
+  career:
+    "bg-amber-500/12 text-amber-900 border-amber-500/35 dark:bg-yellow-500/20 dark:text-yellow-300 dark:border-yellow-500/30",
 }
 
 const categoryLabels: Record<Activity["category"], Record<"en" | "es", string>> = {
@@ -133,7 +135,7 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage, layout = "c
         key={cardKey}
         data-certificate-card=""
         aria-hidden={loopClone ? true : undefined}
-        className={`bg-[#0D0D0D] rounded-lg p-4 sm:p-6 border border-[#1A1A1A] text-[10px] sm:text-base transition-all duration-300 ease-out hover:shadow-lg hover:border-[#333] ${
+        className={`activity-card rounded-lg border p-4 text-[10px] transition-all duration-300 ease-out portfolio-surface dark:border-[#1A1A1A] dark:bg-[#0D0D0D] dark:hover:border-[#333] dark:hover:shadow-lg sm:p-6 sm:text-base ${
           layout === "carousel" ? "flex-shrink-0 w-[85vw] sm:w-80" : "h-full"
         } ${activity.certificateImage || activity.slug ? "cursor-pointer" : ""}`}
         onClick={() => {
@@ -153,20 +155,20 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage, layout = "c
                   >
                     {categoryLabels[activity.category]?.[language] || activity.category}
                   </span>
-                  <span className={`${fira.className} text-xs font-light text-gray-400`}>
+                  <span className={`${fira.className} text-xs font-light text-muted-foreground`}>
                     {activity.date}
                   </span>
                 </div>
 
-                <h3 className="font-medium text-white mb-1 text-sm sm:text-base break-words">
+                <h3 className="font-medium text-foreground mb-1 text-sm sm:text-base break-words">
                   {activity.title}
                 </h3>
-                <p className={`${fira.className} text-gray-300 mb-3 text-xs sm:text-sm break-words`}>
+                <p className={`${fira.className} text-muted-foreground mb-3 text-xs sm:text-sm break-words`}>
                   {activity.subtitle}
                 </p>
 
                 <div
-                  className={`${fira.className} text-gray-400 font-light leading-relaxed mb-4 text-[12px] sm:text-[13px] drop-shadow-sm`}
+                  className={`${fira.className} text-muted-foreground font-light leading-relaxed mb-4 text-[12px] sm:text-[13px] drop-shadow-sm`}
                 >
                   {activity.description.split(/\n/).map((line, i) =>
                     line.length > 0 ? (
@@ -193,7 +195,7 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage, layout = "c
                         href={`/certificates/${activity.slug}`}
                         tabIndex={loopClone ? -1 : 0}
                         onClick={(e) => e.stopPropagation()}
-                        className="text-xs text-violet-400 hover:text-violet-300 hover:underline flex items-center gap-1.5 cursor-pointer font-medium group"
+                        className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-electric hover:text-electric/85 hover:underline group dark:text-violet-400 dark:hover:text-violet-300"
                       >
                         <Eye className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />
                         {language === "es" ? "Ver Certificado" : "View Certificate"}
@@ -206,7 +208,7 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage, layout = "c
                           e.stopPropagation()
                           onOpenImage(activity.certificateImage!)
                         }}
-                        className="text-xs text-violet-400 hover:text-violet-300 hover:underline flex items-center gap-1.5 cursor-pointer font-medium group"
+                        className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-electric hover:text-electric/85 hover:underline group dark:text-violet-400 dark:hover:text-violet-300"
                       >
                         <Eye className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />
                         {language === "es" ? "Ver Certificado" : "View Certificate"}
@@ -218,7 +220,7 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage, layout = "c
                         tabIndex={loopClone ? -1 : 0}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs text-blue-400 hover:text-blue-300 hover:underline flex items-center gap-1.5 group"
+                        className="flex items-center gap-1.5 text-xs text-electric hover:text-electric/85 hover:underline group dark:text-blue-400 dark:hover:text-blue-300"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />
@@ -302,7 +304,7 @@ export function ActivitiesAchievements() {
     <section id="activities" className="py-20 overflow-hidden relative">
       <motion.h2
         id="activities-heading"
-        className="text-sm font-medium mb-12 text-white text-center"
+        className="text-sm font-medium mb-12 text-foreground text-center"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
@@ -318,7 +320,7 @@ export function ActivitiesAchievements() {
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
         >
-          <h3 className="text-xs font-medium text-gray-300 mb-5 px-6 text-left max-w-4xl mx-auto">
+          <h3 className="text-xs font-medium text-muted-foreground mb-5 px-6 text-left max-w-4xl mx-auto">
             {t.activities.featuredGroup}
           </h3>
           <ActivityCarousel
@@ -336,7 +338,7 @@ export function ActivitiesAchievements() {
           transition={{ duration: 0.5, delay: 0.05 }}
           viewport={{ once: true }}
         >
-          <h3 className="text-xs font-medium text-gray-300 mb-5 px-6 text-left max-w-4xl mx-auto">
+          <h3 className="text-xs font-medium text-muted-foreground mb-5 px-6 text-left max-w-4xl mx-auto">
             {t.activities.certificatesGroup}
           </h3>
           <ActivityCarousel

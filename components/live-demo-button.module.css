@@ -218,3 +218,51 @@
     transform: none !important;
   }
 }
+
+:global(html:not(.dark)) .liveButton {
+  color: #172554;
+  background: rgb(255 255 255 / 72%);
+  border-color: rgb(29 78 255 / 18%);
+  box-shadow: 0 1px 3px rgb(22 48 110 / 8%);
+}
+
+:global(html:not(.dark)) .liveButton::before {
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgb(29 78 255 / 75%) 45%,
+    rgb(61 125 255 / 85%) 55%,
+    transparent 80%
+  );
+}
+
+:global(html:not(.dark)) .liveButton:hover {
+  background: rgb(255 255 255 / 92%);
+  border-color: rgb(29 78 255 / 45%);
+  color: var(--electric);
+  box-shadow: 0 4px 18px rgb(29 78 255 / 18%);
+}
+
+:global(html:not(.dark)) .caseStudyButton {
+  background: rgb(29 78 255 / 10%);
+  color: #1d4eff;
+  border-color: rgb(29 78 255 / 28%);
+}
+
+:global(html:not(.dark)) .caseStudyButton:hover {
+  background: rgb(29 78 255 / 16%);
+  border-color: rgb(29 78 255 / 50%);
+  color: #1245e0;
+  box-shadow: 0 4px 16px rgb(29 78 255 / 14%);
+}
+
+:global(html:not(.dark)) .githubButton {
+  color: #2a3548;
+  background: rgb(255 255 255 / 65%);
+  border-color: rgb(22 48 110 / 12%);
+}
+
+:global(html:not(.dark)) .githubButton:hover {
+  border-color: rgb(29 78 255 / 35%);
+  color: var(--electric);
+}

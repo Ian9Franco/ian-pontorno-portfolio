@@ -260,6 +260,18 @@ const en: Dictionary = {
             technologies: ["Next.js 16.3", "React 19", "Argon2id", "Web Crypto", "Supabase"],
         },
         {
+            id: "ciervo-negro",
+            name: "Ciervo Negro",
+            subtitle: "Retro jersey ecommerce",
+            badge: "Freelance · 1 week",
+            description:
+                "Tiendanube store for Argentine retro football jerseys. Club-first home navigation, Herencia drop blocks, and product-page hierarchy on the native checkout—stock, installments, and quantity promos. One-week freelance design and theme layout; live at ciervonegro.com.ar.",
+            disciplineTags: ["Ecommerce", "Tiendanube", "UX", "Freelance"],
+            url: "https://www.ciervonegro.com.ar/",
+            caseStudyUrl: "/projects/ciervo-negro",
+            technologies: ["Tiendanube", "Ecommerce UX", "Theme design", "Mobile-first"],
+        },
+        {
             id: "plotter",
             name: "Plotter",
             description:
@@ -610,6 +622,18 @@ const es: Dictionary = {
             readme: "https://github.com/Ian9Franco/Pontorno-vault",
             caseStudyUrl: "/projects/pontorno-vault",
             technologies: ["Next.js 16.3", "React 19", "Argon2id", "Web Crypto", "Supabase"],
+        },
+        {
+            id: "ciervo-negro",
+            name: "Ciervo Negro",
+            subtitle: "Ecommerce de camisetas retro",
+            badge: "Freelance · 1 semana",
+            description:
+                "Tienda Tiendanube de camisetas retro de fútbol argentino. Home con entrada por club, bloques Drop Herencia y jerarquía en la ficha de producto sobre el checkout nativo—stock, cuotas y promos por cantidad. Diseño y maquetado freelance en una semana; en vivo en ciervonegro.com.ar.",
+            disciplineTags: ["Ecommerce", "Tiendanube", "UX", "Freelance"],
+            url: "https://www.ciervonegro.com.ar/",
+            caseStudyUrl: "/projects/ciervo-negro",
+            technologies: ["Tiendanube", "UX ecommerce", "Diseño de tema", "Mobile-first"],
         },
         {
             id: "plotter",

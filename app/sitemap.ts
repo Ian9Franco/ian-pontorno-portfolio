@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/projects/informes-fng", priority: 0.8 },
     { path: "/projects/copenhagen", priority: 0.7 },
     { path: "/projects/pontorno-vault", priority: 0.7 },
+    { path: "/projects/ciervo-negro", priority: 0.7 },
     ...certificates.map((certificate) => ({
       path: `/certificates/${certificate.slug}`,
       priority: 0.5,

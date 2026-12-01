@@ -2,25 +2,36 @@
 @import "tw-animate-css";
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  /* Pearlescent light: warm paper + cool depth, not flat #fff */
+  --electric: #1d4eff;
+  --electric-bright: #3d7dff;
+  --electric-glow: rgb(29 78 255 / 28%);
+  --control-bg: rgb(255 252 248 / 82%);
+  --control-border: rgb(22 48 110 / 12%);
+  --control-border-hover: rgb(29 78 255 / 38%);
+  --control-beam: rgb(29 78 255 / 72%);
+  --control-muted: #6b7289;
+  --control-active: #121a2e;
+  --control-divider: rgb(22 48 110 / 14%);
+  --background: oklch(0.985 0.006 95);
+  --foreground: oklch(0.22 0.04 265);
+  --card: oklch(0.995 0.004 250 / 0.72);
+  --card-foreground: oklch(0.22 0.04 265);
+  --popover: oklch(0.99 0.005 250);
+  --popover-foreground: oklch(0.22 0.04 265);
+  --primary: oklch(0.22 0.04 265);
+  --primary-foreground: oklch(0.99 0.004 250);
+  --secondary: oklch(0.96 0.012 255);
+  --secondary-foreground: oklch(0.28 0.04 265);
+  --muted: oklch(0.955 0.01 250);
+  --muted-foreground: oklch(0.48 0.03 265);
+  --accent: oklch(0.94 0.02 264);
+  --accent-foreground: oklch(0.22 0.04 265);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: oklch(0.88 0.025 260 / 0.55);
+  --input: oklch(0.9 0.02 260);
+  --ring: var(--electric);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -38,6 +49,16 @@
 }
 
 .dark {
+  --electric: #5b8cff;
+  --electric-bright: #7aa8ff;
+  --electric-glow: rgb(91 140 255 / 35%);
+  --control-bg: rgb(15 15 15 / 85%);
+  --control-border: rgb(255 255 255 / 14%);
+  --control-border-hover: rgb(165 180 252 / 35%);
+  --control-beam: rgb(165 180 252 / 65%);
+  --control-muted: #737373;
+  --control-active: #f5f5f5;
+  --control-divider: rgb(255 255 255 / 15%);
   /* Updated background to match Felix's exact black tone */
   --background: #0f0f0f;
   --foreground: oklch(0.985 0 0);
@@ -76,6 +97,7 @@
 @theme inline {
   /* Added Inter font configuration */
   --font-sans: var(--font-inter);
+  --color-electric: var(--electric);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -176,18 +198,120 @@
 
   body {
     @apply bg-background text-foreground;
+    transition: background-color 0.35s ease, color 0.25s ease;
   }
 
-  .text-shadow-sm {
+  html:not(.dark) body {
+    background-color: #f4f2ee;
+    background-image:
+      radial-gradient(ellipse 95% 55% at 88% -8%, rgb(61 125 255 / 11%), transparent 58%),
+      radial-gradient(ellipse 70% 45% at 6% 102%, rgb(255 198 140 / 14%), transparent 52%),
+      linear-gradient(168deg, #fcfaf6 0%, #f3f5fa 42%, #e9edf7 100%);
+  }
+
+  html:not(.dark) .text-shadow-sm {
+    text-shadow: 0 1px 0 rgb(255 255 255 / 70%);
+  }
+
+  html:not(.dark) .text-shadow-md {
+    text-shadow: 0 1px 1px rgb(255 255 255 / 80%);
+  }
+
+  .dark .text-shadow-sm {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   }
 
-  .text-shadow-md {
+  .dark .text-shadow-md {
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
   }
 
   .text-shadow-lg {
     text-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+  }
+
+  html:not(.dark) .text-shadow-lg {
+    text-shadow: none;
+  }
+
+  html:not(.dark) .portfolio-surface {
+    background: linear-gradient(165deg, #ffffff 0%, #fbfcff 48%, #f6f8fc 100%);
+    border-color: rgb(22 48 110 / 11%);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 98%) inset,
+      0 10px 28px rgb(22 48 110 / 7%),
+      0 2px 6px rgb(22 48 110 / 4%);
+  }
+
+  html:not(.dark) .portfolio-surface:hover {
+    border-color: rgb(29 78 255 / 24%);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 98%) inset,
+      0 16px 40px rgb(29 78 255 / 10%),
+      0 4px 10px rgb(22 48 110 / 6%);
+  }
+
+  html:not(.dark) .activity-card {
+    background: linear-gradient(168deg, #ffffff 0%, #ffffff 42%, #f8faff 100%);
+    border-color: rgb(22 48 110 / 12%);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 100%) inset,
+      0 14px 36px rgb(22 48 110 / 8%),
+      0 3px 8px rgb(29 78 255 / 5%);
+  }
+
+  html:not(.dark) .activity-card:hover {
+    border-color: rgb(29 78 255 / 28%);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 100%) inset,
+      0 18px 44px rgb(29 78 255 / 12%),
+      0 6px 14px rgb(22 48 110 / 7%);
+  }
+
+  html:not(.dark) .btn-achievements {
+    color: #141a2e;
+    background: linear-gradient(180deg, #ffffff 0%, #f3f6fc 100%);
+    border: 1px solid rgb(22 48 110 / 14%);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 100%) inset,
+      0 8px 22px rgb(22 48 110 / 11%),
+      0 2px 4px rgb(22 48 110 / 6%);
+  }
+
+  html:not(.dark) .btn-achievements:hover {
+    color: #ffffff !important;
+    background: #1d4eff !important;
+    background-image: none !important;
+    border-color: #1d4eff !important;
+    box-shadow:
+      0 8px 26px rgb(29 78 255 / 32%),
+      0 2px 6px rgb(29 78 255 / 18%) !important;
+  }
+
+  html:not(.dark) .btn-muted-expand {
+    color: #3d465c;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f6fb 100%);
+    border: 1px solid rgb(22 48 110 / 12%);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 100%) inset,
+      0 6px 16px rgb(22 48 110 / 8%);
+  }
+
+  html:not(.dark) .btn-muted-expand:hover {
+    color: #1d4eff !important;
+    border-color: rgb(29 78 255 / 28%);
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    box-shadow:
+      0 8px 20px rgb(29 78 255 / 12%),
+      0 2px 6px rgb(22 48 110 / 6%);
+  }
+
+  html:not(.dark) .btn-muted-expand:hover span {
+    color: #1d4eff !important;
+  }
+
+  html:not(.dark) .hover-electric:hover {
+    color: var(--electric);
+    border-color: var(--electric-glow);
   }
 }
 

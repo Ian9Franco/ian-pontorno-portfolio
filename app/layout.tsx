@@ -4,7 +4,8 @@ import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import "./globals.css"
 import { LanguageProvider } from "@/components/language-context"
-import { LanguageToggle } from "@/components/language-toggle"
+import { ThemeProvider } from "@/components/theme-context"
+import { SiteControls } from "@/components/site-controls"
 import { IntelligenceTracker } from "@/components/intelligence-tracker"
 import { AnalyticsConsentBanner } from "@/components/analytics-consent-banner"
 import { siteMetaDescriptions } from "@/data/dictionaries"
@@ -156,8 +157,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.remove('dark');document.documentElement.dataset.theme='light';}else{document.documentElement.classList.add('dark');document.documentElement.dataset.theme='dark';}}catch(e){}})();`,
+          }}
+        />
         <meta name="description" lang="es" content={siteMetaDescriptions.es} />
         <link rel="alternate" type="text/plain" href="/llms.txt" />
         <script
@@ -172,15 +178,17 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <LanguageProvider>
-          <LanguageToggle />
-          <Suspense fallback={null}>{children}</Suspense>
-          <Suspense fallback={null}>
-            <IntelligenceTracker />
-          </Suspense>
-          <AnalyticsConsentBanner />
-          <Analytics />
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <SiteControls />
+            <Suspense fallback={null}>{children}</Suspense>
+            <Suspense fallback={null}>
+              <IntelligenceTracker />
+            </Suspense>
+            <AnalyticsConsentBanner />
+            <Analytics />
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

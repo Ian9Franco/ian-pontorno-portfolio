@@ -1,0 +1,135 @@
+.page {
+  position: relative;
+  overflow-x: clip;
+  overflow-wrap: anywhere;
+  background: #0c0b0a;
+  color: #f5f0e6;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(250, 204, 21, 0.08), transparent),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 3px,
+      rgba(255, 255, 255, 0.02) 3px,
+      rgba(255, 255, 255, 0.02) 4px
+    );
+}
+
+.page a:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 3px;
+}
+
+.page section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.kicker {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #facc15;
+}
+
+.title {
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.lede {
+  max-width: 40rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #c4bdb0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #0c0b0a;
+  background: #facc15;
+  border-radius: 2px;
+}
+
+.card {
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0.5rem;
+  padding: 1rem 1.15rem;
+}
+
+.muted {
+  color: #a8a095;
+}
+
+.navWrap {
+  position: sticky;
+  top: 4.5rem;
+  z-index: 20;
+  padding: 0.5rem 0;
+  background: linear-gradient(180deg, #0c0b0a 70%, transparent);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f5f0e6;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.pill:hover {
+  border-color: rgba(250, 204, 21, 0.5);
+  background: rgba(250, 204, 21, 0.08);
+}
+
+.num {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  color: #facc15;
+}
+
+.label {
+  color: #e8e2d6;
+}
+
+.clubGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.clubChip {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  padding: 0.25rem 0.5rem;
+  color: #f5f0e6;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.35);
+}

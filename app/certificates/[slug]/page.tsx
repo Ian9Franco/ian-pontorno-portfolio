@@ -35,25 +35,30 @@ export default async function CertificatePage({ params }: Props) {
   if (!certificate) notFound()
 
   return (
-    <main className="min-h-screen bg-background text-white px-6 py-16">
+    <main className="min-h-screen bg-background px-6 py-16 text-foreground">
       <article className="mx-auto flex max-w-4xl flex-col gap-6">
-        <Link href="/#activities" className="text-sm text-white/70 hover:text-white w-fit">
+        <Link
+          href="/#activities"
+          className="w-fit text-sm text-muted-foreground transition-colors hover:text-electric dark:hover:text-white"
+        >
           ← Portfolio
         </Link>
         <header className="flex flex-col gap-2">
-          <p className="text-xs uppercase tracking-wide text-violet-300">Certificate</p>
-          <h1 className="text-2xl font-medium sm:text-3xl">{certificate.title}</h1>
+          <p className="text-xs font-medium uppercase tracking-wide text-violet-700 dark:text-violet-300">
+            Certificate
+          </p>
+          <h1 className="text-2xl font-medium text-foreground sm:text-3xl">{certificate.title}</h1>
           {certificate.titleEs !== certificate.title && (
-            <p className="text-white/70">{certificate.titleEs}</p>
+            <p className="text-muted-foreground">{certificate.titleEs}</p>
           )}
-          <p className="text-sm text-white/60">
+          <p className="text-sm text-muted-foreground">
             {certificate.issuer} · {certificate.date}
           </p>
         </header>
         <img
           src={certificate.image}
           alt={`${certificate.title} certificate from ${certificate.issuer}`}
-          className="w-full rounded-xl border border-white/10 bg-white object-contain"
+          className="w-full rounded-xl border border-border bg-white object-contain shadow-sm dark:border-white/10 dark:shadow-none"
         />
       </article>
     </main>
