@@ -3,7 +3,6 @@
 import { motion } from "framer-motion"
 import { useLanguage } from "./language-context"
 import { dictionaries, contactLinks } from "@/data/dictionaries"
-import { AgentGreetingForm } from "./agent-greeting-form"
 import { openConsentPreferences } from "@/lib/analytics-consent"
 
 const socialLinks = [
@@ -160,10 +159,6 @@ export function Footer() {
             {t.footer.noteLabel}
           </summary>
           <p className="mt-3 text-[11px] leading-relaxed text-neutral-500">{t.footer.note}</p>
-          <div className="mt-4 flex flex-col gap-4">
-            <p className="text-[11px] leading-relaxed text-neutral-500">{t.footer.guestbook.body}</p>
-            <AgentGreetingForm />
-          </div>
         </details>
       </div>
     </footer>

@@ -152,9 +152,17 @@
   color: #44403a;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
+  .page {
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0 1.65rem,
+      rgba(30, 58, 95, 0.13) 1.65rem 1.68rem
+    );
+  }
+
   .sheet {
-    margin-left: 0.35rem;
+    margin-left: 0;
   }
 }
 

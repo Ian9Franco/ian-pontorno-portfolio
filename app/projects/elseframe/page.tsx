@@ -133,13 +133,20 @@ export default function ElseframeCaseStudyPage() {
 
         <section id="craft" className="space-y-3">
           <h2 className="text-2xl font-extrabold uppercase tracking-tight text-[#1a120c]">
-            {isEs ? "El oficio, antes que la UI" : "The craft, before the UI"}
+            {isEs ? "Tres chats, un house style" : "Three chats, one house style"}
           </h2>
-          <p className={`${styles.muted} text-sm leading-relaxed sm:text-base`}>
-            {isEs
-              ? "La guía núcleo ordena trama, personaje, escena, página y viñeta. Cada página tiene un dueño emocional. Green Truck, Mativerse, Hush, Distrito Nulo, Primer Vuelo y Beyonders no son flavor text: los dossiers se abren con capítulos concretos. Ian no mutó. Compensa con ingeniería. Esa diferencia es el producto."
-              : "The core guide orders plot, character, scene, page, and panel. Every page has an emotional owner. Green Truck, Mativerse, Hush, Distrito Nulo, Primer Vuelo, and Beyonders are not flavor text: dossiers open on specific chapters. Ian did not mutate. He compensates with engineering. That difference is the product."}
-          </p>
+          <div className={`${styles.muted} space-y-3 text-sm leading-relaxed sm:text-base`}>
+            <p>
+              {isEs
+                ? "El guion no entra directo al modelo de imagen. El chat de narrativa cierra la escena y entrega un constructo. El chat de prompts lo convierte en una página: cuántas viñetas, quién es el dueño emocional, qué recurso visual lleva el cambio, y si el render es Base o Emphasis. El chat de generación no reescribe la historia: entinta. Un sheet aporta identidad (cara, traje, color) y se descarta su acabado. Una página publicada aporta solo tinta, peso de línea y cel shading de dos o tres tonos. Si el sheet parece 3D, se redibuja."
+                : "The script does not go straight into the image model. The narrative chat closes the scene and hands over a construct. The prompt chat turns it into a page: how many panels, who owns it emotionally, which visual device carries the change, and whether the render is Base or Emphasis. The generation chat does not rewrite the story: it inks. A sheet supplies identity (face, costume, color) and its finish is discarded. A published page supplies only ink, line weight, and two-to-three-tone cel shading. If the sheet looks 3D, it gets redrawn."}
+            </p>
+            <p>
+              {isEs
+                ? "Los autores de referencia son herramientas, no un disfraz. Hickman cuando el tablero tiene que cambiar de verdad. Moore cuando una escena tiene que rimar con otra y desmontar un poder. Gillen para lo que un personaje quiere y no dice. Fraction para el cansancio y el detalle mundano. Whedon para que un grupo de tres a seis no hable como un solo coro. Waid cuando el dilema moral tiene que sentirse. No se nombran en el prompt visual. El cómic es vertical por defecto, proporción de página americana, y el diálogo no describe lo que la viñeta ya muestra."
+                : "The reference writers are tools, not a costume. Hickman when the board has to actually change. Moore when a scene has to rhyme with another and take a power apart. Gillen for what a character wants and will not say. Fraction for fatigue and the mundane detail. Whedon so a group of three to six does not speak as one chorus. Waid when the moral stake has to be felt. Their names stay out of the visual prompt. The comic is vertical by default, American page proportion, and dialogue does not describe what the panel already shows."}
+            </p>
+          </div>
         </section>
 
         <section id="pieces" className="grid gap-3 sm:grid-cols-2">
