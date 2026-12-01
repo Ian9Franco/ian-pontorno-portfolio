@@ -9,6 +9,7 @@ import { useLanguage } from "@/components/language-context"
 import { fira } from "@/lib/utils"
 import styles from "./mim-case-study.module.css"
 import liveStyles from "@/components/live-demo-button.module.css"
+import { CaseStudyBack } from "@/components/case-study-back"
 import { Tag } from "@/components/tag"
 import animation from "@/components/mim-animation.module.css"
 
@@ -198,6 +199,7 @@ export default function MimCaseStudyPage() {
 
   return (
     <main className={`${styles.page} min-h-screen text-neutral-200 pt-20 pb-16 px-5 sm:px-8 selection:bg-indigo-500/30 selection:text-indigo-200`}>
+      <CaseStudyBack />
       <div className={styles.gridBackground} aria-hidden="true" />
 
       <div className="relative z-10 max-w-4xl mx-auto space-y-12 sm:space-y-16">
@@ -209,14 +211,7 @@ export default function MimCaseStudyPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
         >
-          <Link
-            href="/"
-            className="group inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors"
-          >
-            <span className="inline-block transition-transform duration-200 group-hover:-translate-x-1">←</span>
-            <span>{isEs ? "Ian Pontorno / Portafolio" : "Ian Pontorno / Portfolio"}</span>
-          </Link>
-          <div className="flex max-w-full flex-wrap items-center gap-3">
+          <div className="flex max-w-full flex-wrap items-center justify-end gap-3">
             <span className={`${fira.className} max-w-full text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 shadow-sm flex items-center gap-2`}>
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
               <span>{isEs ? "Caso de estudio · Flagship actual" : "Case study · Current flagship"}</span>

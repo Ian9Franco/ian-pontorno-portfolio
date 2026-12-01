@@ -154,10 +154,35 @@
   border-top: 3px solid #1a120c;
 }
 
+.readButton,
+.repoButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 3px solid #1a120c;
+  background: #facc15;
+  color: #1a120c;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.75rem;
+  box-shadow: 3px 3px 0 #1a120c;
+}
+
+.readButton:hover,
+.repoButton:hover {
+  background: #f43f5e;
+  color: #fff;
+}
+
+.repoButton {
+  background: #fff;
+}
+
 .navWrap {
-  position: sticky;
-  top: 4.75rem;
-  z-index: 40;
+  position: static;
+  z-index: 1;
   display: flex;
   justify-content: flex-start;
 }

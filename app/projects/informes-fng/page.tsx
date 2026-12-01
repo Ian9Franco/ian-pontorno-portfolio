@@ -1,11 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
 import { useLanguage } from "@/components/language-context"
 import { fira } from "@/lib/utils"
-import { Tag } from "@/components/tag"
-import liveStyles from "@/components/live-demo-button.module.css"
+import { CaseStudyBack } from "@/components/case-study-back"
 import styles from "./informes.module.css"
 
 export default function InformesCaseStudyPage() {
@@ -41,9 +39,9 @@ export default function InformesCaseStudyPage() {
 
   return (
     <main className={`${styles.page} min-h-screen px-5 pb-16 pt-20 sm:px-8`}>
+      <CaseStudyBack />
       <div className={`${styles.sheet} relative z-10 mx-auto max-w-4xl space-y-12 sm:space-y-16`}>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1e3a5f]/20 pb-4">
-          <Link href="/" className={`${fira.className} text-xs uppercase tracking-wider text-[#1e3a5f]`}>{isEs ? "← Portafolio" : "← Portfolio"}</Link>
+        <div className="flex flex-wrap items-center justify-end gap-3 border-b border-[#1e3a5f]/20 pb-4">
           <span className={`${fira.className} text-[11px] uppercase tracking-wider text-[#9f1239]`}>
             {isEs ? "Libreta · Operaciones" : "Ledger · Operations"}
           </span>
@@ -60,12 +58,11 @@ export default function InformesCaseStudyPage() {
             </p>
             <div className="flex flex-wrap gap-2">
               {["Next.js 15.5", "React 19", "Supabase", "pdf-lib"].map((tag) => (
-                <Tag key={tag}>{tag}</Tag>
+                <span key={tag} className={styles.chip}>{tag}</span>
               ))}
             </div>
-            <a href="https://github.com/Ian9Franco/INFORMES_FNG" target="_blank" rel="noopener noreferrer" className={liveStyles.githubButton}>
-              <Image src="/icons/readme.png" alt="" width={14} height={14} className={liveStyles.githubIcon} />
-              <span>GitHub</span>
+            <a href="https://github.com/Ian9Franco/INFORMES_FNG" target="_blank" rel="noopener noreferrer" className={styles.repoButton}>
+              GitHub
             </a>
           </div>
           <div className={styles.stamp} aria-hidden="true">{isEs ? "A4" : "A4"}<br />{isEs ? "lunes" : "monday"}</div>
@@ -131,7 +128,7 @@ export default function InformesCaseStudyPage() {
           </div>
           <div className="flex flex-wrap gap-2">
             {["Next.js 15.5", "React 19.1", "TypeScript 5.8", "CSS propio", "@supabase/supabase-js 2.117", "Motion 14", "pdf-lib", "html-to-image", "PGlite (tests)"].map((tech) => (
-              <Tag key={tech}>{tech}</Tag>
+              <span key={tech} className={styles.chip}>{tech}</span>
             ))}
           </div>
         </section>

@@ -4,7 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { useLanguage } from "@/components/language-context"
 import { fira } from "@/lib/utils"
-import liveStyles from "@/components/live-demo-button.module.css"
+import { CaseStudyBack } from "@/components/case-study-back"
 import styles from "./elseframe.module.css"
 
 const covers = [
@@ -60,11 +60,9 @@ export default function ElseframeCaseStudyPage() {
 
   return (
     <main className={`${styles.page} min-h-screen px-4 pb-16 pt-20 sm:px-8`}>
+      <CaseStudyBack />
       <div className="relative z-10 mx-auto max-w-5xl space-y-10 sm:space-y-14">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link href="/" className={`${fira.className} text-xs font-bold uppercase tracking-wider text-[#1a120c]`}>
-            {isEs ? "← Portafolio" : "← Portfolio"}
-          </Link>
+        <div className="flex flex-wrap items-center justify-end gap-3">
           <span className={`${styles.badge} ${fira.className}`}>{isEs ? "Número 01 · Elseframe" : "Issue 01 · Elseframe"}</span>
         </div>
 
@@ -78,13 +76,12 @@ export default function ElseframeCaseStudyPage() {
                 : "Plot decides what happens. Character decides what it means. The panel decides where the reader looks. These covers and sheets are the canon the reader and the editor have to obey."}
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="https://elseframe-comics.vercel.app/" target="_blank" rel="noopener noreferrer" className={liveStyles.liveButton}>
+              <a href="https://elseframe-comics.vercel.app/" target="_blank" rel="noopener noreferrer" className={styles.readButton}>
                 <span>{isEs ? "Leer" : "Read"}</span>
-                <span className={liveStyles.arrow}>↗</span>
+                <span aria-hidden="true">↗</span>
               </a>
-              <a href="https://github.com/Ian9Franco/ElseframeComics" target="_blank" rel="noopener noreferrer" className={liveStyles.githubButton}>
-                <Image src="/icons/readme.png" alt="" width={14} height={14} className={liveStyles.githubIcon} />
-                <span>GitHub</span>
+              <a href="https://github.com/Ian9Franco/ElseframeComics" target="_blank" rel="noopener noreferrer" className={styles.repoButton}>
+                GitHub
               </a>
             </div>
           </div>

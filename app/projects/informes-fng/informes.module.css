@@ -71,10 +71,37 @@
   line-height: 1.2;
 }
 
+.chip {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  color: #14233b;
+  background: #fff;
+  border: 1px solid #1e3a5f;
+  border-radius: 999px;
+  padding: 0.15rem 0.5rem;
+}
+
+.repoButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #14233b;
+  background: #fff;
+  border: 1px solid #1e3a5f;
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.65rem;
+}
+
+.repoButton:hover {
+  background: #1e3a5f;
+  color: #fff;
+}
+
 .navWrap {
-  position: sticky;
-  top: 4.75rem;
-  z-index: 30;
+  position: static;
 }
 
 .nav {

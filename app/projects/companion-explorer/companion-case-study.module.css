@@ -74,9 +74,7 @@
 }
 
 .stickyNavContainer {
-  position: sticky;
-  top: 4.75rem;
-  z-index: 40;
+  position: static;
   display: flex;
   justify-content: center;
   width: 100%;

@@ -6,6 +6,7 @@ import { Download } from "lucide-react"
 import { motion } from "framer-motion"
 import { useLanguage } from "@/components/language-context"
 import { fira } from "@/lib/utils"
+import { CaseStudyBack } from "@/components/case-study-back"
 import { Tag } from "@/components/tag"
 import liveStyles from "@/components/live-demo-button.module.css"
 import styles from "./companion-case-study.module.css"
@@ -96,6 +97,7 @@ export default function CompanionCaseStudyPage() {
     <main
       className={`${styles.page} min-h-screen px-5 pb-16 pt-20 text-neutral-200 selection:bg-emerald-500/25 selection:text-emerald-100 sm:px-8`}
     >
+      <CaseStudyBack />
       <div className={styles.gridBackground} aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-4xl space-y-12 sm:space-y-16">
@@ -105,13 +107,6 @@ export default function CompanionCaseStudyPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
         >
-          <Link
-            href="/"
-            className="group inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white"
-          >
-            <span className="inline-block transition-transform duration-200 group-hover:-translate-x-1">←</span>
-            <span>{isEs ? "Ian Pontorno / Portafolio" : "Ian Pontorno / Portfolio"}</span>
-          </Link>
           <span
             className={`${fira.className} flex max-w-full items-center gap-2 rounded-full border border-[#f4f1ea]/20 bg-[#f4f1ea]/5 px-3 py-1 text-[11px] uppercase tracking-wider text-[#f4f1ea] shadow-sm`}
           >

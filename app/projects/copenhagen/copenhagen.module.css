@@ -93,9 +93,7 @@
 }
 
 .navWrap {
-  position: sticky;
-  top: 4.75rem;
-  z-index: 30;
+  position: static;
 }
 
 .nav {

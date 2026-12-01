@@ -6,6 +6,7 @@ import { useLanguage } from "@/components/language-context"
 import { fira } from "@/lib/utils"
 import { Tag } from "@/components/tag"
 import liveStyles from "@/components/live-demo-button.module.css"
+import { CaseStudyBack } from "@/components/case-study-back"
 
 export default function PontornoVaultPage() {
   const { language } = useLanguage()
@@ -13,10 +14,8 @@ export default function PontornoVaultPage() {
 
   return (
     <main className="min-h-screen overflow-x-clip bg-[#0c0a09] px-5 pb-16 pt-20 text-stone-200 [overflow-wrap:anywhere] sm:px-8">
+      <CaseStudyBack />
       <div className="mx-auto max-w-3xl space-y-10">
-        <Link href="/" className="text-sm text-stone-400 hover:text-white">
-          {isEs ? "← Ian Pontorno / Portafolio" : "← Ian Pontorno / Portfolio"}
-        </Link>
         <header className="flex flex-wrap items-end justify-between gap-6 border-b border-amber-700/40 pb-8">
           <div className="space-y-3">
             <p className={`${fira.className} text-[11px] uppercase tracking-[0.2em] text-amber-300`}>

@@ -6,6 +6,7 @@ import { useLanguage } from "@/components/language-context"
 import liveStyles from "@/components/live-demo-button.module.css"
 import { fira } from "@/lib/utils"
 import { Tag } from "@/components/tag"
+import { CaseStudyBack } from "@/components/case-study-back"
 import styles from "./copenhagen.module.css"
 
 export default function CopenhagenCaseStudyPage() {
@@ -14,9 +15,9 @@ export default function CopenhagenCaseStudyPage() {
 
   return (
     <main className={`${styles.page} min-h-screen px-5 pb-16 pt-20 sm:px-8`}>
+      <CaseStudyBack />
       <div className="relative z-10 mx-auto max-w-4xl space-y-12 sm:space-y-16">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-6">
-          <Link href="/" className="text-sm text-neutral-400 hover:text-white">{isEs ? "← Ian Pontorno / Portafolio" : "← Ian Pontorno / Portfolio"}</Link>
+        <div className="flex flex-wrap items-center justify-end gap-3 border-b border-white/10 pb-6">
           <span className={`${fira.className} rounded-full border border-sky-300/30 px-3 py-1 text-[11px] uppercase tracking-wider text-sky-100`}>
             {isEs ? "Caso de estudio · Privado" : "Case study · Private"}
           </span>
