@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Companion Explorer Case Study | Ian Pontorno",
   description:
-    "Companion Explorer replaces Smart Scan: a Windows media explorer with a Next.js interface and a .NET 9 catalog that does not write into the user's folders.",
+    "Companion Explorer is a Windows explorer for local photos, video, and audio. Next.js draws the interface. .NET 9 catalogs files and does not write into the user's folders.",
   alternates: { canonical: "/projects/companion-explorer" },
   openGraph: {
     title: "Companion Explorer — Case Study",

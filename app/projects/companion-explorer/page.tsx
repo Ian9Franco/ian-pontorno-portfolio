@@ -31,13 +31,13 @@ export default function CompanionCaseStudyPage() {
     },
     {
       id: "media",
-      name: isEs ? "Pipeline de medios — miniatura vs original" : "Media pipeline — thumbnail vs original",
+      name: isEs ? "Miniatura ≠ archivo original" : "Thumbnail ≠ original file",
       badge: "IShellItemImageFactory · HTTP ranges",
       glowColor: "rgba(16, 185, 129, 0.3)",
       borderColor: "hover:border-emerald-500/35",
       description: isEs
-        ? "La grilla pide miniaturas al caché del shell de Windows (`ThumbnailService`). El visor abre el archivo original con otro request. Smart Scan mezclaba interfaz y Pillow en un hilo: la foto a tamaño real esperaba detrás de la grilla. Esa separación es el cambio de producto."
-        : "The grid pulls thumbnails from the Windows shell cache (`ThumbnailService`). The viewer opens the original file on a separate request. Smart Scan mixed UI and Pillow on one thread: full-size photos waited behind the grid. That split is the product shift.",
+        ? "La grilla pide `/thumb` al caché del shell (`ThumbnailService`, `IShellItemImageFactory`). El visor pide `/file` con rangos HTTP, otro request. Si miniatura y original comparten cola, la foto a tamaño real espera detrás de la grilla."
+        : "The grid asks `/thumb` from the shell cache (`ThumbnailService`, `IShellItemImageFactory`). The viewer asks `/file` with HTTP ranges, a separate request. If thumbnail and original share a queue, the full-size photo waits behind the grid.",
       highlights: isEs
         ? ["Grilla virtualizada", "Visor con transform desde la tarjeta", "Miniatura no bloquea el original"]
         : ["Virtualized grid", "Viewer animates from the card", "Thumbnail never blocks the original"],
@@ -57,7 +57,7 @@ export default function CompanionCaseStudyPage() {
     },
     {
       id: "brain",
-      name: isEs ? "Modo cerebro — búsqueda visual" : "Brain mode — visual search",
+      name: isEs ? "Cerebro — /brain/*" : "Brain — /brain/*",
       badge: isEs ? "Embedding · ONNX · roadmap" : "Embedding · ONNX · roadmap",
       glowColor: "rgba(56, 189, 248, 0.25)",
       borderColor: "hover:border-sky-500/35",
@@ -88,7 +88,7 @@ export default function CompanionCaseStudyPage() {
     },
     {
       value: "MediaSource",
-      label: isEs ? "Front desacoplado" : "Decoupled UI",
+      label: "MediaSource",
       detail: isEs ? "Grilla y visor no saben SQLite vs carpeta" : "Grid and viewer ignore SQLite vs folder",
     },
   ]
@@ -189,9 +189,9 @@ export default function CompanionCaseStudyPage() {
             className={styles.stickyNav}
           >
             {[
-              ["challenge", isEs ? "Desafío" : "Challenge"],
+              ["challenge", isEs ? "Problema" : "Problem"],
               ["layers", isEs ? "Capas" : "Layers"],
-              ["architecture", isEs ? "Arquitectura" : "Architecture"],
+              ["architecture", "HTTP"],
               ["brain", isEs ? "Cerebro" : "Brain"],
               ["stack", "Stack"],
             ].map(([id, label], index) => (
@@ -211,12 +211,12 @@ export default function CompanionCaseStudyPage() {
           viewport={{ once: true }}
         >
           <p className={`${fira.className} relative z-10 mb-3 text-[11px] font-medium uppercase tracking-wider text-[#f4f1ea]/90`}>
-            {isEs ? "Filosofía del proyecto" : "Project philosophy"}
+            {isEs ? "Orden del producto" : "Product order"}
           </p>
           <p className="relative z-10 text-base font-normal leading-relaxed italic text-neutral-200 sm:text-lg">
             {isEs
-              ? "“La búsqueda con IA se suma encima del explorador, cuando listar y ver ya se sienten mejor que abrir el Explorador. Este repo no continúa Smart Scan: lo usa como referencia de lo que no hay que repetir.”"
-              : "“Search with AI layers on after browsing feels better than Windows Explorer. This repo does not continue Smart Scan: it keeps that project as a reference for what not to repeat.”"}
+              ? "“Buscar por significado se suma después de que mirar, filtrar y abrir ya se sienten mejor que el Explorador de archivos. No reemplaza los filtros ni la línea de tiempo.”"
+              : "“Search by meaning comes after browsing, filtering, and opening already feel better than File Explorer. It does not replace filters or the timeline.”"}
           </p>
         </motion.section>
 
@@ -229,7 +229,7 @@ export default function CompanionCaseStudyPage() {
         >
           <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 transition-colors hover:border-white/[0.16] sm:col-span-2">
             <p className={`${fira.className} text-[11px] font-medium uppercase tracking-wider text-[#f4f1ea]/85`}>
-              {isEs ? "Mi rol y alcance" : "My role & scope"}
+              {isEs ? "Un repo, un binario" : "One repo, one binary"}
             </p>
             <p className="mt-2.5 text-sm leading-relaxed text-neutral-300">
               {isEs
@@ -272,19 +272,19 @@ export default function CompanionCaseStudyPage() {
           <div className="flex min-w-0 flex-wrap items-center gap-3">
             <span className={styles.sectionBadge}>01</span>
             <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-              {isEs ? "El desafío de ingeniería" : "The engineering challenge"}
+              {isEs ? "Grilla, filtro, original" : "Grid, filter, original"}
             </h2>
           </div>
           <div className="space-y-4 text-sm leading-relaxed text-neutral-300 sm:text-base">
             <p>
               {isEs
-                ? "Quien guarda miles de fotos en disco no necesita otro visor lento: necesita ver la grilla al instante, filtrar por tipo y fecha, abrir el original sin esperar detrás de una cola de procesamiento, y saber que el programa no tocó sus carpetas. Smart Scan fallaba en el último punto de rendimiento percibido: un servidor de un hilo atendía UI y Pillow."
-                : "Someone storing thousands of photos on disk does not need another slow viewer: they need an instant grid, filters by type and date, the original file without waiting behind a processing queue, and confidence the app never touched their folders. Smart Scan failed on perceived performance: one thread served both UI and Pillow."}
+                ? "El problema es una carpeta grande de fotos, video y audio en disco. Hace falta la grilla al instante, filtro por tipo y fecha, el original sin esperar detrás de la cola de miniaturas, y la certeza de que el programa no movió ni renombró nada. El catálogo vive en SQLite, en app data. Las carpetas del usuario solo se leen."
+                : "The problem is a large folder of photos, video, and audio on disk. It needs an instant grid, filters by type and date, the original file without waiting behind the thumbnail queue, and certainty the program never moved or renamed anything. The catalog lives in SQLite, in app data. User folders are read only."}
             </p>
             <p>
               {isEs
-                ? "Companion separa presentación (Next.js), contrato HTTP (API en loopback) y trabajo de disco (.NET). La grilla solo pide filas visibles; el visor anima desde la tarjeta; el escaneo cataloga sin escribir en el árbol del usuario."
-                : "Companion splits presentation (Next.js), HTTP contract (loopback API), and disk work (.NET). The grid only requests visible rows; the viewer animates from the card; scanning catalogs without writing into the user’s tree."}
+                ? "Host (WPF + WebView2), front (page.tsx, lib/api.ts, MediaSource) y CompanionExplorer.Core se hablan por HTTP en 127.0.0.1:5080. La grilla pagina de a 240 ítems. El visor pide /file con rangos. El escaneo escribe catalog.db en app data, no en el árbol del usuario."
+                : "Host (WPF + WebView2), the front (page.tsx, lib/api.ts, MediaSource), and CompanionExplorer.Core talk over HTTP on 127.0.0.1:5080. The grid pages 240 items at a time. The viewer requests /file with ranges. The scan writes catalog.db in app data, not in the user’s tree."}
             </p>
           </div>
         </motion.section>
@@ -301,7 +301,7 @@ export default function CompanionCaseStudyPage() {
             <div className="flex min-w-0 flex-wrap items-center gap-3">
               <span className={styles.sectionBadge}>02</span>
               <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                {isEs ? "Capas de dominio" : "Domain layers"}
+                {isEs ? "CatalogStore, thumb, BrandStore, cerebro" : "CatalogStore, thumb, BrandStore, brain"}
               </h2>
             </div>
             <p className="mt-1 text-xs text-neutral-400 sm:text-sm">
@@ -362,7 +362,7 @@ export default function CompanionCaseStudyPage() {
           <div className="flex min-w-0 flex-wrap items-center gap-3">
             <span className={styles.sectionBadge}>03</span>
             <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-              {isEs ? "Arquitectura en tres piezas" : "Three-piece architecture"}
+              {isEs ? "Host, front, Core" : "Host, front, Core"}
             </h2>
           </div>
 
@@ -370,7 +370,7 @@ export default function CompanionCaseStudyPage() {
             <div className="grid grid-cols-1 gap-3.5 text-center sm:grid-cols-3">
               <div className={styles.archBox}>
                 <p className={`${fira.className} text-[11px] font-semibold uppercase tracking-wider text-[#f4f1ea]/90`}>
-                  {isEs ? "1. Presentación" : "1. Presentation"}
+                  {isEs ? "1. Host + front" : "1. Host + front"}
                 </p>
                 <p className="mt-1.5 text-xs leading-relaxed text-neutral-300">
                   {isEs ? "WebView2 · Next.js (dev) · export estático (ZIP)" : "WebView2 · Next.js (dev) · static export (ZIP)"}
@@ -386,7 +386,7 @@ export default function CompanionCaseStudyPage() {
               </div>
               <div className={styles.archBox}>
                 <p className={`${fira.className} text-[11px] font-semibold uppercase tracking-wider text-[#f4f1ea]/90`}>
-                  {isEs ? "3. Núcleo .NET" : "3. .NET core"}
+                  CompanionExplorer.Core
                 </p>
                 <p className="mt-1.5 text-xs leading-relaxed text-neutral-300">
                   CatalogStore · ThumbnailService · BrainSearch
@@ -395,8 +395,8 @@ export default function CompanionCaseStudyPage() {
             </div>
             <p className="text-xs leading-relaxed text-neutral-300 sm:text-sm">
               {isEs
-                ? "El front no recorre el disco ni genera miniaturas. `page.tsx` concentra estado; `api.ts` traduce HTTP; el Host solo abre la ventana y reacciona a `brain-mode:on/off` para el icono de bandeja. Esa frontera evita volver al acoplamiento estilo Smart Scan."
-                : "The front end never walks the disk or generates thumbnails. `page.tsx` holds UI state; `api.ts` speaks HTTP; the Host only opens the window and handles `brain-mode:on/off` for the tray icon. That boundary avoids Smart Scan–style coupling."}
+                ? "El front no recorre el disco ni genera miniaturas. `page.tsx` concentra estado; `api.ts` traduce HTTP; el Host solo abre la ventana y reacciona a `brain-mode:on/off` para el icono de bandeja. Listados, conteos y archivos salen de `127.0.0.1:5080`."
+                : "The front end never walks the disk or generates thumbnails. `page.tsx` holds UI state; `api.ts` speaks HTTP; the Host only opens the window and handles `brain-mode:on/off` for the tray icon. Listings, counts, and files come from `127.0.0.1:5080`."}
             </p>
           </div>
         </motion.section>
@@ -413,7 +413,7 @@ export default function CompanionCaseStudyPage() {
             <div className="flex min-w-0 flex-wrap items-center gap-3">
               <span className={styles.sectionBadge}>04</span>
               <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                {isEs ? "Modo cerebro y reglas de operación" : "Brain mode & operating rules"}
+                {isEs ? "Cerebro: buscar por significado" : "Brain: search by meaning"}
               </h2>
             </div>
           </div>
@@ -433,7 +433,7 @@ export default function CompanionCaseStudyPage() {
 
           <div className="rounded-xl border border-sky-500/20 bg-sky-950/20 p-5 sm:p-6">
             <p className={`${fira.className} mb-2 text-[11px] font-medium uppercase tracking-wider text-sky-300/90`}>
-              {isEs ? "Invariante del cerebro" : "Brain invariant"}
+              Embedding
             </p>
             <p className="text-sm italic leading-relaxed text-neutral-200 sm:text-base">
               {isEs
@@ -459,7 +459,7 @@ export default function CompanionCaseStudyPage() {
           <div className="flex min-w-0 flex-wrap items-center gap-3">
             <span className={styles.sectionBadge}>05</span>
             <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-              {isEs ? "Stack tecnológico" : "Technology stack"}
+              {isEs ? "Stack" : "Stack"}
             </h2>
           </div>
           <div className="flex flex-wrap gap-2">

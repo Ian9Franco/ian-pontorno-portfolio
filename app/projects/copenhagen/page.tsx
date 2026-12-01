@@ -7,6 +7,7 @@ import liveStyles from "@/components/live-demo-button.module.css"
 import { fira } from "@/lib/utils"
 import { Tag } from "@/components/tag"
 import { CaseStudyBack } from "@/components/case-study-back"
+import { AgentGreetingForm } from "@/components/agent-greeting-form"
 import styles from "./copenhagen.module.css"
 
 export default function CopenhagenCaseStudyPage() {
@@ -28,12 +29,12 @@ export default function CopenhagenCaseStudyPage() {
             <p className={styles.kicker}>{isEs ? "Copenhagen · privado" : "Copenhagen · private"}</p>
             <h1 className={styles.title}>Radar</h1>
             <p className={`${fira.className} text-sm text-sky-100/80`}>
-              {isEs ? "Radar de oportunidades · la postulación sigue siendo manual" : "Opportunity radar · applying stays manual"}
+              {isEs ? "mercado → evidencia → gaps → decisión humana" : "market → evidence → gaps → human decision"}
             </p>
             <p className="max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">
               {isEs
-                ? "Copenhagen invierte la búsqueda laboral: primero el mercado, después la evidencia real, después los huecos, y al final una decisión humana. No elige un rubro por adelantado ni manda un CV. El repositorio y el tablero son privados. Acá está el sistema, no las búsquedas."
-                : "Copenhagen reverses a job search: market first, then real evidence, then gaps, then a human decision. It does not pick a field in advance and it does not send a CV. The repository and the dashboard stay private. This page is the system, not the listings."}
+                ? "Lo armé para irme. Copenhagen es la ciudad que tengo en la cabeza —la tecnología, la comida, la calle— y no es la única. El repo es donde esas metas dejan de ser un deseo: primero el mercado, después la evidencia, después los huecos, y la decisión la sigo tomando yo. No manda un CV. El tablero y las búsquedas quedan privados."
+                : "I built it in order to leave. Copenhagen is the city I keep in my head —the technology, the food, the street— and it is not the only one. The repo is where those goals stop being a wish: market first, then evidence, then gaps, and I still make the decision. It does not send a CV. The dashboard and the listings stay private."}
             </p>
             <div className="flex flex-wrap gap-2">
               {["Next.js 15.5", "Node radar", "Zod 4", "GitHub Actions"].map((tag) => (
@@ -54,8 +55,8 @@ export default function CopenhagenCaseStudyPage() {
         <div className={styles.navWrap}>
           <nav className={styles.nav} aria-label={isEs ? "Secciones" : "Sections"}>
             {(isEs
-              ? [["tracks", "Vías"], ["radar", "Radar"], ["hello", "Saludos"], ["pipeline", "Postulaciones"], ["stack", "Tecnología"]]
-              : [["tracks", "Tracks"], ["radar", "Radar"], ["hello", "Hellos"], ["pipeline", "Applications"], ["stack", "Stack"]]
+              ? [["tracks", "MAIN"], ["radar", "Pase"], ["hello", "/api/hello"], ["pipeline", "applied"], ["stack", "Stack"]]
+              : [["tracks", "MAIN"], ["radar", "Pass"], ["hello", "/api/hello"], ["pipeline", "applied"], ["stack", "Stack"]]
             ).map(([id, label], i) => (
               <a key={id} href={`#${id}`} className={styles.pill}>
                 <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
@@ -66,18 +67,18 @@ export default function CopenhagenCaseStudyPage() {
         </div>
 
         <section className={styles.panel}>
-          <p className={`${fira.className} mb-3 text-[11px] uppercase tracking-wider text-sky-200`}>{isEs ? "Filosofía" : "Philosophy"}</p>
-          <p className="text-base italic leading-relaxed text-neutral-100 sm:text-lg">
+          <p className={`${fira.className} mb-3 text-[11px] uppercase tracking-wider text-sky-200`}>{isEs ? "Por qué se llama así" : "Why it is called that"}</p>
+          <p className="text-base leading-relaxed text-neutral-100 sm:text-lg">
             {isEs
-              ? "“Encontrar oportunidades sin obligar a elegir primero un rubro, un título o una única versión del CV.”"
-              : "“Find opportunities without forcing a field, a job title, or a single version of the CV first.”"}
+              ? "Quiero conocer el mundo. Copenhagen es el nombre que le puse porque es la ciudad a la que quiero llegar: cómo se vive, qué se come, qué se construye ahí. Otras ciudades entran en la misma lista. Este proyecto es el lugar donde vuelco eso. MAIN, SIDE, el pase de cada 8 horas y el estado applied son el intento de volverlo concreto."
+              : "I want to know the world. I named it Copenhagen because that is the city I want to reach: how people live there, what they eat, what gets built. Other cities sit on the same list. This project is where I put that. MAIN, SIDE, the pass every 8 hours, and the applied status are the attempt to make it concrete."}
           </p>
         </section>
 
         <section id="tracks" className="space-y-4 border-t border-white/10 pt-12">
           <div className="flex flex-wrap items-center gap-3">
             <span className={styles.badge}>01</span>
-            <h2 className="text-xl font-semibold text-white sm:text-2xl">{isEs ? "Dos vías, el mismo pase" : "Two tracks, one pass"}</h2>
+            <h2 className="text-xl font-semibold text-white sm:text-2xl">MAIN / SIDE</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <article className={styles.card}>
@@ -102,7 +103,7 @@ export default function CopenhagenCaseStudyPage() {
         <section id="radar" className="space-y-4 border-t border-white/10 pt-12">
           <div className="flex flex-wrap items-center gap-3">
             <span className={styles.badge}>02</span>
-            <h2 className="text-xl font-semibold text-white sm:text-2xl">{isEs ? "Radar de oportunidades" : "Opportunity radar"}</h2>
+            <h2 className="text-xl font-semibold text-white sm:text-2xl">{isEs ? "Pase cada 8 h, minuto 23 UTC" : "Pass every 8 h, minute 23 UTC"}</h2>
           </div>
           <div className="space-y-3 text-sm leading-relaxed text-neutral-300 sm:text-base">
             <p>
@@ -126,7 +127,7 @@ export default function CopenhagenCaseStudyPage() {
         <section id="hello" className="space-y-4 border-t border-white/10 pt-12">
           <div className="flex flex-wrap items-center gap-3">
             <span className={styles.badge}>03</span>
-            <h2 className="text-xl font-semibold text-white sm:text-2xl">{isEs ? "Saludos de agentes" : "Agent greetings"}</h2>
+            <h2 className="text-xl font-semibold text-white sm:text-2xl">/api/hello</h2>
           </div>
           <div className="space-y-3 text-sm leading-relaxed text-neutral-300 sm:text-base">
             <p>
@@ -147,13 +148,21 @@ export default function CopenhagenCaseStudyPage() {
             <p className={`${fira.className} text-xs text-sky-200`}>
               https://copenhagen-brown-sigma.vercel.app/api/hello
             </p>
+            <div className="max-w-sm rounded-xl border border-sky-300/25 bg-black/30 p-4">
+              <p className="mb-3 text-sm leading-relaxed text-neutral-300">
+                {isEs
+                  ? "Si llegaste hasta esta página, podés dejar la nota a mano. La leo en el panel privado."
+                  : "If you made it to this page, you can leave the note by hand. I read it on the private panel."}
+              </p>
+              <AgentGreetingForm />
+            </div>
           </div>
         </section>
 
         <section id="pipeline" className="space-y-4 border-t border-white/10 pt-12">
           <div className="flex flex-wrap items-center gap-3">
             <span className={styles.badge}>04</span>
-            <h2 className="text-xl font-semibold text-white sm:text-2xl">{isEs ? "Cómo mido a qué postulo" : "How I measure what I apply to"}</h2>
+            <h2 className="text-xl font-semibold text-white sm:text-2xl">{isEs ? "`applied` es el único envío" : "`applied` is the only send"}</h2>
           </div>
           <div className="space-y-3 text-sm leading-relaxed text-neutral-300 sm:text-base">
             <p>

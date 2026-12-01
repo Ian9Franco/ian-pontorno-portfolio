@@ -32,7 +32,7 @@ export default function PontornoVaultPage() {
         </header>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-amber-100">{isEs ? "Dos preguntas, dos secretos" : "Two questions, two secrets"}</h2>
+          <h2 className="text-lg font-medium text-amber-100">{isEs ? "Auth ≠ secreto de bóveda" : "Auth ≠ vault secret"}</h2>
           <p className="text-sm leading-relaxed text-stone-300">
             {isEs
               ? "Auth de Google y Supabase decide qué filas podés leer. El secreto de la bóveda no se reutiliza como contraseña de esa cuenta. Argon2id (64 MiB, 3 iteraciones, paralelismo 4) deriva una KEK en el cliente. Esa KEK abre una UserMasterKey al azar. Cada bóveda tiene su VaultKey. Las credenciales van en AES-256-GCM, nonce de 96 bits. Los registros nuevos usan crypto v2 con AAD para no mezclar protocolos. Las claves de runtime se cargan como no extraíbles cuando el flujo lo permite."
@@ -41,7 +41,7 @@ export default function PontornoVaultPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-amber-100">{isEs ? "Qué debería mostrar una filtración" : "What a leak should show"}</h2>
+          <h2 className="text-lg font-medium text-amber-100">{isEs ? "Qué muestra un volcado de la base" : "What a database dump shows"}</h2>
           <p className="text-sm leading-relaxed text-stone-300">
             {isEs
               ? "Un volcado de la base puede mostrar ids, fechas, ciphertext, sales, nonces y claves envueltas. No debería alcanzar para leer una contraseña sin el secreto de la bóveda o un cliente ya comprometido. RLS ata perfiles, metadata cripto, familias, membresías, bóvedas y credenciales a `auth.uid()`. Crear una bóveda pasa por un RPC que deriva el dueño de la sesión, no de un id que mande el cliente. El CSP usa nonce por request y `strict-dynamic`. Argon2 corre en WebAssembly sin abrir `unsafe-eval` general. Los dominios descifrados no se piden a un servicio de favicons."
@@ -50,7 +50,7 @@ export default function PontornoVaultPage() {
         </section>
 
         <section className="space-y-3 rounded-lg border border-amber-800/50 bg-amber-950/30 p-4">
-          <h2 className="text-lg font-medium text-amber-100">{isEs ? "El techo" : "The ceiling"}</h2>
+          <h2 className="text-lg font-medium text-amber-100">{isEs ? "Lo que el modelo no resuelve" : "What this model does not solve"}</h2>
           <p className="text-sm leading-relaxed text-stone-300">
             {isEs
               ? "Cero conocimiento acá significa que el servidor no tiene el plaintext. No significa que la página desbloqueada sea inmune. XSS, una extensión, malware o un bundle comprometido pueden leer el secreto después de descifrarlo. El auto-lock borra referencias en memoria; JavaScript no garantiza borrar la RAM. Recuperación criptográfica y rotación al sacar a un miembro no están terminadas y no se presentan como listas. Las cuentas viejas todavía pueden usar el acceso legado solo para migrar a Google."

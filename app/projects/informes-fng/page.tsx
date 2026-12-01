@@ -12,25 +12,25 @@ export default function InformesCaseStudyPage() {
 
   const layers = [
     {
-      name: isEs ? "Tres servicios, no tres apps" : "Three services, not three apps",
+      name: "meta_ads · google_ads · meta_organic",
       text: isEs
         ? "Meta Ads se revisa de lunes a viernes. Google Ads apunta a 2–3 días, sin obligación diaria. Meta orgánico programa historias y feed para el finde, y revisar sin programar no cuenta como programación hecha. Revisión, borrador, archivo y pendientes son independientes por servicio. No existe una cuenta publicitaria inventada para lo orgánico."
         : "Meta Ads is reviewed Monday to Friday. Google Ads aims at 2–3 days, with no daily obligation. Organic Meta schedules stories and feed for the weekend, and a review without a schedule is not a finished schedule. Reviews, drafts, archive, and tasks are independent per service. There is no invented ad account for organic work.",
     },
     {
-      name: isEs ? "Una fila por entidad" : "One row per entity",
+      name: "fng_records",
       text: isEs
         ? "`fng_records` guarda cliente, acción, revisión, tarea, cierre o settings: payload, versión, tombstone y fecha. Los lotes salen a los 350 ms, como máximo 150 filas, con `expectedVersion`. Realtime es un canal por usuario y se corta si la pestaña está oculta. `workspaces` queda como respaldo de snapshots; la app ya no los escribe. Los conflictos no se reintentan a ciegas."
         : "`fng_records` stores a client, action, review, task, closure, or settings: payload, version, tombstone, and date. Batches leave after 350 ms, at most 150 rows, with `expectedVersion`. Realtime is one channel per user and drops when the tab is hidden. `workspaces` remains a snapshot backup; the app no longer writes them. Conflicts are not retried blindly.",
     },
     {
-      name: isEs ? "Incidencias como episodios" : "Incidents as episodes",
+      name: "src/incident-episodes.ts",
       text: isEs
         ? "Una revisión puede marcar sin presupuesto, error o pausa pedida por el cliente. Eso no archiva la cuenta y no se infiere del texto libre ni de Companion. El contrato de noviembre 2025 lee esas marcas como episodios: repetir la misma clase actualiza `last_seen_at` y no abre otro problema. El detalle del informe puede repetir el día; el resumen no lo cuenta como incidente nuevo."
         : "A review can mark no budget, an error, or a client-requested pause. That does not archive the account and is not inferred from free text or from Companion. The November 2025 contract reads those marks as episodes: repeating the same class updates `last_seen_at` and does not open another problem. The detailed report may repeat the day; the summary does not count it as a new incident.",
     },
     {
-      name: isEs ? "Companion observa, no confirma" : "Companion observes, it does not confirm",
+      name: isEs ? "Sesión observada ≠ cambio de anuncio" : "Observed session ≠ ad change",
       text: isEs
         ? "La extensión Chrome (MV3) inicia su propia sesión del mismo usuario. Manda sesiones de pestaña Ads o del calendario/compositor de Meta, deduplicadas, sin URL completa ni historial. Una sesión observada no es un cambio de anuncio. El catálogo de clientes solo se administra en Supabase."
         : "The Chrome extension (MV3) starts its own session for the same user. It sends Ads-tab or Meta composer sessions, deduplicated, without full URLs or history. An observed session is not an ad change. The client catalog is administered only in Supabase.",
@@ -53,8 +53,8 @@ export default function InformesCaseStudyPage() {
             <h1 className={styles.title}>{isEs ? "Bitácora." : "Ledger."}</h1>
             <p className={styles.lede}>
               {isEs
-                ? "El entregable del lunes es una planilla A4, no un dashboard de vanidad. Informes registra qué se revisó, en qué servicio, con qué incidencia, y arma el informe semanal o mensual sin borrar la semana anterior. Sigue siendo un MVP personal: la impresión real y los dispositivos físicos todavía piden validación humana."
-                : "Monday’s deliverable is an A4 sheet, not a vanity dashboard. Informes records what was reviewed, on which service, with which incident, and builds the weekly or monthly report without erasing the previous week. It is still a personal MVP: real print and physical devices still need a human check."}
+                ? "La salida del lunes es una planilla A4 vertical, clientes por lunes–sábado. Informes anota qué se revisó, en qué servicio y con qué incidencia, y arma el semanal o el mensual. El lunes siguiente se calcula vacío: no borra historial ni pendientes. MVP personal. Impresión real y dispositivos físicos siguen sin validación humana."
+                : "Monday’s output is a vertical A4 sheet, clients by Monday–Saturday. Informes records what was reviewed, on which service, and with which incident, then builds the weekly or monthly report. The next Monday is computed empty: it does not erase history or open tasks. Personal MVP. Real print and physical devices still lack a human check."}
             </p>
             <div className="flex flex-wrap gap-2">
               {["Next.js 15.5", "React 19", "Supabase", "pdf-lib"].map((tag) => (
@@ -71,8 +71,8 @@ export default function InformesCaseStudyPage() {
         <div className={styles.navWrap}>
           <nav className={styles.nav} aria-label={isEs ? "Secciones" : "Sections"}>
             {(isEs
-              ? [["job", "Jornada"], ["model", "Modelo"], ["report", "Informe"], ["stack", "Tecnología"]]
-              : [["job", "Day"], ["model", "Model"], ["report", "Report"], ["stack", "Stack"]]
+              ? [["job", "Jornada"], ["model", "fng_records"], ["report", "A4"], ["stack", "Stack"]]
+              : [["job", "Day"], ["model", "fng_records"], ["report", "A4"], ["stack", "Stack"]]
             ).map(([id, label], i) => (
               <a key={id} href={`#${id}`} className={styles.pill}>
                 <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
@@ -85,7 +85,7 @@ export default function InformesCaseStudyPage() {
         <section id="job" className="space-y-4 border-t border-[#1e3a5f]/20 pt-12">
           <div className="flex flex-wrap items-center gap-3">
             <span className={styles.badge}>01</span>
-            <h2 className="text-xl font-semibold text-[#14233b] sm:text-2xl">{isEs ? "La jornada no es un CRM" : "The day is not a CRM"}</h2>
+            <h2 className="text-xl font-semibold text-[#14233b] sm:text-2xl">{isEs ? "Mi jornada y la matriz LUN–SÁB" : "My Day and the MON–SAT matrix"}</h2>
           </div>
           <p className="text-sm leading-relaxed text-[#44403a] sm:text-base">
             {isEs
@@ -97,7 +97,7 @@ export default function InformesCaseStudyPage() {
         <section id="model" className="space-y-4 border-t border-[#1e3a5f]/20 pt-12">
           <div className="flex flex-wrap items-center gap-3">
             <span className={styles.badge}>02</span>
-            <h2 className="text-xl font-semibold text-[#14233b] sm:text-2xl">{isEs ? "Contratos que evitan mentir el trabajo" : "Contracts that keep the log honest"}</h2>
+            <h2 className="text-xl font-semibold text-[#14233b] sm:text-2xl">{isEs ? "Servicios, filas, episodios" : "Services, rows, episodes"}</h2>
           </div>
           <div className="grid gap-4">
             {layers.map((layer) => (
@@ -112,7 +112,7 @@ export default function InformesCaseStudyPage() {
         <section id="report" className="space-y-4 border-t border-[#1e3a5f]/20 pt-12">
           <div className="flex flex-wrap items-center gap-3">
             <span className={styles.badge}>03</span>
-            <h2 className="text-xl font-semibold text-[#14233b] sm:text-2xl">{isEs ? "El informe es papel" : "The report is paper"}</h2>
+            <h2 className="text-xl font-semibold text-[#14233b] sm:text-2xl">{isEs ? "Simple / Detallado, @page A4" : "Simple / Detailed, @page A4"}</h2>
           </div>
           <p className="text-sm leading-relaxed text-[#44403a] sm:text-base">
             {isEs

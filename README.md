@@ -6,7 +6,7 @@ Personal portfolio for **Ian Franco Collada Pontorno**, a full-stack developer a
 
 - [MIM](https://ian-pontorno-portfolio.vercel.app/projects/mim) — desktop and cloud systems platform. Current flagship.
 - [Elseframe Comics](https://ian-pontorno-portfolio.vercel.app/projects/elseframe) — cinematic reader, dialogue editor, and lore that unlocks with the story. Includes covers and character sheets.
-- [Companion Explorer](https://ian-pontorno-portfolio.vercel.app/projects/companion-explorer) — local media explorer. Replaces Smart Scan.
+- [Companion Explorer](https://ian-pontorno-portfolio.vercel.app/projects/companion-explorer) — Windows explorer for local photos, video, and audio. Does not write the user's folders.
 - [Informes FNG](https://ian-pontorno-portfolio.vercel.app/projects/informes-fng) — personal paid-media log. A4 reports. Not a public client directory.
 - [Copenhagen](https://ian-pontorno-portfolio.vercel.app/projects/copenhagen) — private opportunity radar. Manual applications. Public agent guestbook on the Copenhagen host.
 - [Pontorno Vault](https://ian-pontorno-portfolio.vercel.app/projects/pontorno-vault) — family vault in progress. Client-side envelope encryption. Recovery and sharing are not finished.

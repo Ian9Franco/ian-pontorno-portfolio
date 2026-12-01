@@ -10,7 +10,6 @@ import { dictionaries, Activity, ActivityTier } from "@/data/dictionaries"
 import { fira } from "../lib/utils"
 import { Tag } from "./tag"
 
-const CARD_WIDTH = 320
 const CARD_GAP = 24
 
 const categoryColors: Record<Activity["category"], string> = {
@@ -37,95 +36,103 @@ type CarouselEntry = {
   loopClone: boolean
 }
 
+function wrapOffset(value: number, period: number) {
+  if (period <= 0) return 0
+  const mod = value % period
+  return mod < 0 ? mod + period : mod
+}
+
 function ActivityCarousel({ items, language, ariaLabel, onOpenImage, layout = "carousel" }: ActivityCarouselProps) {
   const router = useRouter()
   const [offset, setOffset] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
-  const [direction, setDirection] = useState(1)
-  const containerRef = useRef<HTMLDivElement>(null)
+  const [copies, setCopies] = useState(2)
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const periodRef = useRef(0)
+  const reduceMotionRef = useRef(false)
 
-  const totalWidth = (CARD_WIDTH + CARD_GAP) * items.length
-
-  const carouselEntries: CarouselEntry[] = items.map((activity) => ({
-    activity,
-    copyIndex: 0,
-    loopClone: false,
-  }))
+  const visibleCopies = layout === "carousel" ? copies : 1
+  const carouselEntries: CarouselEntry[] = Array.from({ length: visibleCopies }, (_, copyIndex) =>
+    items.map((activity) => ({
+      activity,
+      copyIndex,
+      loopClone: copyIndex > 0,
+    })),
+  ).flat()
 
   useEffect(() => {
-    let animationFrame: number
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)")
+    reduceMotionRef.current = media.matches
+    const onChange = () => {
+      reduceMotionRef.current = media.matches
+    }
+    media.addEventListener("change", onChange)
+    return () => media.removeEventListener("change", onChange)
+  }, [])
+
+  useEffect(() => {
+    if (layout !== "carousel") return
+    const viewport = viewportRef.current
+    if (!viewport) return
+
+    const measure = () => {
+      const card = viewport.querySelector("[data-certificate-card]") as HTMLElement | null
+      const track = viewport.querySelector("[data-certificate-track]") as HTMLElement | null
+      if (!card || !track || items.length === 0) return
+      const gap = Number.parseFloat(getComputedStyle(track).columnGap) || CARD_GAP
+      const period = (card.getBoundingClientRect().width + gap) * items.length
+      if (period <= 0) return
+      periodRef.current = period
+      const needed = Math.max(2, Math.ceil(viewport.clientWidth / period) + 1)
+      setCopies((prev) => (prev === needed ? prev : needed))
+    }
+
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(viewport)
+    return () => observer.disconnect()
+  }, [layout, items.length])
+
+  useEffect(() => {
+    if (layout !== "carousel") return
+    let animationFrame = 0
 
     const animate = () => {
-      if (!isHovered && !isDragging) {
-        setOffset((prev) => {
-          let next = prev
-          let speed = 0
-
-          if (direction === -1) {
-            const leftLimit = 0
-            const fastSpeed = 60
-            const minSpeed = 1
-            const slowZone = 100
-            const distanceToLeft = prev - leftLimit
-
-            if (distanceToLeft > slowZone) {
-              speed = fastSpeed
-            } else {
-              const t = distanceToLeft / slowZone
-              speed = minSpeed + (fastSpeed - minSpeed) * t
-            }
-
-            next = prev - speed
-            if (next <= leftLimit) {
-              next = leftLimit
-              setDirection(1)
-            }
-          } else {
-            next = prev + 0.8
-            if (next >= totalWidth) {
-              next = totalWidth
-              setDirection(-1)
-            }
-          }
-
-          return next
-        })
+      if (!isHovered && !isDragging && !reduceMotionRef.current) {
+        setOffset((prev) => wrapOffset(prev + 0.8, periodRef.current))
       }
-
       animationFrame = requestAnimationFrame(animate)
     }
 
     animationFrame = requestAnimationFrame(animate)
     return () => cancelAnimationFrame(animationFrame)
-  }, [isHovered, isDragging, totalWidth, direction])
+  }, [isHovered, isDragging, layout])
 
   useEffect(() => {
-    const el = containerRef.current
+    if (layout !== "carousel") return
+    const el = viewportRef.current
     if (!el) return
 
     const handleNativeWheel = (e: WheelEvent) => {
       e.preventDefault()
-      setOffset((prev) => {
-        let next = prev + e.deltaY * 0.8 + e.deltaX * 0.8
-        if (next < 0) next = 0
-        if (next > totalWidth) next = totalWidth
-        return next
-      })
+      setOffset((prev) => wrapOffset(prev + e.deltaY * 0.8 + e.deltaX * 0.8, periodRef.current))
     }
 
     el.addEventListener("wheel", handleNativeWheel, { passive: false })
     return () => el.removeEventListener("wheel", handleNativeWheel)
-  }, [totalWidth])
+  }, [layout])
 
   if (items.length === 0) return null
 
-  const cards = carouselEntries.map(({ activity, copyIndex }) => {
+  const cards = carouselEntries.map(({ activity, copyIndex, loopClone }) => {
     const cardKey = `${activity.id}-${copyIndex}`
 
     return (
       <motion.div
         key={cardKey}
+        data-certificate-card=""
+        aria-hidden={loopClone ? true : undefined}
         className={`bg-[#0D0D0D] rounded-lg p-4 sm:p-6 border border-[#1A1A1A] text-[10px] sm:text-base transition-all duration-300 ease-out hover:shadow-lg hover:border-[#333] ${
           layout === "carousel" ? "flex-shrink-0 w-[85vw] sm:w-80" : "h-full"
         } ${activity.certificateImage || activity.slug ? "cursor-pointer" : ""}`}
@@ -184,7 +191,7 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage, layout = "c
                     {activity.slug ? (
                       <Link
                         href={`/certificates/${activity.slug}`}
-                        tabIndex={0}
+                        tabIndex={loopClone ? -1 : 0}
                         onClick={(e) => e.stopPropagation()}
                         className="text-xs text-violet-400 hover:text-violet-300 hover:underline flex items-center gap-1.5 cursor-pointer font-medium group"
                       >
@@ -194,7 +201,7 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage, layout = "c
                     ) : activity.certificateImage ? (
                       <button
                         type="button"
-                        tabIndex={0}
+                        tabIndex={loopClone ? -1 : 0}
                         onClick={(e) => {
                           e.stopPropagation()
                           onOpenImage(activity.certificateImage!)
@@ -208,7 +215,7 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage, layout = "c
                     {activity.link && (
                       <a
                         href={activity.link}
-                        tabIndex={0}
+                        tabIndex={loopClone ? -1 : 0}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-xs text-blue-400 hover:text-blue-300 hover:underline flex items-center gap-1.5 group"
@@ -233,12 +240,13 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage, layout = "c
   }
 
   return (
-    <div className="relative overflow-hidden" aria-label={ariaLabel}>
+    <div className="relative overflow-hidden" ref={viewportRef} aria-label={ariaLabel}>
       <div className="absolute left-0 top-0 w-12 sm:w-16 h-full bg-gradient-to-r from-background via-background/80 to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 top-0 w-12 sm:w-16 h-full bg-gradient-to-l from-background via-background/80 to-transparent z-10 pointer-events-none" />
 
-      <div className="flex gap-6 px-6 z-20" ref={containerRef}>
+      <div className="flex px-6 z-20">
         <motion.div
+          data-certificate-track=""
           className="flex gap-6 cursor-grab active:cursor-grabbing"
           style={{ x: -offset, touchAction: "pan-y" }}
           onHoverStart={() => setIsHovered(true)}
@@ -246,12 +254,7 @@ function ActivityCarousel({ items, language, ariaLabel, onOpenImage, layout = "c
           onPanStart={() => setIsDragging(true)}
           onPanEnd={() => setIsDragging(false)}
           onPan={(_e, info) => {
-            setOffset((prev) => {
-              let next = prev - info.delta.x
-              if (next < 0) next = 0
-              if (next > totalWidth) next = totalWidth
-              return next
-            })
+            setOffset((prev) => wrapOffset(prev - info.delta.x, periodRef.current))
           }}
         >
           {cards}

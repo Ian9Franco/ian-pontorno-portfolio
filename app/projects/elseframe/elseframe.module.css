@@ -135,12 +135,100 @@
   box-shadow: 4px 4px 0 #1a120c;
 }
 
-.sheet img {
+.castStage {
   width: 100%;
-  height: 15rem;
-  object-fit: cover;
-  object-position: top;
+}
+
+.castRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.castWide {
+  flex: 1 1 11rem;
+  max-width: 18rem;
+  min-width: 0;
+}
+
+.castTall {
+  flex: 0 0 9.25rem;
+  width: 9.25rem;
+}
+
+.castBlock {
+  display: flex;
+  flex-direction: column;
+  border: 3px solid #1a120c;
+  background: #fffaf1;
+  box-shadow: 5px 5px 0 #1a120c;
+  overflow: hidden;
+}
+
+.castName {
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 3px solid #1a120c;
+  background: #facc15;
+  color: #1a120c;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.castBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.7rem;
+}
+
+.castCopy {
+  margin: 0;
+  width: 100%;
+  border: 2px solid #1a120c;
+  background: #fff;
+  padding: 0.65rem 0.75rem;
+}
+
+.castSheet {
+  margin: 0;
+  border: 3px solid #1a120c;
+  background: #ece7df;
+  box-shadow: 4px 4px 0 #1a120c;
+  align-self: start;
+  height: auto;
+}
+
+.castSheet img {
+  width: 100%;
+  height: auto;
   display: block;
+}
+
+@media (max-width: 700px) {
+  .castWide {
+    flex-basis: calc(50% - 0.35rem);
+    max-width: calc(50% - 0.35rem);
+  }
+
+  .castTall {
+    flex-basis: 42%;
+    width: 42%;
+  }
+}
+
+.castSheet figcaption {
+  padding: 0.4rem 0.55rem 0.5rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #facc15;
+  border-top: 3px solid #1a120c;
 }
 
 .sheet figcaption {

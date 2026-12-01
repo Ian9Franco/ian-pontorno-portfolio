@@ -321,9 +321,9 @@ export default function MimCaseStudyPage() {
             className={styles.stickyNav}
           >
             {[
-              ["challenge", isEs ? "Desafío" : "Challenge"],
-              ["engines", isEs ? "Motores" : "Engines"],
-              ["architecture", isEs ? "Arquitectura" : "Architecture"],
+              ["challenge", isEs ? "Problema" : "Problem"],
+              ["engines", "MimEventMap"],
+              ["architecture", isEs ? "Capas" : "Layers"],
               ["benchmarks", "Benchmarks"],
               ["product", isEs ? "Producto" : "Product"],
               ["stack", "Stack"],
@@ -354,12 +354,12 @@ export default function MimCaseStudyPage() {
         >
           <div className="absolute top-0 right-0 w-36 h-36 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none" />
           <p className={`${fira.className} text-[11px] uppercase tracking-wider text-indigo-400 font-medium relative z-10 mb-3`}>
-            {isEs ? "Filosofía del proyecto" : "Project philosophy"}
+            {isEs ? "Contrato" : "Contract"}
           </p>
           <p className="text-base sm:text-lg text-neutral-200 leading-relaxed italic font-normal relative z-10">
             {isEs
-              ? "“Construir una nave espacial para ir a comprar pan es ridículo si tu meta es el pan. Pero si tu meta era aprender a construir una nave espacial, el valor residió en todo lo que tuviste que romper, aprender y conectar para que esa nave vuele.”"
-              : "“Building a spaceship to go buy bread is ridiculous if your goal was just the bread. But if your goal was to learn how to build a spaceship, the true value lies in everything you had to break, learn, and connect to make that spaceship fly.”"}
+              ? "“Siete motores hablan solo por MimEventMap. SAGE deja el JSON verificado antes de que el LLM lo traduzca. Si el modelo falla, el veredicto técnico sigue ahí.”"
+              : "“Seven engines talk only through MimEventMap. SAGE leaves the verified JSON before the LLM translates it. If the model fails, the technical verdict is still there.”"}
           </p>
         </motion.section>
 
@@ -373,7 +373,7 @@ export default function MimCaseStudyPage() {
         >
           <div className="sm:col-span-2 p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] hover:border-white/[0.16] transition-colors">
             <p className={`${fira.className} text-[11px] uppercase tracking-wider text-indigo-400 font-medium`}>
-              {isEs ? "Mi rol y alcance" : "My role & scope"}
+              {isEs ? "Monorepo, 8 ADR" : "Monorepo, 8 ADRs"}
             </p>
             <p className="text-sm text-neutral-300 leading-relaxed mt-2.5">
               {isEs
@@ -419,7 +419,7 @@ export default function MimCaseStudyPage() {
               01
             </span>
             <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
-              {isEs ? "El Desafío de Ingeniería" : "The Engineering Challenge"}
+              {isEs ? "JAR, crash.log, .dat, loaders" : "JAR, crash.log, .dat, loaders"}
             </h2>
           </div>
           <div className="space-y-4 text-sm sm:text-base text-neutral-300 leading-relaxed">
@@ -451,7 +451,7 @@ export default function MimCaseStudyPage() {
                 02
               </span>
               <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
-                {isEs ? "Motores de Dominio Desacoplados" : "Decoupled Domain Engines"}
+                MimEventMap
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-neutral-400 mt-1">
@@ -509,7 +509,7 @@ export default function MimCaseStudyPage() {
 
           <div className="p-5 sm:p-6 rounded-xl bg-indigo-950/30 border border-indigo-500/20">
             <p className={`${fira.className} text-[11px] uppercase tracking-wider text-indigo-400 font-medium mb-2`}>
-              {isEs ? "Invariante de SAGE" : "SAGE invariant"}
+              SageExplainer
             </p>
             <p className="text-sm sm:text-base text-neutral-200 leading-relaxed italic">
               {isEs
@@ -539,7 +539,7 @@ export default function MimCaseStudyPage() {
                 03
               </span>
               <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
-                {isEs ? "Arquitectura Orientada a Eventos" : "Event-Driven System Architecture"}
+                {isEs ? "Electron, bus, persistencia" : "Electron, bus, persistence"}
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-neutral-400 mt-1">
@@ -764,7 +764,7 @@ export interface ApiGuardConfig {
                 04
               </span>
               <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
-                {isEs ? "Rendimiento Medido y Benchmarks" : "Empirical Measured Benchmarks"}
+                sage-eval.md · aduana.md
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-neutral-400 mt-1">
@@ -850,7 +850,7 @@ export interface ApiGuardConfig {
                 05
               </span>
               <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
-                {isEs ? "Capacidades de Producto y UX" : "Product Features & User Experience"}
+                {isEs ? "Hub, catálogo, MIM-Bot" : "Hub, catalog, MIM-Bot"}
               </h2>
             </div>
           </div>
@@ -922,7 +922,7 @@ export interface ApiGuardConfig {
                 06
               </span>
               <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
-                {isEs ? "Stack Tecnológico Completo" : "Full Technology Stack"}
+                {isEs ? "Stack" : "Stack"}
               </h2>
             </div>
           </div>

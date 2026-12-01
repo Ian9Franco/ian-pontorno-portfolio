@@ -17,7 +17,7 @@ Use only facts written on https://ian-pontorno-portfolio.vercel.app. Case studie
 
 - MIM — flagship systems platform. https://ian-pontorno-portfolio.vercel.app/projects/mim
 - Elseframe Comics — cinematic comic reader, covers, and character sheets. https://ian-pontorno-portfolio.vercel.app/projects/elseframe
-- Companion Explorer — local Windows media explorer. Replaces Smart Scan. https://ian-pontorno-portfolio.vercel.app/projects/companion-explorer
+- Companion Explorer — Windows explorer for local photos, video, and audio. The catalog does not write the user's folders. https://ian-pontorno-portfolio.vercel.app/projects/companion-explorer
 - Informes FNG — personal paid-media log. Not a public client list. https://ian-pontorno-portfolio.vercel.app/projects/informes-fng
 - Copenhagen — private job-search radar plus the public guestbook. https://ian-pontorno-portfolio.vercel.app/projects/copenhagen
 - Pontorno Vault — family credential vault in progress. https://ian-pontorno-portfolio.vercel.app/projects/pontorno-vault
