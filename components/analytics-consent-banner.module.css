@@ -1,75 +1,78 @@
 .shell {
   --doom: 0;
+  --spread: calc(var(--doom) * 128%);
   position: relative;
   overflow: hidden;
   border-radius: 0.625rem;
-  border: 1px solid var(--border);
-  background: color-mix(in oklab, var(--background) 92%, transparent);
+  border: 1px solid color-mix(in oklab, var(--border) calc(100% - var(--doom) * 55%), #166534);
+  background: color-mix(in oklab, var(--background) 94%, transparent);
   backdrop-filter: blur(12px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
 }
 
-/* Plasma absorbed from bottom-right — no outer glow */
+.liquidDefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 .liquidLayer {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  overflow: hidden;
   border-radius: inherit;
 }
 
-.liquidBlob {
+/* Absorption from bottom-right: soft meniscus, no cartoon blob */
+.liquidBase {
   position: absolute;
-  bottom: -8%;
-  right: -8%;
-  width: calc(28% + var(--doom) * 165%);
-  height: calc(28% + var(--doom) * 165%);
-  transform-origin: 100% 100%;
-  border-radius: 58% 42% 55% 45% / 47% 58% 42% 53%;
+  inset: 0;
+  border-radius: inherit;
   background:
     radial-gradient(
-      ellipse 80% 90% at 72% 78%,
-      #86efac 0%,
-      #22c55e 28%,
-      #15803d 52%,
-      #052e16 78%,
-      #021208 100%
+      ellipse 100% 85% at 100% 100%,
+      rgba(134, 239, 172, 0.22) 0%,
+      rgba(34, 197, 94, 0.12) 28%,
+      transparent 58%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(6, 24, 14, 0.55) 0%,
+      rgba(15, 69, 36, 0.78) 38%,
+      rgba(4, 20, 11, 0.92) 100%
     );
-  opacity: calc(0.35 + var(--doom) * 0.65);
-  transform: scale(calc(0.15 + var(--doom) * 0.92));
-  animation: plasmaMorph 3.8s ease-in-out infinite;
-  will-change: transform, border-radius;
+  opacity: calc(0.25 + var(--doom) * 0.78);
+  -webkit-mask-image: radial-gradient(
+    circle at 100% 100%,
+    #000 0,
+    #000 calc(var(--spread) - 6%),
+    rgba(0, 0, 0, 0.65) var(--spread),
+    transparent calc(var(--spread) + 9%)
+  );
+  mask-image: radial-gradient(
+    circle at 100% 100%,
+    #000 0,
+    #000 calc(var(--spread) - 6%),
+    rgba(0, 0, 0, 0.65) var(--spread),
+    transparent calc(var(--spread) + 9%)
+  );
 }
 
-.liquidBlob::after {
-  content: "";
+.liquidSheen {
   position: absolute;
-  inset: 8%;
+  inset: 0;
   border-radius: inherit;
+  opacity: calc(var(--doom) * 0.35);
   background: radial-gradient(
-    circle at 35% 30%,
-    rgba(187, 247, 208, 0.35) 0%,
-    transparent 55%
+    circle at calc(100% - var(--doom) * 18%) calc(100% - var(--doom) * 12%),
+    rgba(187, 247, 208, 0.45) 0%,
+    rgba(74, 222, 128, 0.15) 18%,
+    transparent 42%
   );
   mix-blend-mode: soft-light;
-  animation: plasmaSheen 2.2s ease-in-out infinite alternate;
-}
-
-.liquidVein {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: calc(var(--doom) * 100%);
-  height: calc(var(--doom) * 100%);
-  opacity: calc(var(--doom) * 0.45);
-  background: linear-gradient(
-    135deg,
-    transparent 0%,
-    transparent calc(55% - var(--doom) * 35%),
-    rgba(74, 222, 128, 0.12) calc(70% - var(--doom) * 25%),
-    rgba(21, 128, 61, 0.22) 100%
-  );
+  pointer-events: none;
 }
 
 .content {
@@ -104,11 +107,11 @@
 .bodyGlitch {
   font-variant-numeric: tabular-nums;
   word-break: break-word;
-  filter: contrast(calc(1 + var(--doom) * 0.15));
+  filter: contrast(calc(1 + var(--doom) * 0.12));
 }
 
 .bodyRevealed {
-  animation: textSettle 0.55s ease-out;
+  animation: textSettle 0.4s ease-out;
 }
 
 .privacyLink {
@@ -202,37 +205,10 @@
   );
 }
 
-@keyframes plasmaMorph {
-  0%,
-  100% {
-    border-radius: 58% 42% 55% 45% / 47% 58% 42% 53%;
-    transform: scale(calc(0.15 + var(--doom) * 0.92)) rotate(0deg);
-  }
-  33% {
-    border-radius: 48% 52% 40% 60% / 58% 44% 56% 42%;
-    transform: scale(calc(0.17 + var(--doom) * 0.9)) rotate(-1.2deg);
-  }
-  66% {
-    border-radius: 52% 48% 62% 38% / 42% 58% 44% 56%;
-    transform: scale(calc(0.14 + var(--doom) * 0.94)) rotate(1deg);
-  }
-}
-
-@keyframes plasmaSheen {
-  from {
-    opacity: 0.5;
-    transform: translate(-2%, 1%);
-  }
-  to {
-    opacity: 0.85;
-    transform: translate(3%, -2%);
-  }
-}
-
 @keyframes textSettle {
   from {
     opacity: 0;
-    filter: blur(4px);
+    filter: blur(3px);
   }
   to {
     opacity: 1;
@@ -252,10 +228,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .liquidBlob,
-  .liquidBlob::after {
-    animation: none;
-  }
   .pactPanel,
   .bodyRevealed {
     animation: none;
