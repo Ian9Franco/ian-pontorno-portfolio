@@ -10,6 +10,7 @@ import { useLanguage } from "./language-context"
 import { dictionaries, Project } from "@/data/dictionaries"
 import { Download } from "lucide-react"
 import { Tag } from "./tag"
+import { GitHubButtonIcon } from "./github-button-icon"
 import { fira } from "../lib/utils"
 
 const primaryProjectIds = ["mim", "companion-explorer", "elseframe"] as const
@@ -197,14 +198,7 @@ export function SelectedProjects() {
             rel="noopener noreferrer"
             className={liveStyles.githubButton}
           >
-            <Image
-              src="/icons/readme.webp"
-              alt=""
-              width={14}
-              height={14}
-              aria-hidden
-              className={liveStyles.githubIcon}
-            />
+            <GitHubButtonIcon />
             <span>GitHub</span>
           </a>
         )}
@@ -353,7 +347,7 @@ export function SelectedProjects() {
             rel="noopener noreferrer"
             className={liveStyles.githubButton}
           >
-            <Image src="/icons/readme.webp" alt="" width={14} height={14} aria-hidden className={liveStyles.githubIcon} />
+            <GitHubButtonIcon />
             <span>GitHub</span>
           </a>
         )}

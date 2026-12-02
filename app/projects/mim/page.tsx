@@ -11,6 +11,7 @@ import styles from "./mim-case-study.module.css"
 import liveStyles from "@/components/live-demo-button.module.css"
 import { CaseStudyBack } from "@/components/case-study-back"
 import { Tag } from "@/components/tag"
+import { GitHubButtonIcon } from "@/components/github-button-icon"
 import animation from "@/components/mim-animation.module.css"
 
 export default function MimCaseStudyPage() {
@@ -285,13 +286,7 @@ export default function MimCaseStudyPage() {
                 rel="noopener noreferrer"
                 className={liveStyles.githubButton}
               >
-                <Image
-                  src="/icons/readme.webp"
-                  alt="GitHub"
-                  width={14}
-                  height={14}
-                  className={liveStyles.githubIcon}
-                />
+                <GitHubButtonIcon />
                 <span>{isEs ? "Repositorio GitHub" : "GitHub Repository"}</span>
               </a>
             </div>
@@ -979,13 +974,7 @@ export interface ApiGuardConfig {
               rel="noopener noreferrer"
               className={liveStyles.githubButton}
             >
-              <Image
-                src="/icons/readme.webp"
-                alt="GitHub"
-                width={14}
-                height={14}
-                className={liveStyles.githubIcon}
-              />
+              <GitHubButtonIcon />
               <span>GitHub</span>
             </a>
           </div>
