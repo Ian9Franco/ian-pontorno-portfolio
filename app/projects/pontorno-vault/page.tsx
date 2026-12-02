@@ -24,15 +24,23 @@ export default function PontornoVaultPage() {
             <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">Pontorno Vault</h1>
             <p className="max-w-xl text-base leading-relaxed text-stone-300">
               {isEs
-                ? "Una bóveda personal y familiar. Google responde quién sos. Un secreto distinto, solo en el navegador, responde si este dispositivo puede abrir las credenciales. El repo todavía no cierra recuperación ni el intercambio de claves entre personas."
-                : "A personal and family vault. Google answers who you are. A different secret, only in the browser, answers whether this device can open the credentials. The repo has not finished recovery or person-to-person key exchange."}
+                ? "Bóveda personal y familiar con cifrado zero-knowledge en el navegador—no es una blockchain. Google responde quién sos; un secreto distinto del login desbloquea claves envueltas en PostgreSQL. Recuperación e intercambio entre personas siguen en desarrollo."
+                : "A personal and family vault with browser zero-knowledge encryption—not a blockchain. Google answers who you are; a secret separate from login unwraps keys stored in PostgreSQL. Recovery and person-to-person key exchange are still in progress."}
             </p>
           </div>
           <Image src="/images/projects/pontorno-vault.webp" alt="Pontorno Vault" width={88} height={88} className="h-20 w-20 rounded-xl" />
         </header>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-medium text-amber-100">{isEs ? "Auth ≠ secreto de bóveda" : "Auth ≠ vault secret"}</h2>
+          <h2 className="text-lg font-medium text-amber-100">
+            {isEs ? "Jerarquía de claves (envoltura, no blockchain)" : "Key hierarchy (envelope, not blockchain)"}
+          </h2>
+          <p className="text-sm leading-relaxed text-stone-400">
+            {isEs
+              ? "No hay bloques encadenados ni ledger distribuido: el servidor guarda ciphertext y metadatos; el plaintext solo existe después de derivar la KEK en el cliente y desenvolver la cadena de claves."
+              : "There is no block chain or distributed ledger: the server stores ciphertext and metadata; plaintext exists only after deriving the KEK on the client and unwrapping the key chain."}
+          </p>
+          <h2 className="text-lg font-medium text-amber-100 pt-2">{isEs ? "Auth ≠ secreto de bóveda" : "Auth ≠ vault secret"}</h2>
           <p className="text-sm leading-relaxed text-stone-300">
             {isEs
               ? "Auth de Google y Supabase decide qué filas podés leer. El secreto de la bóveda no se reutiliza como contraseña de esa cuenta. Argon2id (64 MiB, 3 iteraciones, paralelismo 4) deriva una KEK en el cliente. Esa KEK abre una UserMasterKey al azar. Cada bóveda tiene su VaultKey. Las credenciales van en AES-256-GCM, nonce de 96 bits. Los registros nuevos usan crypto v2 con AAD para no mezclar protocolos. Las claves de runtime se cargan como no extraíbles cuando el flujo lo permite."
@@ -59,7 +67,7 @@ export default function PontornoVaultPage() {
         </section>
 
         <div className="flex flex-wrap gap-2">
-          {["Next.js 16.3", "PostgreSQL", "Supabase Auth", "RLS", "REST", "Argon2id", "AES-256-GCM", "Web Crypto"].map((tag) => (
+          {["Next.js 16.3", "PostgreSQL", "Envelope encryption", "Supabase Auth", "RLS", "REST API", "Argon2id", "AES-256-GCM", "Web Crypto"].map((tag) => (
             <Tag key={tag}>{tag}</Tag>
           ))}
         </div>

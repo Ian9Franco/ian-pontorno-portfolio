@@ -53,11 +53,11 @@ export default function InformesCaseStudyPage() {
             <h1 className={styles.title}>{isEs ? "Bitácora." : "Ledger."}</h1>
             <p className={styles.lede}>
               {isEs
-                ? "La salida del lunes es una planilla A4 vertical, clientes por lunes–sábado. Informes anota qué se revisó, en qué servicio y con qué incidencia, y arma el semanal o el mensual. El estado vive en PostgreSQL (Supabase): filas versionadas, lotes con `expectedVersion`, Realtime y RLS; la extensión Chrome manda sesiones por REST. El lunes siguiente se calcula vacío: no borra historial ni pendientes. MVP personal."
-                : "Monday’s output is a vertical A4 sheet, clients by Monday–Saturday. Informes records what was reviewed, on which service, and with which incident, then builds the weekly or monthly report. State lives in PostgreSQL (Supabase): versioned rows, batched writes with `expectedVersion`, Realtime, and RLS; the Chrome extension posts sessions over REST. The next Monday is computed empty: it does not erase history or open tasks. Personal MVP."}
+                ? "La salida del lunes es una planilla A4 vertical, clientes por lunes–sábado. Informes anota qué se revisó, en qué servicio y con qué incidencia, y arma el semanal o el mensual. El estado vive en PostgreSQL (Supabase): filas versionadas, lotes con `expectedVersion`, Realtime y RLS; la extensión Chrome manda sesiones por REST API. El lunes siguiente se calcula vacío: no borra historial ni pendientes. MVP personal."
+                : "Monday’s output is a vertical A4 sheet, clients by Monday–Saturday. Informes records what was reviewed, on which service, and with which incident, then builds the weekly or monthly report. State lives in PostgreSQL (Supabase): versioned rows, batched writes with `expectedVersion`, Realtime, and RLS; the Chrome extension posts sessions over the REST API. The next Monday is computed empty: it does not erase history or open tasks. Personal MVP."}
             </p>
             <div className="flex flex-wrap gap-2">
-              {["Next.js 15.5", "PostgreSQL", "Supabase", "RLS", "Realtime", "REST", "pdf-lib"].map((tag) => (
+              {["Next.js 15.5", "PostgreSQL", "Supabase", "RLS", "Realtime", "REST API", "pdf-lib"].map((tag) => (
                 <span key={tag} className={styles.chip}>{tag}</span>
               ))}
             </div>
@@ -127,7 +127,7 @@ export default function InformesCaseStudyPage() {
             <h2 className="text-xl font-semibold text-[#14233b] sm:text-2xl">{isEs ? "Tecnología" : "Stack"}</h2>
           </div>
           <div className="flex flex-wrap gap-2">
-            {["Next.js 15.5", "PostgreSQL", "Supabase", "RLS", "Realtime", "TypeScript 5.8", "@supabase/supabase-js", "REST", "pdf-lib", "PGlite (tests)"].map((tech) => (
+            {["Next.js 15.5", "PostgreSQL", "Supabase", "RLS", "Realtime", "TypeScript 5.8", "@supabase/supabase-js", "REST API", "pdf-lib", "PGlite (tests)"].map((tech) => (
               <span key={tech} className={styles.chip}>{tech}</span>
             ))}
           </div>
