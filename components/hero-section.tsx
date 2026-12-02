@@ -19,11 +19,7 @@ export function HeroSection() {
       onMouseLeave={() => { setIsHovered(false) }}
     >
       <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <motion.div initial={false}>
           {/* Header row */}
           <div className="flex items-start gap-6 mb-6">
             {/* Image container */}
@@ -138,26 +134,16 @@ export function HeroSection() {
           </div>
 
           {/* Description */}
-          <motion.div
-            className="space-y-4 mb-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
+          <div className="space-y-4 mb-6">
             {t.biography.map((paragraph, index) => (
               <p key={index} className="text-muted-foreground text-base leading-relaxed text-shadow-sm max-w-3xl">
                 {paragraph}
               </p>
             ))}
-          </motion.div>
+          </div>
 
           {/* Primary actions */}
-          <motion.div
-            className="flex flex-wrap items-center gap-3"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href="#activities"
               className="btn-achievements text-sm font-medium px-4 py-2 rounded-lg border transition-all duration-300 hover:bg-electric hover:text-white hover:border-electric dark:border-0 dark:bg-white dark:text-black dark:shadow-none dark:hover:border-transparent dark:hover:bg-neutral-200 dark:hover:text-black"
@@ -182,7 +168,7 @@ export function HeroSection() {
             >
               {t.links.github}
             </a>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
