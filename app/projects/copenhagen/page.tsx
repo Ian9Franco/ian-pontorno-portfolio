@@ -37,11 +37,12 @@ export default function CopenhagenCaseStudyPage() {
             <div className="flex flex-wrap gap-2">
               {[
                 "Next.js 15.5",
+                isEs ? "API REST (JSON)" : "REST API (JSON)",
+                "PostgreSQL",
                 "Node matcher",
                 "Zod 4",
                 "GitHub Actions",
                 isEs ? "Libro de visitas" : "Guestbook API",
-                "Portfolio Intelligence",
               ].map((tag) => (
                 <Tag key={tag}>{tag}</Tag>
               ))}

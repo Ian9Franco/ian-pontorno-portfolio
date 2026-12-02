@@ -145,7 +145,8 @@ export default function CompanionCaseStudyPage() {
             <div className="flex flex-wrap gap-2 pt-1">
               {[
                 isEs ? "Ingeniería de escritorio" : "Desktop engineering",
-                "Local-first",
+                "REST API",
+                "SQLite",
                 isEs ? "Catálogo de medios" : "Media catalog",
                 ".NET 9",
               ].map((tag) => (

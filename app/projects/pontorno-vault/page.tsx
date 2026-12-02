@@ -59,7 +59,7 @@ export default function PontornoVaultPage() {
         </section>
 
         <div className="flex flex-wrap gap-2">
-          {["Next.js 16.3", "React 19", "Argon2id", "AES-256-GCM", "Supabase RLS", "Web Crypto"].map((tag) => (
+          {["Next.js 16.3", "PostgreSQL", "Supabase Auth", "RLS", "REST", "Argon2id", "AES-256-GCM", "Web Crypto"].map((tag) => (
             <Tag key={tag}>{tag}</Tag>
           ))}
         </div>

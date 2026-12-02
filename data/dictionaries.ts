@@ -112,7 +112,7 @@ const en: Dictionary = {
         role: "Full-Stack Developer & Growth Engineer",
         biography: [
             "I build web and desktop applications, automation tools, and data workflows. My background spans software development, IT operations, and performance marketing, connecting how a product works with the people and business processes it serves.",
-            "At Fanger Design, I work in paid media and automation. Across my projects, I explore developer tools, creative experiences, local AI, and operational software."
+            "At Fanger Design, I work in paid media and automation. Across my projects I ship typed REST APIs and deliberate data layers—PostgreSQL and Supabase (RLS, Realtime, RPC), SQLite on desktop, versioning and sync—alongside developer tools, creative experiences, and operational software."
         ],
         links: {
             linkedin: "LinkedIn",
@@ -127,7 +127,7 @@ const en: Dictionary = {
     },
     selectedProjects: {
         title: "Selected Projects",
-        description: "A selection of products showing how I approach engineering, interaction design, automation, and practical problem solving.",
+        description: "Products that show how I approach engineering, APIs, databases (PostgreSQL, SQLite, Supabase), interaction design, and practical problem solving.",
         moreTitle: "More work"
     },
     activities: {
@@ -178,9 +178,11 @@ const en: Dictionary = {
             subtitle: "Desktop & Cloud Systems Platform",
             badge: "Current flagship · v13.0.9",
             description:
-                "Problem: manual modpack installs collide with duplicate jars across Modrinth/CurseForge, opaque JVM crash logs, corrupt player NBT, and incompatible loaders. Architecture: an npm workspaces monorepo (`apps/desktop`, `apps/hub`, `packages/*`) with seven domain engines on a typed `MimEventMap` bus (deterministic SAGE before any LLM, SHA-512 CAS, offline-first FOMO, static bytecode checks, atomic NBT)—documented in eight ADRs. State: active solo beta; MIM Hub deployed at mim-hub.vercel.app; public source on GitHub.",
+                "Problem: manual modpack installs collide with duplicate jars across Modrinth/CurseForge, opaque JVM crash logs, corrupt player NBT, and incompatible loaders. Architecture: an npm workspaces monorepo (`apps/desktop`, `apps/hub`, `packages/*`) with seven domain engines on a typed `MimEventMap` bus (deterministic SAGE before any LLM, SHA-512 CAS, offline-first FOMO, static bytecode checks, atomic NBT)—documented in eight ADRs. Data: MIM Hub exposes Next.js API routes; PostgreSQL on Supabase holds shared state with Realtime channels; the Electron client keeps IndexedDB offline. State: active solo beta; MIM Hub at mim-hub.vercel.app; public source on GitHub.",
             disciplineTags: [
                 "Systems Engineering",
+                "REST APIs",
+                "PostgreSQL",
                 "Applied AI",
                 "Distributed Systems",
                 "Security"
@@ -190,12 +192,12 @@ const en: Dictionary = {
             caseStudyUrl: "/projects/mim",
             technologies: [
                 "Next.js 16",
-                "React 19",
-                "TypeScript",
-                "Electron 42",
+                "REST APIs",
                 "PostgreSQL",
                 "Supabase Realtime",
                 "IndexedDB",
+                "Electron 42",
+                "TypeScript",
                 "Node.js"
             ]
         },
@@ -204,16 +206,18 @@ const en: Dictionary = {
             name: "Companion Explorer",
             subtitle: "Local media explorer",
             badge: "Local catalog · v0.1.6",
-            description: "A Windows explorer for photos, video, and audio. Next.js draws the interface and .NET 9 catalogs files in SQLite, serves system thumbnails, and opens the original file. It does not write into the user's folders. Brain mode swaps the mark and opens visual search; the index over the whole library is still in progress.",
+            description:
+                "A Windows explorer for photos, video, and audio. Next.js in WebView2 talks to a .NET 9 REST API on localhost; CompanionExplorer.Core catalogs media in SQLite (app data only), serves ranged `/file` responses and system thumbnails, and never writes user folders. Brain mode swaps branding and opens visual-search endpoints; the library-wide embedding index is still in progress.",
             disciplineTags: [
                 "Desktop",
-                "Local catalog",
+                "REST API",
+                "SQLite",
                 "Media",
                 ".NET"
             ],
             readme: "https://github.com/Ian9Franco/companion_explorer",
             caseStudyUrl: "/projects/companion-explorer",
-            technologies: ["Next.js", "C#", ".NET 9", "SQLite", "WebView2"]
+            technologies: ["Next.js", ".NET 9", "REST API", "SQLite", "C#", "WebView2"]
         },
         {
             id: "elseframe",
@@ -231,11 +235,12 @@ const en: Dictionary = {
             name: "Informes FNG",
             subtitle: "Paid-media operations log",
             badge: "Personal MVP · v0.2",
-            description: "A private log for Fanger Design: one review per client, day, and service across Meta Ads, Google Ads, and organic Meta. Incidents stay episodes, not inferred ad changes. Weekly and monthly A4 reports.",
-            disciplineTags: ["Operations", "Paid media", "Sync"],
+            description:
+                "Private Fanger Design operations ledger on PostgreSQL (Supabase): versioned rows in `fng_records`, optimistic batches with `expectedVersion`, per-user Realtime, and Row Level Security. A Chrome MV3 extension POSTs deduplicated work sessions to the app—sessions are not ad edits. Weekly and monthly A4 reports stay client-side (print + pdf-lib).",
+            disciplineTags: ["PostgreSQL", "REST APIs", "Paid media", "Sync"],
             readme: "https://github.com/Ian9Franco/INFORMES_FNG",
             caseStudyUrl: "/projects/informes-fng",
-            technologies: ["Next.js 15.5", "React 19", "Supabase", "pdf-lib"],
+            technologies: ["Next.js 15.5", "PostgreSQL", "Supabase", "RLS", "Realtime", "REST", "TypeScript", "pdf-lib"],
         },
         {
             id: "copenhagen",
@@ -243,21 +248,22 @@ const en: Dictionary = {
             subtitle: "Private relocation radar · public guestbook",
             badge: "Private",
             description:
-                "Personal system for ranking relocation goals (Copenhagen first, other cities on the same list). A scheduled matcher publishes at most 3 MAIN and 3 SIDE picks from job boards; scoring, dashboard, and repo stay private. Every application moves by hand. The only public surface is the case study and the hosted `/api/hello` guestbook—it logs agent greetings, not job interest.",
-            disciplineTags: ["Career systems", "Manual pipeline", "Agent guestbook"],
+                "Personal system for ranking relocation goals (Copenhagen first, other cities on the same list). A scheduled matcher publishes at most 3 MAIN and 3 SIDE picks from job boards; scoring, dashboard, and repo stay private. Every application moves by hand. The only public surface is the case study and a hosted REST `/api/hello` guestbook (JSON GET/POST, rate-limited)—agent greetings, not job interest.",
+            disciplineTags: ["Career systems", "REST API", "Manual pipeline", "Agent guestbook"],
             caseStudyUrl: "/projects/copenhagen",
-            technologies: ["Next.js 15.5", "Node matcher", "Zod 4", "GitHub Actions", "HMAC rate limits", "Portfolio Intelligence"],
+            technologies: ["Next.js 15.5", "REST (JSON)", "Node matcher", "Zod 4", "PostgreSQL", "GitHub Actions", "Portfolio Intelligence"],
         },
         {
             id: "pontorno-vault",
             name: "Pontorno Vault",
             subtitle: "Client-side credential vault",
             badge: "In progress",
-            description: "A family vault in progress. Google Auth answers who you are. A separate browser-only secret unwraps AES-256-GCM credentials. A database leak is not meant to reveal plaintext. Recovery and sharing are not finished.",
-            disciplineTags: ["Security", "Zero-knowledge", "RLS"],
+            description:
+                "Family credential vault in progress. Google Auth and Supabase Auth gate who may read which rows (PostgreSQL + RLS + RPC). Argon2id and AES-256-GCM run in the browser; ciphertext in the database is not enough to recover passwords without the vault secret. Recovery and sharing are not finished.",
+            disciplineTags: ["PostgreSQL", "Supabase RLS", "Zero-knowledge", "REST APIs"],
             readme: "https://github.com/Ian9Franco/Pontorno-vault",
             caseStudyUrl: "/projects/pontorno-vault",
-            technologies: ["Next.js 16.3", "React 19", "Argon2id", "Web Crypto", "Supabase"],
+            technologies: ["Next.js 16.3", "PostgreSQL", "Supabase Auth", "RLS", "REST", "Argon2id", "AES-256-GCM"],
         },
         {
             id: "ciervo-negro",
@@ -314,16 +320,16 @@ const en: Dictionary = {
                 "Problem: a friend group needed one place to see who can play Rainbow Six Siege now, when, and who is already in Discord. Decisions: installable PWA with instant availability states, Discord voice cues, 5/5 squad tracking with Web Audio alerts, and shared state via the app’s API (README). Live at q-sale.vercel.app; open source on GitHub.",
             url: "https://q-sale.vercel.app/",
             readme: "https://github.com/Ian9Franco/q_sale",
-            technologies: ["Next.js 16", "React", "TypeScript", "PWA", "Web Audio API"]
+            technologies: ["Next.js 16", "REST API", "React", "TypeScript", "PWA", "Web Audio API"]
         },
         {
             id: "tormentica",
             name: "Tormentica",
             description:
-                "Problem: check local weather and short-range forecasts before heading out without a heavy native app. Decisions: a responsive React SPA consuming the OpenWeather API for current, hourly, 5-day, and air-quality views (README). Hosted on GitHub Pages (ian9franco.github.io/tormentica); repo on GitHub.",
+                "Problem: check local weather and short-range forecasts before heading out without a heavy native app. Decisions: a responsive React SPA integrating the OpenWeather REST API (current, hourly, 5-day, air quality) with client-side state and caching (README). Hosted on GitHub Pages (ian9franco.github.io/tormentica); repo on GitHub.",
             url: "https://ian9franco.github.io/tormentica/#/weather?lat=51.5073219&lon=-0.1276474",
             readme: "https://github.com/Ian9Franco/tormentica#readme",
-            technologies: ["React", "JavaScript"],
+            technologies: ["React", "REST API", "OpenWeather", "JavaScript"],
         },
         {
             id: "netherious",
@@ -476,7 +482,7 @@ const es: Dictionary = {
         role: "Full-Stack Developer & Growth Engineer",
         biography: [
             "Desarrollo aplicaciones web y de escritorio, herramientas de automatización y flujos de datos. Mi trayectoria combina desarrollo de software, operaciones de TI y marketing de resultados, conectando el funcionamiento de un producto con las personas y los procesos de negocio a los que sirve.",
-            "En Fanger Design trabajo en paid media y automatización. En mis proyectos exploro herramientas para desarrolladores, experiencias creativas, IA local y software operativo."
+            "En Fanger Design trabajo en paid media y automatización. En mis proyectos diseño APIs REST tipadas y capas de datos conscientes—PostgreSQL y Supabase (RLS, Realtime, RPC), SQLite en escritorio, versionado y sync—junto con herramientas para desarrolladores, experiencias creativas y software operativo."
         ],
         links: {
             linkedin: "LinkedIn",
@@ -491,7 +497,7 @@ const es: Dictionary = {
     },
     selectedProjects: {
         title: "Proyectos destacados",
-        description: "Una selección de productos que muestra cómo trabajo con ingeniería, diseño de interacción, automatización y problemas concretos.",
+        description: "Productos que muestran cómo trabajo ingeniería, APIs, bases de datos (PostgreSQL, SQLite, Supabase), diseño de interacción y problemas concretos.",
         moreTitle: "Otros proyectos"
     },
     activities: {
@@ -542,9 +548,11 @@ const es: Dictionary = {
             subtitle: "Plataforma de sistemas para escritorio y nube",
             badge: "Proyecto principal · v13.0.9",
             description:
-                "Problema: instalar modpacks a mano choca con JAR duplicados entre Modrinth/CurseForge, crash logs JVM opacos, NBT de jugador corrupto y loaders incompatibles. Arquitectura: monorepo npm (`apps/desktop`, `apps/hub`, `packages/*`) con siete motores en un bus tipado `MimEventMap` (SAGE determinista antes que el LLM, CAS SHA-512, FOMO offline-first, bytecode estático, NBT atómico)—ocho ADRs en el repo. Estado: beta activa en solitario; MIM Hub en mim-hub.vercel.app; código público en GitHub.",
+                "Problema: instalar modpacks a mano choca con JAR duplicados entre Modrinth/CurseForge, crash logs JVM opacos, NBT de jugador corrupto y loaders incompatibles. Arquitectura: monorepo npm (`apps/desktop`, `apps/hub`, `packages/*`) con siete motores en un bus tipado `MimEventMap` (SAGE determinista antes que el LLM, CAS SHA-512, FOMO offline-first, bytecode estático, NBT atómico)—ocho ADRs en el repo. Datos: MIM Hub expone rutas API en Next.js; PostgreSQL en Supabase guarda estado compartido con Realtime; el cliente Electron mantiene IndexedDB offline. Estado: beta activa en solitario; MIM Hub en mim-hub.vercel.app; código público en GitHub.",
             disciplineTags: [
                 "Ingeniería de Sistemas",
+                "APIs REST",
+                "PostgreSQL",
                 "IA Aplicada",
                 "Sistemas Distribuidos",
                 "Seguridad"
@@ -554,12 +562,12 @@ const es: Dictionary = {
             caseStudyUrl: "/projects/mim",
             technologies: [
                 "Next.js 16",
-                "React 19",
-                "TypeScript",
-                "Electron 42",
+                "APIs REST",
                 "PostgreSQL",
                 "Supabase Realtime",
                 "IndexedDB",
+                "Electron 42",
+                "TypeScript",
                 "Node.js"
             ]
         },
@@ -568,16 +576,18 @@ const es: Dictionary = {
             name: "Companion Explorer",
             subtitle: "Explorador local de medios",
             badge: "Catálogo local · v0.1.6",
-            description: "Explorador de Windows para fotos, video y audio. Next.js dibuja la interfaz y .NET 9 cataloga los archivos en SQLite, sirve miniaturas del sistema y abre el archivo original. No escribe en las carpetas del usuario. El modo cerebro cambia el ícono y abre la búsqueda visual; el índice sobre toda la biblioteca sigue en progreso.",
+            description:
+                "Explorador de Windows para fotos, video y audio. Next.js en WebView2 habla con una API REST .NET 9 en localhost; CompanionExplorer.Core cataloga en SQLite (solo app data), sirve `/file` con rangos y miniaturas del sistema, y nunca escribe en carpetas del usuario. El modo cerebro cambia marca y abre endpoints de búsqueda visual; el índice completo de embeddings sigue en progreso.",
             disciplineTags: [
                 "Escritorio",
-                "Catálogo local",
+                "API REST",
+                "SQLite",
                 "Medios",
                 ".NET"
             ],
             readme: "https://github.com/Ian9Franco/companion_explorer",
             caseStudyUrl: "/projects/companion-explorer",
-            technologies: ["Next.js", "C#", ".NET 9", "SQLite", "WebView2"]
+            technologies: ["Next.js", ".NET 9", "API REST", "SQLite", "C#", "WebView2"]
         },
         {
             id: "elseframe",
@@ -595,11 +605,12 @@ const es: Dictionary = {
             name: "Informes FNG",
             subtitle: "Bitácora de pauta",
             badge: "MVP personal · v0.2",
-            description: "Bitácora privada para Fanger Design: una revisión por cliente, día y servicio entre Meta Ads, Google Ads y Meta orgánico. Las incidencias son episodios, no cambios inferidos. Informes A4 semanales y mensuales.",
-            disciplineTags: ["Operaciones", "Paid media", "Sync"],
+            description:
+                "Bitácora privada de operaciones en PostgreSQL (Supabase): filas versionadas en `fng_records`, lotes optimistas con `expectedVersion`, Realtime por usuario y Row Level Security. Una extensión Chrome MV3 hace POST de sesiones de trabajo deduplicadas a la app—una sesión no es un cambio de anuncio. Informes A4 semanales y mensuales en el cliente (print + pdf-lib).",
+            disciplineTags: ["PostgreSQL", "APIs REST", "Paid media", "Sync"],
             readme: "https://github.com/Ian9Franco/INFORMES_FNG",
             caseStudyUrl: "/projects/informes-fng",
-            technologies: ["Next.js 15.5", "React 19", "Supabase", "pdf-lib"],
+            technologies: ["Next.js 15.5", "PostgreSQL", "Supabase", "RLS", "Realtime", "REST", "TypeScript", "pdf-lib"],
         },
         {
             id: "copenhagen",
@@ -607,21 +618,22 @@ const es: Dictionary = {
             subtitle: "Radar privado de mudanza · libro de visitas público",
             badge: "Privado",
             description:
-                "Sistema personal para ordenar metas de mudanza (Copenhagen primero, otras ciudades en la misma lista). Un matcher programado publica como máximo 3 MAIN y 3 SIDE desde bolsas de empleo; el puntaje, el tablero y el repo son privados. Cada postulación la muevo a mano. Lo único público es este caso de estudio y el `/api/hello` alojado: registra saludos de agentes, no interés laboral.",
-            disciplineTags: ["Sistemas de carrera", "Pipeline manual", "Libro de visitas"],
+                "Sistema personal para ordenar metas de mudanza (Copenhagen primero, otras ciudades en la misma lista). Un matcher programado publica como máximo 3 MAIN y 3 SIDE desde bolsas de empleo; el puntaje, el tablero y el repo son privados. Cada postulación la muevo a mano. Lo público es este caso de estudio y un libro de visitas REST `/api/hello` (JSON GET/POST, con límite de tasa)—saludos de agentes, no interés laboral.",
+            disciplineTags: ["Sistemas de carrera", "API REST", "Pipeline manual", "Libro de visitas"],
             caseStudyUrl: "/projects/copenhagen",
-            technologies: ["Next.js 15.5", "Matcher Node", "Zod 4", "GitHub Actions", "Límites HMAC", "Portfolio Intelligence"],
+            technologies: ["Next.js 15.5", "REST (JSON)", "Matcher Node", "Zod 4", "PostgreSQL", "GitHub Actions", "Portfolio Intelligence"],
         },
         {
             id: "pontorno-vault",
             name: "Pontorno Vault",
             subtitle: "Bóveda de credenciales en el cliente",
             badge: "En progreso",
-            description: "Bóveda familiar en proceso. Google Auth responde quién sos. Un secreto distinto, solo en el navegador, abre credenciales AES-256-GCM. Una filtración de la base no debería mostrar el plaintext. Recuperación y compartir no están terminados.",
-            disciplineTags: ["Seguridad", "Cero conocimiento", "RLS"],
+            description:
+                "Bóveda de credenciales familiar en proceso. Google Auth y Supabase Auth definen quién puede leer qué filas (PostgreSQL + RLS + RPC). Argon2id y AES-256-GCM corren en el navegador; el ciphertext en la base no alcanza para recuperar contraseñas sin el secreto de la bóveda. Recuperación y compartir no están terminados.",
+            disciplineTags: ["PostgreSQL", "Supabase RLS", "Cero conocimiento", "APIs REST"],
             readme: "https://github.com/Ian9Franco/Pontorno-vault",
             caseStudyUrl: "/projects/pontorno-vault",
-            technologies: ["Next.js 16.3", "React 19", "Argon2id", "Web Crypto", "Supabase"],
+            technologies: ["Next.js 16.3", "PostgreSQL", "Supabase Auth", "RLS", "REST", "Argon2id", "AES-256-GCM"],
         },
         {
             id: "ciervo-negro",
@@ -678,16 +690,16 @@ const es: Dictionary = {
                 "Problema: un grupo de amigos necesitaba ver quién puede jugar Rainbow Six Siege ya, a qué hora y quién está en Discord. Decisiones: PWA instalable con estados de disponibilidad, pistas de voz en Discord, tracker 5/5 con alertas Web Audio y estado compartido vía API (README). En q-sale.vercel.app; código en GitHub.",
             url: "https://q-sale.vercel.app/",
             readme: "https://github.com/Ian9Franco/q_sale",
-            technologies: ["Next.js 16", "React", "TypeScript", "PWA", "Web Audio API"]
+            technologies: ["Next.js 16", "API REST", "React", "TypeScript", "PWA", "Web Audio API"]
         },
         {
             id: "tormentica",
             name: "Tormentica",
             description:
-                "Problema: consultar clima y pronóstico corto antes de salir sin instalar una app nativa pesada. Decisiones: SPA React con API OpenWeather para actual, por hora, 5 días y calidad del aire (README). En GitHub Pages (ian9franco.github.io/tormentica); repo en GitHub.",
+                "Problema: consultar clima y pronóstico corto antes de salir sin instalar una app nativa pesada. Decisiones: SPA React integrando la API REST de OpenWeather (actual, por hora, 5 días, calidad del aire) con estado y caché en el cliente (README). En GitHub Pages (ian9franco.github.io/tormentica); repo en GitHub.",
             url: "https://ian9franco.github.io/tormentica/#/weather?lat=51.5073219&lon=-0.1276474",
             readme: "https://github.com/Ian9Franco/tormentica#readme",
-            technologies: ["React", "JavaScript"],
+            technologies: ["React", "API REST", "OpenWeather", "JavaScript"],
         },
         {
             id: "netherious",
