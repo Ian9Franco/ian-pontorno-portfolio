@@ -236,11 +236,11 @@ const en: Dictionary = {
             subtitle: "Paid-media operations log",
             badge: "Personal MVP · v0.2",
             description:
-                "Private Fanger Design operations ledger on PostgreSQL (Supabase): versioned rows in `fng_records`, optimistic batches with `expectedVersion`, per-user Realtime, and Row Level Security. A Chrome MV3 extension POSTs deduplicated work sessions to the app—sessions are not ad edits. Weekly and monthly A4 reports stay client-side (print + pdf-lib).",
+                "Private Fanger Design operations ledger on PostgreSQL (Supabase): versioned rows in `fng_records`, optimistic batches with `expectedVersion`, per-user Realtime, and Row Level Security. A Chrome MV3 extension POSTs deduplicated work sessions to the app REST API—sessions are not ad edits. Weekly and monthly A4 reports stay client-side (print + pdf-lib).",
             disciplineTags: ["PostgreSQL", "REST APIs", "Paid media", "Sync"],
             readme: "https://github.com/Ian9Franco/INFORMES_FNG",
             caseStudyUrl: "/projects/informes-fng",
-            technologies: ["Next.js 15.5", "PostgreSQL", "Supabase", "RLS", "Realtime", "REST", "TypeScript", "pdf-lib"],
+            technologies: ["Next.js 15.5", "PostgreSQL", "Supabase", "RLS", "Realtime", "REST API", "TypeScript", "pdf-lib"],
         },
         {
             id: "copenhagen",
@@ -259,11 +259,11 @@ const en: Dictionary = {
             subtitle: "Client-side credential vault",
             badge: "In progress",
             description:
-                "Family credential vault in progress. Google Auth and Supabase Auth gate who may read which rows (PostgreSQL + RLS + RPC). Argon2id and AES-256-GCM run in the browser; ciphertext in the database is not enough to recover passwords without the vault secret. Recovery and sharing are not finished.",
-            disciplineTags: ["PostgreSQL", "Supabase RLS", "Zero-knowledge", "REST APIs"],
+                "Family credential vault in progress—not a blockchain: client-side envelope encryption (Argon2id KEK → UserMasterKey → VaultKey) and AES-256-GCM with AAD on `crypto v2` records. PostgreSQL stores ciphertext only; Supabase Auth + RLS + RPC gate rows. Recovery and sharing are not finished.",
+            disciplineTags: ["PostgreSQL", "Envelope encryption", "Zero-knowledge", "REST APIs"],
             readme: "https://github.com/Ian9Franco/Pontorno-vault",
             caseStudyUrl: "/projects/pontorno-vault",
-            technologies: ["Next.js 16.3", "PostgreSQL", "Supabase Auth", "RLS", "REST", "Argon2id", "AES-256-GCM"],
+            technologies: ["Next.js 16.3", "PostgreSQL", "Supabase Auth", "RLS", "REST API", "Argon2id", "AES-256-GCM", "Web Crypto"],
         },
         {
             id: "ciervo-negro",
@@ -606,11 +606,11 @@ const es: Dictionary = {
             subtitle: "Bitácora de pauta",
             badge: "MVP personal · v0.2",
             description:
-                "Bitácora privada de operaciones en PostgreSQL (Supabase): filas versionadas en `fng_records`, lotes optimistas con `expectedVersion`, Realtime por usuario y Row Level Security. Una extensión Chrome MV3 hace POST de sesiones de trabajo deduplicadas a la app—una sesión no es un cambio de anuncio. Informes A4 semanales y mensuales en el cliente (print + pdf-lib).",
+                "Bitácora privada de operaciones en PostgreSQL (Supabase): filas versionadas en `fng_records`, lotes optimistas con `expectedVersion`, Realtime por usuario y Row Level Security. Una extensión Chrome MV3 hace POST de sesiones deduplicadas a la REST API de la app—una sesión no es un cambio de anuncio. Informes A4 semanales y mensuales en el cliente (print + pdf-lib).",
             disciplineTags: ["PostgreSQL", "APIs REST", "Paid media", "Sync"],
             readme: "https://github.com/Ian9Franco/INFORMES_FNG",
             caseStudyUrl: "/projects/informes-fng",
-            technologies: ["Next.js 15.5", "PostgreSQL", "Supabase", "RLS", "Realtime", "REST", "TypeScript", "pdf-lib"],
+            technologies: ["Next.js 15.5", "PostgreSQL", "Supabase", "RLS", "Realtime", "REST API", "TypeScript", "pdf-lib"],
         },
         {
             id: "copenhagen",
@@ -629,11 +629,11 @@ const es: Dictionary = {
             subtitle: "Bóveda de credenciales en el cliente",
             badge: "En progreso",
             description:
-                "Bóveda de credenciales familiar en proceso. Google Auth y Supabase Auth definen quién puede leer qué filas (PostgreSQL + RLS + RPC). Argon2id y AES-256-GCM corren en el navegador; el ciphertext en la base no alcanza para recuperar contraseñas sin el secreto de la bóveda. Recuperación y compartir no están terminados.",
-            disciplineTags: ["PostgreSQL", "Supabase RLS", "Cero conocimiento", "APIs REST"],
+                "Bóveda familiar en proceso—no es blockchain: cifrado por envoltura en el cliente (KEK Argon2id → UserMasterKey → VaultKey) y AES-256-GCM con AAD en registros `crypto v2`. PostgreSQL guarda solo ciphertext; Supabase Auth + RLS + RPC limitan filas. Recuperación y compartir no están terminados.",
+            disciplineTags: ["PostgreSQL", "Cifrado por envoltura", "Cero conocimiento", "APIs REST"],
             readme: "https://github.com/Ian9Franco/Pontorno-vault",
             caseStudyUrl: "/projects/pontorno-vault",
-            technologies: ["Next.js 16.3", "PostgreSQL", "Supabase Auth", "RLS", "REST", "Argon2id", "AES-256-GCM"],
+            technologies: ["Next.js 16.3", "PostgreSQL", "Supabase Auth", "RLS", "REST API", "Argon2id", "AES-256-GCM", "Web Crypto"],
         },
         {
             id: "ciervo-negro",
