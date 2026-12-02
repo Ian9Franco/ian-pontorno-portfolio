@@ -21,9 +21,13 @@ import styles from "./analytics-consent-banner.module.css"
 
 type SiteLanguage = "en" | "es"
 
-const DOOM_DELAY_MS = 4000
-const DOOM_RAMP_MS = 11000
-const GLITCH_INTERVAL_MS = 95
+const DOOM_DELAY_MS = 2800
+const DOOM_RAMP_MS = 4200
+const GLITCH_INTERVAL_MS = 75
+
+function easeOutCubic(t: number): number {
+  return 1 - Math.pow(1 - t, 3)
+}
 
 function useGlitchPool(language: SiteLanguage): string[] {
   return useMemo(() => {
@@ -110,9 +114,9 @@ export function AnalyticsConsentBanner() {
       const start = performance.now()
 
       const tick = (now: number) => {
-        const progress = Math.min(1, (now - start) / DOOM_RAMP_MS)
-        setDoomLevel(progress)
-        if (progress < 1) {
+        const linear = Math.min(1, (now - start) / DOOM_RAMP_MS)
+        setDoomLevel(easeOutCubic(linear))
+        if (linear < 1) {
           rampRef.current = requestAnimationFrame(tick)
         } else {
           setDoomRevealed(true)
@@ -200,9 +204,40 @@ export function AnalyticsConsentBanner() {
         className={`pointer-events-auto mx-auto max-w-2xl px-4 py-3 ${styles.shell}`}
         style={shellStyle}
       >
+        <svg className={styles.liquidDefs} aria-hidden focusable="false">
+          <defs>
+            <filter
+              id="consent-plasma-edge"
+              x="-8%"
+              y="-8%"
+              width="116%"
+              height="116%"
+              colorInterpolationFilters="sRGB"
+            >
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.035 0.02"
+                numOctaves="2"
+                seed={3}
+                result="noise"
+              />
+              <feGaussianBlur in="noise" stdDeviation="1.2" result="softNoise" />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="softNoise"
+                scale={4 + doomLevel * 10}
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </defs>
+        </svg>
         <div className={styles.liquidLayer} aria-hidden>
-          <div className={styles.liquidVein} />
-          <div className={styles.liquidBlob} />
+          <div
+            className={styles.liquidBase}
+            style={{ filter: doomLevel > 0.02 ? "url(#consent-plasma-edge)" : undefined }}
+          />
+          <div className={styles.liquidSheen} />
         </div>
 
         {showPact ? (
