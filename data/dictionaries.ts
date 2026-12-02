@@ -259,7 +259,7 @@ const en: Dictionary = {
             subtitle: "Client-side credential vault",
             badge: "In progress",
             description:
-                "Family credential vault in progress—not a blockchain: client-side envelope encryption (Argon2id KEK → UserMasterKey → VaultKey) and AES-256-GCM with AAD on `crypto v2` records. PostgreSQL stores ciphertext only; Supabase Auth + RLS + RPC gate rows. Recovery and sharing are not finished.",
+                "Family credential vault in progress: client-side envelope encryption (Argon2id KEK → UserMasterKey → VaultKey) and AES-256-GCM with AAD on `crypto v2` records. PostgreSQL stores ciphertext only; Supabase Auth + RLS + RPC gate rows. Recovery and sharing are not finished.",
             disciplineTags: ["PostgreSQL", "Envelope encryption", "Zero-knowledge", "REST APIs"],
             readme: "https://github.com/Ian9Franco/Pontorno-vault",
             caseStudyUrl: "/projects/pontorno-vault",
@@ -629,7 +629,7 @@ const es: Dictionary = {
             subtitle: "Bóveda de credenciales en el cliente",
             badge: "En progreso",
             description:
-                "Bóveda familiar en proceso—no es blockchain: cifrado por envoltura en el cliente (KEK Argon2id → UserMasterKey → VaultKey) y AES-256-GCM con AAD en registros `crypto v2`. PostgreSQL guarda solo ciphertext; Supabase Auth + RLS + RPC limitan filas. Recuperación y compartir no están terminados.",
+                "Bóveda familiar en proceso: cifrado por envoltura en el cliente (KEK Argon2id → UserMasterKey → VaultKey) y AES-256-GCM con AAD en registros `crypto v2`. PostgreSQL guarda solo ciphertext; Supabase Auth + RLS + RPC limitan filas. Recuperación y compartir no están terminados.",
             disciplineTags: ["PostgreSQL", "Cifrado por envoltura", "Cero conocimiento", "APIs REST"],
             readme: "https://github.com/Ian9Franco/Pontorno-vault",
             caseStudyUrl: "/projects/pontorno-vault",

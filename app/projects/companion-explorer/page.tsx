@@ -9,6 +9,7 @@ import { fira } from "@/lib/utils"
 import { CaseStudyBack } from "@/components/case-study-back"
 import { Tag } from "@/components/tag"
 import liveStyles from "@/components/live-demo-button.module.css"
+import { GitHubButtonIcon } from "@/components/github-button-icon"
 import styles from "./companion-case-study.module.css"
 
 export default function CompanionCaseStudyPage() {
@@ -165,7 +166,7 @@ export default function CompanionCaseStudyPage() {
                 rel="noopener noreferrer"
                 className={liveStyles.githubButton}
               >
-                <Image src="/icons/readme.webp" alt="" width={14} height={14} className={liveStyles.githubIcon} />
+                <GitHubButtonIcon />
                 <span>{isEs ? "Repositorio GitHub" : "GitHub Repository"}</span>
               </a>
             </div>
@@ -504,7 +505,7 @@ export default function CompanionCaseStudyPage() {
               rel="noopener noreferrer"
               className={liveStyles.githubButton}
             >
-              <Image src="/icons/readme.webp" alt="" width={14} height={14} className={liveStyles.githubIcon} />
+              <GitHubButtonIcon />
               <span>GitHub</span>
             </a>
           </motion.div>
