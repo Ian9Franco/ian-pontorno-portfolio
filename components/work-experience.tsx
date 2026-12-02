@@ -43,6 +43,7 @@ export function WorkExperience() {
                     src={exp.logo || "/placeholder.svg"}
                     alt={`${exp.company} logo`}
                     fill
+                    sizes="48px"
                     className="object-contain"
                   />
                 </div>

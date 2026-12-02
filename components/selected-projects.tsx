@@ -41,14 +41,14 @@ const projectColors: Record<string, string> = {
 }
 
 const projectIcons: Record<string, string> = {
-  mim: "/images/projects/mim.png",
-  "companion-explorer": "/images/projects/companion.png",
+  mim: "/images/projects/mim.webp",
+  "companion-explorer": "/images/projects/companion.webp",
   "smart-scan": "/images/projects/smartscan.png",
   "web-sling-optimizer": "/images/projects/websling_logo.png",
   "q-sale": "/images/projects/qsale.png",
   tormentica: "/images/projects/weather-forecast.png",
   calculatorio: "/images/projects/calcular.png",
-  plotter: "/images/projects/plotter.png",
+  plotter: "/images/projects/plotter.webp",
   "produ-estudio": "/images/projects/produ-estudio.png",
   theboyz: "/images/projects/elseframe.webp",
   elseframe: "/images/projects/elseframe.webp",
@@ -56,8 +56,8 @@ const projectIcons: Record<string, string> = {
   "informes-fng": "/images/projects/informes-fng.svg",
   copenhagen: "/images/projects/copenhagen.svg",
   maestro: "/images/projects/maestro.svg",
-  "pontorno-vault": "/images/projects/pontorno-vault.png",
-  "ciervo-negro": "/images/projects/ciervo-negro.png",
+  "pontorno-vault": "/images/projects/pontorno-vault.webp",
+  "ciervo-negro": "/images/projects/ciervo-negro.webp",
 }
 
 const logoSizes: Record<string, number> = {
@@ -196,10 +196,11 @@ export function SelectedProjects() {
             className={liveStyles.githubButton}
           >
             <Image
-              src="/icons/readme.png"
-              alt="GitHub icon"
+              src="/icons/readme.webp"
+              alt=""
               width={14}
               height={14}
+              aria-hidden
               className={liveStyles.githubIcon}
             />
             <span>GitHub</span>
@@ -209,15 +210,19 @@ export function SelectedProjects() {
     </motion.div>
   )
 
-  const renderProjectCard = (project: Project, index: number, layout: "stacked" | "grid") => (
+  const renderProjectCard = (project: Project, index: number, layout: "stacked" | "grid") => {
+    const isAboveFoldLcp = layout === "stacked" && index === 0
+
+    return (
     <motion.article
       key={project.id}
       className={`rounded-xl p-4 sm:p-5 border portfolio-surface border-border/70 transition-colors dark:bg-white/[0.02] dark:border-white/[0.08] dark:hover:border-white/[0.16] ${
         layout === "grid" ? "flex h-full min-w-0 flex-col" : ""
       }`}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * (layout === "grid" ? 0.04 : 0.05) }}
+      initial={isAboveFoldLcp ? false : { opacity: 0, y: 16 }}
+      whileInView={isAboveFoldLcp ? undefined : { opacity: 1, y: 0 }}
+      animate={isAboveFoldLcp ? { opacity: 1, y: 0 } : undefined}
+      transition={{ duration: 0.4, delay: isAboveFoldLcp ? 0 : index * (layout === "grid" ? 0.04 : 0.05) }}
       viewport={{ once: true }}
     >
       <div className="flex items-start gap-3.5">
@@ -314,7 +319,19 @@ export function SelectedProjects() {
           </a>
         )}
         {project.caseStudyUrl && (
-          <Link href={project.caseStudyUrl} className={liveStyles.caseStudyButton}>
+          <Link
+            href={project.caseStudyUrl}
+            className={liveStyles.caseStudyButton}
+            aria-label={
+              project.id === "mim"
+                ? language === "es"
+                  ? "MIM: arquitectura y deep dive"
+                  : "MIM: architecture and deep dive"
+                : language === "es"
+                  ? `Caso de estudio: ${project.name}`
+                  : `Case study: ${project.name}`
+            }
+          >
             <span>
               {project.id === "mim"
                 ? language === "es"
@@ -334,13 +351,14 @@ export function SelectedProjects() {
             rel="noopener noreferrer"
             className={liveStyles.githubButton}
           >
-            <Image src="/icons/readme.png" alt="GitHub icon" width={14} height={14} className={liveStyles.githubIcon} />
+            <Image src="/icons/readme.webp" alt="" width={14} height={14} aria-hidden className={liveStyles.githubIcon} />
             <span>GitHub</span>
           </a>
         )}
       </div>
     </motion.article>
   )
+  }
 
   return (
     <section id="selected-projects" className="py-10 px-6">

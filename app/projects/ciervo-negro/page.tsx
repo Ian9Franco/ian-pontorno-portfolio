@@ -64,7 +64,7 @@ export default function CiervoNegroCaseStudyPage() {
             </a>
           </div>
           <Image
-            src="/images/projects/ciervo-negro.png"
+            src="/images/projects/ciervo-negro.webp"
             alt="Ciervo Negro"
             width={120}
             height={120}
