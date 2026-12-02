@@ -40,6 +40,8 @@ function useGlitchPool(language: SiteLanguage): string[] {
       primary.doomKicker,
       primary.acceptDoom,
       primary.rejectDoom,
+      primary.rejectFarewellTitle,
+      primary.rejectFarewellBody,
       en.doomMessage,
       es.doomMessage,
       en.message,
@@ -64,6 +66,7 @@ export function AnalyticsConsentBanner() {
   const [doomArmed, setDoomArmed] = useState(false)
   const [doomRevealed, setDoomRevealed] = useState(false)
   const [showPact, setShowPact] = useState(false)
+  const [showRejectFarewell, setShowRejectFarewell] = useState(false)
   const [glitchBody, setGlitchBody] = useState("")
   const [glitchKicker, setGlitchKicker] = useState("")
   const [glitchAccept, setGlitchAccept] = useState("")
@@ -73,7 +76,7 @@ export function AnalyticsConsentBanner() {
   const glitchRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const glitchStateRef = useRef<GlitchTickState>({ tick: 0, slice: 7 })
 
-  const inCorruption = doomArmed && !doomRevealed && !showPact
+  const inCorruption = doomArmed && !doomRevealed && !showPact && !showRejectFarewell
 
   const syncVisibility = useCallback(() => {
     if (hasPrivacySignalReject()) {
@@ -96,7 +99,7 @@ export function AnalyticsConsentBanner() {
   }, [syncVisibility])
 
   useEffect(() => {
-    if (!visible || showPact) return
+    if (!visible || showPact || showRejectFarewell) return
 
     setDoomLevel(0)
     setDoomArmed(false)
@@ -133,7 +136,7 @@ export function AnalyticsConsentBanner() {
       if (delayRef.current) clearTimeout(delayRef.current)
       if (rampRef.current != null) cancelAnimationFrame(rampRef.current)
     }
-  }, [visible, showPact])
+  }, [visible, showPact, showRejectFarewell])
 
   useEffect(() => {
     if (!inCorruption) {
@@ -159,13 +162,24 @@ export function AnalyticsConsentBanner() {
     }
   }, [inCorruption, glitchPool])
 
-  const finishAccept = () => {
-    setStoredConsent("accepted")
-    setVisible(false)
-    setShowPact(false)
+  const resetBanner = () => {
     setDoomLevel(0)
     setDoomArmed(false)
     setDoomRevealed(false)
+    setShowPact(false)
+    setShowRejectFarewell(false)
+  }
+
+  const finishAccept = () => {
+    setStoredConsent("accepted")
+    setVisible(false)
+    resetBanner()
+  }
+
+  const finishReject = () => {
+    setStoredConsent("rejected")
+    setVisible(false)
+    resetBanner()
   }
 
   const choose = (choice: ConsentChoice) => {
@@ -174,12 +188,8 @@ export function AnalyticsConsentBanner() {
       window.setTimeout(finishAccept, 2600)
       return
     }
-    setStoredConsent("rejected")
-    setVisible(false)
-    setShowPact(false)
-    setDoomLevel(0)
-    setDoomArmed(false)
-    setDoomRevealed(false)
+    setShowRejectFarewell(true)
+    window.setTimeout(finishReject, 2200)
   }
 
   if (!visible) return null
@@ -223,6 +233,11 @@ export function AnalyticsConsentBanner() {
             />
             <p className={styles.pactTitle}>{t.pactTitle}</p>
             <p className={styles.pactBody}>{t.pactBody}</p>
+          </div>
+        ) : showRejectFarewell ? (
+          <div className={styles.pactPanel}>
+            <p className={styles.pactTitle}>{t.rejectFarewellTitle}</p>
+            <p className={styles.pactBody}>{t.rejectFarewellBody}</p>
           </div>
         ) : (
           <div className={styles.content}>
