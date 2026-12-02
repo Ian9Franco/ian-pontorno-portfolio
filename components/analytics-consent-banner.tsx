@@ -200,9 +200,8 @@ export function AnalyticsConsentBanner() {
         className={`pointer-events-auto mx-auto max-w-2xl px-4 py-3 ${styles.shell}`}
         style={shellStyle}
       >
-        <div className={styles.liquidLayer} aria-hidden>
-          <div className={styles.liquidVein} />
-          <div className={styles.liquidBlob} />
+        <div className={styles.corruptionStack} aria-hidden>
+          <div className={styles.cornerGlow} />
         </div>
 
         {showPact ? (
