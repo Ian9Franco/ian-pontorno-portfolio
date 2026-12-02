@@ -3,56 +3,117 @@
   position: relative;
   overflow: hidden;
   border-radius: 0.625rem;
-  border: 1px solid color-mix(in oklab, var(--border) calc(100% - var(--doom) * 40%), #22c55e);
-  background: color-mix(
-    in oklab,
-    color-mix(in oklab, var(--background) 95%, transparent) calc(100% - var(--doom) * 100%),
-    color-mix(in oklab, #041a0c 88%, #14532d) calc(var(--doom) * 100%)
-  );
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 92%, transparent);
   backdrop-filter: blur(12px);
-  box-shadow:
-    0 12px 40px rgba(0, 0, 0, calc(0.25 + var(--doom) * 0.35)),
-    0 0 calc(24px + var(--doom) * 40px) rgba(34, 197, 94, calc(var(--doom) * 0.35));
-  transition: border-color 0.4s ease, box-shadow 0.6s ease;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
 }
 
-.shell::before {
-  content: "";
+/* Plasma absorbed from bottom-right — no outer glow */
+.liquidLayer {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: calc(var(--doom) * 0.5);
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(74, 222, 128, 0.04) 2px,
-    rgba(74, 222, 128, 0.04) 4px
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.liquidBlob {
+  position: absolute;
+  bottom: -8%;
+  right: -8%;
+  width: calc(28% + var(--doom) * 165%);
+  height: calc(28% + var(--doom) * 165%);
+  transform-origin: 100% 100%;
+  border-radius: 58% 42% 55% 45% / 47% 58% 42% 53%;
+  background:
+    radial-gradient(
+      ellipse 80% 90% at 72% 78%,
+      #86efac 0%,
+      #22c55e 28%,
+      #15803d 52%,
+      #052e16 78%,
+      #021208 100%
+    );
+  opacity: calc(0.35 + var(--doom) * 0.65);
+  transform: scale(calc(0.15 + var(--doom) * 0.92));
+  animation: plasmaMorph 3.8s ease-in-out infinite;
+  will-change: transform, border-radius;
+}
+
+.liquidBlob::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(187, 247, 208, 0.35) 0%,
+    transparent 55%
   );
+  mix-blend-mode: soft-light;
+  animation: plasmaSheen 2.2s ease-in-out infinite alternate;
+}
+
+.liquidVein {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: calc(var(--doom) * 100%);
+  height: calc(var(--doom) * 100%);
+  opacity: calc(var(--doom) * 0.45);
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    transparent calc(55% - var(--doom) * 35%),
+    rgba(74, 222, 128, 0.12) calc(70% - var(--doom) * 25%),
+    rgba(21, 128, 61, 0.22) 100%
+  );
+}
+
+.content {
+  position: relative;
+  z-index: 1;
 }
 
 .doomTitle {
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.65rem;
-  letter-spacing: 0.22em;
+  font-size: calc(0.58rem + var(--doom) * 0.14rem);
+  letter-spacing: calc(0.08em + var(--doom) * 0.16em);
   text-transform: uppercase;
-  color: color-mix(in oklab, transparent calc(100% - var(--doom) * 100%), #86efac);
-  margin-bottom: 0.35rem;
-  opacity: var(--doom);
-  transition: opacity 0.8s ease;
+  color: color-mix(in oklab, var(--muted-foreground) calc(100% - var(--doom) * 100%), #bbf7d0);
+  margin-bottom: calc(0.25rem + var(--doom) * 0.2rem);
+  opacity: calc(var(--doom) * 0.95);
+  min-height: 1em;
 }
 
 .body {
-  font-size: 0.75rem;
-  line-height: 1.55;
-  margin-bottom: 0.75rem;
-  color: color-mix(in oklab, var(--muted-foreground) calc(100% - var(--doom) * 70%), #bbf7d0);
-  transition: color 0.6s ease;
+  font-size: calc(0.72rem + var(--doom) * 0.08rem);
+  line-height: calc(1.5 + var(--doom) * 0.1);
+  margin-bottom: calc(0.65rem + var(--doom) * 0.15rem);
+  color: color-mix(in oklab, var(--muted-foreground) calc(100% - var(--doom) * 85%), #dcfce7);
+  min-height: 3.2em;
 }
 
 .bodyDoom {
   font-family: var(--font-mono, ui-monospace, monospace);
-  letter-spacing: 0.02em;
+  letter-spacing: calc(0em + var(--doom) * 0.04em);
+}
+
+.bodyGlitch {
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+  filter: contrast(calc(1 + var(--doom) * 0.15));
+}
+
+.bodyRevealed {
+  animation: textSettle 0.55s ease-out;
+}
+
+.privacyLink {
+  font-size: calc(0.72rem + var(--doom) * 0.04rem);
+  opacity: calc(0.85 + var(--doom) * 0.15);
 }
 
 .pactPanel {
@@ -63,6 +124,16 @@
   gap: 0.65rem;
   padding: 0.25rem 0 0.15rem;
   animation: pactIn 0.45s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.pactSprite {
+  width: 7.5rem;
+  height: 7.5rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 14px rgba(34, 197, 94, 0.45));
 }
 
 .pactTitle {
@@ -83,42 +154,90 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: calc(0.45rem + var(--doom) * 0.12rem);
 }
 
 .btnAccept {
   flex: 1;
-  min-width: 7rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  border-radius: 0.375rem;
-  padding: 0.5rem 0.75rem;
+  min-width: calc(6.5rem + var(--doom) * 2.5rem);
+  font-size: calc(0.72rem + var(--doom) * 0.1rem);
+  font-weight: calc(500 + var(--doom) * 100);
+  border-radius: calc(0.35rem + var(--doom) * 0.1rem);
+  padding: calc(0.42rem + var(--doom) * 0.14rem) calc(0.65rem + var(--doom) * 0.2rem);
   border: 1px solid color-mix(in oklab, var(--border) calc(100% - var(--doom) * 100%), #4ade80);
-  background: color-mix(in oklab, transparent calc(100% - var(--doom) * 100%), rgba(21, 128, 61, 0.35));
-  color: color-mix(in oklab, var(--foreground) calc(100% - var(--doom) * 50%), #ecfccb);
-  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.3s ease;
+  background: color-mix(
+    in oklab,
+    transparent calc(100% - var(--doom) * 100%),
+    rgba(21, 128, 61, 0.42)
+  );
+  color: color-mix(in oklab, var(--foreground) calc(100% - var(--doom) * 55%), #ecfccb);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  letter-spacing: calc(0em + var(--doom) * 0.06em);
+  transition: background 0.2s ease;
 }
 
 .btnAccept:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 0 16px rgba(34, 197, 94, calc(0.2 + var(--doom) * 0.4));
+  background: color-mix(
+    in oklab,
+    transparent calc(100% - var(--doom) * 60%),
+    rgba(34, 197, 94, 0.35)
+  );
 }
 
 .btnReject {
   flex: 1;
-  min-width: 7rem;
-  font-size: 0.75rem;
+  min-width: calc(6.5rem + var(--doom) * 2rem);
+  font-size: calc(0.72rem + var(--doom) * 0.08rem);
   font-weight: 500;
-  border-radius: 0.375rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border);
-  color: color-mix(in oklab, var(--muted-foreground) calc(100% - var(--doom) * 30%), #a7f3d0);
-  background: transparent;
-  transition: background 0.2s ease;
+  border-radius: calc(0.35rem + var(--doom) * 0.08rem);
+  padding: calc(0.42rem + var(--doom) * 0.1rem) calc(0.65rem + var(--doom) * 0.15rem);
+  border: 1px solid color-mix(in oklab, var(--border) calc(100% - var(--doom) * 70%), #22c55e);
+  color: color-mix(in oklab, var(--muted-foreground) calc(100% - var(--doom) * 50%), #a7f3d0);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  letter-spacing: calc(0em + var(--doom) * 0.03em);
+  background: color-mix(
+    in oklab,
+    transparent calc(100% - var(--doom) * 100%),
+    rgba(5, 46, 22, 0.25)
+  );
 }
 
-.btnReject:hover {
-  background: rgba(255, 255, 255, 0.05);
+@keyframes plasmaMorph {
+  0%,
+  100% {
+    border-radius: 58% 42% 55% 45% / 47% 58% 42% 53%;
+    transform: scale(calc(0.15 + var(--doom) * 0.92)) rotate(0deg);
+  }
+  33% {
+    border-radius: 48% 52% 40% 60% / 58% 44% 56% 42%;
+    transform: scale(calc(0.17 + var(--doom) * 0.9)) rotate(-1.2deg);
+  }
+  66% {
+    border-radius: 52% 48% 62% 38% / 42% 58% 44% 56%;
+    transform: scale(calc(0.14 + var(--doom) * 0.94)) rotate(1deg);
+  }
+}
+
+@keyframes plasmaSheen {
+  from {
+    opacity: 0.5;
+    transform: translate(-2%, 1%);
+  }
+  to {
+    opacity: 0.85;
+    transform: translate(3%, -2%);
+  }
+}
+
+@keyframes textSettle {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
 }
 
 @keyframes pactIn {
@@ -133,12 +252,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shell,
-  .body,
-  .doomTitle {
-    transition: none;
+  .liquidBlob,
+  .liquidBlob::after {
+    animation: none;
   }
-  .pactPanel {
+  .pactPanel,
+  .bodyRevealed {
     animation: none;
   }
 }
