@@ -16,7 +16,7 @@ import {
   nextGlitchTick,
   type GlitchTickState,
 } from "@/lib/consent-glitch"
-import { DoomPixelIcon } from "./doom-pixel-icon"
+import Image from "next/image"
 import styles from "./analytics-consent-banner.module.css"
 
 type SiteLanguage = "en" | "es"
@@ -207,7 +207,14 @@ export function AnalyticsConsentBanner() {
 
         {showPact ? (
           <div className={styles.pactPanel}>
-            <DoomPixelIcon size={72} />
+            <Image
+              src="/consent-doom-pact.png"
+              alt=""
+              width={120}
+              height={120}
+              className={styles.pactSprite}
+              priority
+            />
             <p className={styles.pactTitle}>{t.pactTitle}</p>
             <p className={styles.pactBody}>{t.pactBody}</p>
           </div>
