@@ -1,9 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
 import { useLanguage } from "@/components/language-context"
-import liveStyles from "@/components/live-demo-button.module.css"
 import { fira } from "@/lib/utils"
 import { Tag } from "@/components/tag"
 import { CaseStudyBack } from "@/components/case-study-back"
@@ -33,17 +31,24 @@ export default function CopenhagenCaseStudyPage() {
             </p>
             <p className="max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">
               {isEs
-                ? "Lo armé para irme. Copenhagen es la ciudad que tengo en la cabeza —la tecnología, la comida, la calle— y no es la única. El repo es donde esas metas dejan de ser un deseo: primero el mercado, después la evidencia, después los huecos, y la decisión la sigo tomando yo. No manda un CV. El tablero y las búsquedas quedan privados."
-                : "I built it in order to leave. Copenhagen is the city I keep in my head —the technology, the food, the street— and it is not the only one. The repo is where those goals stop being a wish: market first, then evidence, then gaps, and I still make the decision. It does not send a CV. The dashboard and the listings stay private."}
+                ? "Lo armé para irme. Copenhagen es la ciudad que tengo en la cabeza —tecnología, comida, calle— y no es la única. El radar ordena mercado → evidencia → huecos; la decisión la sigo tomando yo. No envía CVs ni abre el código: el tablero, el matcher y el repositorio son privados. En esta página podés leer cómo funciona y, si querés, firmar el libro de visitas público."
+                : "I built it in order to leave. Copenhagen is the city I keep in my head —technology, food, the street— and it is not the only one. The radar orders market → evidence → gaps; I still make every call. It does not send CVs or open the codebase: the dashboard, matcher, and repository stay private. On this page you can read how it works and, if you want, sign the public guestbook."}
             </p>
             <div className="flex flex-wrap gap-2">
-              {["Next.js 15.5", "Node radar", "Zod 4", "GitHub Actions"].map((tag) => (
+              {[
+                "Next.js 15.5",
+                "Node matcher",
+                "Zod 4",
+                "GitHub Actions",
+                isEs ? "Libro de visitas" : "Guestbook API",
+                "Portfolio Intelligence",
+              ].map((tag) => (
                 <Tag key={tag}>{tag}</Tag>
               ))}
             </div>
-            <a href="https://github.com/Ian9Franco/copenhagen" target="_blank" rel="noopener noreferrer" className={liveStyles.githubButton}>
-              <Image src="/icons/readme.webp" alt="" width={14} height={14} className={liveStyles.githubIcon} />
-              <span>GitHub</span>
+            <a href="#hello" className="inline-flex items-center gap-2 text-sm font-medium text-sky-200 hover:text-white transition-colors">
+              <span>{isEs ? "Ir al libro de visitas público" : "Jump to public guestbook"}</span>
+              <span aria-hidden>↓</span>
             </a>
           </div>
           <div className={styles.radar} aria-hidden="true">
