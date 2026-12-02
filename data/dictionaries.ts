@@ -67,9 +67,15 @@ export type Dictionary = {
     consent: {
         title: string
         message: string
+        doomKicker: string
+        doomMessage: string
         privacyLink: string
         accept: string
+        acceptDoom: string
         reject: string
+        rejectDoom: string
+        pactTitle: string
+        pactBody: string
     }
     footer: {
         title: string
@@ -139,9 +145,17 @@ const en: Dictionary = {
         title: "Analytics preferences",
         message:
             "This site uses first-party analytics. With your consent, it may collect anonymous device metadata to improve the experience.",
+        doomKicker: "Latveria observes",
+        doomMessage:
+            "You linger. So be it. This domain records anonymous footprints—browser, device, motion through these halls. Refuse, and the veil stays. Seal the pact, and the machine remembers you… whether you intended it or not.",
         privacyLink: "Learn more",
         accept: "Accept",
+        acceptDoom: "Seal the pact",
         reject: "Reject",
+        rejectDoom: "Deny the observer",
+        pactTitle: "The pact is sealed",
+        pactBody:
+            "You signed. The analytics engine awakens. Thank you—and yes, you will feel you traded something. There is no undo in this throne room. (Change your mind in Privacy preferences.)",
     },
     footer: {
         title: "elsewhere",
@@ -509,9 +523,17 @@ const es: Dictionary = {
         title: "Preferencias de analítica",
         message:
             "Este sitio usa analítica propia. Con tu consentimiento, puede recopilar metadatos anónimos del dispositivo para mejorar la experiencia.",
+        doomKicker: "Latveria observa",
+        doomMessage:
+            "Demoras. Entonces escuchá. Este dominio registra huellas anónimas—navegador, dispositivo, cómo cruzás estas salas. Rechazá y quedás bajo el velo. Sellá el pacto y la máquina te recordará… queráis o no.",
         privacyLink: "Más información",
         accept: "Aceptar",
+        acceptDoom: "Sellar el pacto",
         reject: "Rechazar",
+        rejectDoom: "Negar al observador",
+        pactTitle: "El pacto quedó sellado",
+        pactBody:
+            "Firmaste. El motor de analítica despierta. Gracias—y sí, vas a sentir que cediste algo. Aquí no hay deshacer. (Podés cambiar de idea en Preferencias de privacidad.)",
     },
     footer: {
         title: "otros canales",
