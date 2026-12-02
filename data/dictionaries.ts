@@ -76,6 +76,8 @@ export type Dictionary = {
         rejectDoom: string
         pactTitle: string
         pactBody: string
+        rejectFarewellTitle: string
+        rejectFarewellBody: string
     }
     footer: {
         title: string
@@ -145,17 +147,18 @@ const en: Dictionary = {
         title: "Analytics preferences",
         message:
             "This site uses first-party analytics. With your consent, it may collect anonymous device metadata to improve the experience.",
-        doomKicker: "The throne notes your hesitation",
+        doomKicker: "DOOM NOTES YOUR PRESENCE",
         doomMessage:
-            "You linger before Victor's jurisdiction. This portfolio's sentries log only anonymous scouts: viewport, browser, route—not your name, not your files. Spurn the ledger and the counter sleeps. Bend the knee and Latveria marks your passage. Regret arrives before gratitude.",
+            "Latveria logs anonymous traces: screen, browser, route. Your name and your secrets do not interest Doom. Accept, and you will be watched. Reject, and you will be ignored.",
         privacyLink: "Learn more",
         accept: "Accept",
-        acceptDoom: "Bend the knee",
+        acceptDoom: "I bow before Doom",
         reject: "Reject",
-        rejectDoom: "Spurn the ledger",
-        pactTitle: "Fealty recorded",
-        pactBody:
-            "So. The mask remembers, and the counter ticks. You will insist you only clicked a button—yet it will feel like you surrendered a clause. No recall from this chamber. (Privacy preferences remain your exit.)",
+        rejectDoom: "I refuse",
+        pactTitle: "YOUR TRIBUTE HAS BEEN RECORDED.",
+        pactBody: "Doom does not thank. Doom grants favor. Continue on your path.",
+        rejectFarewellTitle: "AS YOU WISH.",
+        rejectFarewellBody: "Doom does not insist. You are ignored.",
     },
     footer: {
         title: "elsewhere",
@@ -523,17 +526,18 @@ const es: Dictionary = {
         title: "Preferencias de analítica",
         message:
             "Este sitio usa analítica propia. Con tu consentimiento, puede recopilar metadatos anónimos del dispositivo para mejorar la experiencia.",
-        doomKicker: "El trono anota tu demora",
+        doomKicker: "DOOM TOMA NOTA DE TU PRESENCIA",
         doomMessage:
-            "Te quedás quieto frente a la jurisdicción de Doom. Los centinelas de este portfolio anotan solo rastros anónimos: pantalla, navegador, ruta—ni tu nombre ni tus secretos. Rechazá y el libro queda en blanco. Dobrá la rodilla y Latveria marca tu paso. El arrepentimiento llega antes que las gracias.",
+            "Latveria registra rastros anónimos: pantalla, navegador, ruta. Tu nombre y tus secretos no le interesan a Doom. Acepta, y serás observado. Rechaza, y serás ignorado.",
         privacyLink: "Más información",
         accept: "Aceptar",
-        acceptDoom: "Doblar la rodilla",
+        acceptDoom: "Me inclino ante Doom",
         reject: "Rechazar",
-        rejectDoom: "Escupir en el libro",
-        pactTitle: "Lealtad archivada",
-        pactBody:
-            "Listo. La máscara recuerda y el contador avanza. Vas a jurar que solo tocaste un botón—pero va a sentirse como ceder una cláusula. No hay retiro en esta cámara. (Preferencias de privacidad siguen siendo tu salida.)",
+        rejectDoom: "Me rehúso",
+        pactTitle: "TU TRIBUTO HA SIDO REGISTRADO.",
+        pactBody: "Doom no da las gracias. Doom concede su favor. Seguí tu camino.",
+        rejectFarewellTitle: "COMO QUIERAS.",
+        rejectFarewellBody: "Doom no insiste. Ignorado quedás.",
     },
     footer: {
         title: "otros canales",
