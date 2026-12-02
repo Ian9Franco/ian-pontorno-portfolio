@@ -97,6 +97,7 @@ export function Footer() {
               href={link.href}
               target={link.name === "Email" ? undefined : "_blank"}
               rel={link.name === "Email" ? undefined : "noopener noreferrer"}
+              aria-label={link.name === "Email" ? "Email Ian" : `${link.name} (footer)`}
               className={`group relative inline-flex items-center justify-center py-1 text-muted-foreground ${link.hoverColorClass} transition-colors duration-300 ease-out`}
             >
               {/* Background Platform Icon Logo */}
@@ -155,10 +156,10 @@ export function Footer() {
           lang={language}
           className="mt-6 max-w-xl text-left [&:not([open])>*:not(summary)]:hidden"
         >
-          <summary className="w-fit cursor-pointer list-none text-[11px] text-neutral-600 hover:text-neutral-400 [&::-webkit-details-marker]:hidden">
+          <summary className="w-fit cursor-pointer list-none text-[11px] text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
             {t.footer.noteLabel}
           </summary>
-          <p className="mt-3 text-[11px] leading-relaxed text-neutral-500">{t.footer.note}</p>
+          <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">{t.footer.note}</p>
         </details>
       </div>
     </footer>

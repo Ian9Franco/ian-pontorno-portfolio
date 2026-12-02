@@ -61,7 +61,7 @@ const jsonLd = {
     addressLocality: "Buenos Aires",
     addressCountry: "AR",
   },
-  image: "https://ian-pontorno-portfolio.vercel.app/images/profile/hoverRect.png",
+  image: "https://ian-pontorno-portfolio.vercel.app/images/profile/hoverRect.webp",
   datePublished: "2025-01-01",
   dateModified: new Date().toISOString().split("T")[0],
 }
@@ -129,7 +129,7 @@ export const metadata: Metadata = {
     siteName: "Ian Pontorno Portfolio",
     images: [
       {
-        url: "/images/profile/hoverRect.png",
+        url: "/images/profile/hoverRect.webp",
         width: 1200,
         height: 630,
         alt: "Ian Pontorno — Full-Stack Developer & Growth Engineer",
@@ -144,7 +144,7 @@ export const metadata: Metadata = {
     title: "Ian Pontorno | Full-Stack Developer & Growth Engineer",
     description:
       "Web and desktop products, automation, and growth engineering by Ian Pontorno.",
-    images: ["/images/profile/hoverRect.png"],
+    images: ["/images/profile/hoverRect.webp"],
   },
 
   metadataBase: new URL("https://ian-pontorno-portfolio.vercel.app/"),

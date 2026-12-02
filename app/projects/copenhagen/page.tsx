@@ -42,7 +42,7 @@ export default function CopenhagenCaseStudyPage() {
               ))}
             </div>
             <a href="https://github.com/Ian9Franco/copenhagen" target="_blank" rel="noopener noreferrer" className={liveStyles.githubButton}>
-              <Image src="/icons/readme.png" alt="" width={14} height={14} className={liveStyles.githubIcon} />
+              <Image src="/icons/readme.webp" alt="" width={14} height={14} className={liveStyles.githubIcon} />
               <span>GitHub</span>
             </a>
           </div>

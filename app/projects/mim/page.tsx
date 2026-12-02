@@ -286,7 +286,7 @@ export default function MimCaseStudyPage() {
                 className={liveStyles.githubButton}
               >
                 <Image
-                  src="/icons/readme.png"
+                  src="/icons/readme.webp"
                   alt="GitHub"
                   width={14}
                   height={14}
@@ -303,7 +303,7 @@ export default function MimCaseStudyPage() {
             <div className={styles.mascotHalo} aria-hidden="true" />
             <div className={animation.slime}>
               <Image
-                src="/images/projects/mim.png"
+                src="/images/projects/mim.webp"
                 alt="MIM Logo"
                 width={160}
                 height={160}
@@ -980,7 +980,7 @@ export interface ApiGuardConfig {
               className={liveStyles.githubButton}
             >
               <Image
-                src="/icons/readme.png"
+                src="/icons/readme.webp"
                 alt="GitHub"
                 width={14}
                 height={14}

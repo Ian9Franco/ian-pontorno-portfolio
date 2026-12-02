@@ -28,7 +28,7 @@ export default function PontornoVaultPage() {
                 : "A personal and family vault. Google answers who you are. A different secret, only in the browser, answers whether this device can open the credentials. The repo has not finished recovery or person-to-person key exchange."}
             </p>
           </div>
-          <Image src="/images/projects/pontorno-vault.png" alt="Pontorno Vault" width={88} height={88} className="h-20 w-20 rounded-xl" />
+          <Image src="/images/projects/pontorno-vault.webp" alt="Pontorno Vault" width={88} height={88} className="h-20 w-20 rounded-xl" />
         </header>
 
         <section className="space-y-3">
@@ -64,7 +64,7 @@ export default function PontornoVaultPage() {
           ))}
         </div>
         <a href="https://github.com/Ian9Franco/Pontorno-vault" target="_blank" rel="noopener noreferrer" className={liveStyles.githubButton}>
-          <Image src="/icons/readme.png" alt="" width={14} height={14} className={liveStyles.githubIcon} />
+          <Image src="/icons/readme.webp" alt="" width={14} height={14} className={liveStyles.githubIcon} />
           <span>GitHub</span>
         </a>
       </div>

@@ -447,7 +447,7 @@ const en: Dictionary = {
             role: "Marketing Engineer (Paid Media & Automation)",
             period: "2025 - Present",
             description: "Detailed analysis and optimization of Meta Ads and Google Ads campaigns according to each client's objectives. Creation, updating, and adjustment of campaigns to improve performance and results. Management of daily digital operations including website updates and design improvements. Organization and maintenance of internal database information. Development of scripts and small automations for process optimization.",
-            logo: "/images/experience/Fanger.png",
+            logo: "/images/experience/Fanger.webp",
             skills: ["Digital Marketing", "WordPress", "Google Ads","Meta Ads", "Graphic Design", "Programming", "Python", "Databases", "Next.js", "Responsive Web Design", "Process Automation"]
         },
         {
@@ -455,7 +455,7 @@ const en: Dictionary = {
             role: "IT Operations & Automation Specialist",
             period: "2019 – 2025",
             description: "I designed and automated internal business applications using Python and modern web technologies, ensuring alignment with SAP-style workflows. My work involved integrating REST APIs and database systems to enable dynamic reporting. I supported AWS and Docker environments for enterprise application deployment, and built analytical dashboards with Power BI and Excel. Additionally, I contributed to system documentation and process automation through tools like Jira and ServiceNow.",
-            logo: "/images/experience/codere.png",
+            logo: "/images/experience/codere.webp",
             skills: ["Python", "Automation", "REST APIs", "AWS", "Docker", "Power BI", "Excel", "Jira", "ServiceNow"]
         },
         {
@@ -463,7 +463,7 @@ const en: Dictionary = {
             role: "Front-End Developer",
             period: "2021 – 2025",
             description: "I developed responsive and scalable enterprise web applications using React and TypeScript. I created advanced data visualizations and dashboards using Recharts and D3.js. My work included integrating APIs and databases such as MySQL, Firebase, and Supabase. I also implemented and maintained CI/CD pipelines through GitHub Actions and AWS. Throughout these projects, I collaborated in Agile teams, emphasizing UI performance and accessibility.",
-            logo: "/images/experience/illumi.png",
+            logo: "/images/experience/illumi.webp",
             skills: ["React", "TypeScript", "Recharts", "D3.js", "MySQL", "Firebase", "Supabase", "CI/CD", "GitHub Actions", "AWS"],
             schedule: "Part-time",
         },
@@ -811,7 +811,7 @@ const es: Dictionary = {
             role: "Ingeniero de Marketing (Paid Media & Automatización)",
             period: "2025 - Presente",
             description: "Análisis y optimización de campañas en Meta Ads y Google Ads según objetivos de cada cliente, evaluando métricas de rendimiento y detectando oportunidades de mejora. Creación, actualización y ajuste de campañas para mejorar performance y resultados. Gestión de la operación digital diaria: actualizaciones de sitios web, mejoras de diseño y contenido, carga y baja de productos según stock y requerimientos del cliente. Organización y mantenimiento de la información en la base de datos interna para asegurar consistencia y orden operativo. Desarrollo de scripts y pequeñas automatizaciones que optimizan procesos, reducen trabajo manual y mejoran la eficiencia general.",
-            logo: "/images/experience/Fanger.png",
+            logo: "/images/experience/Fanger.webp",
             skills: ["Marketing Digital", "WordPress", "Google Ads", "Meta Ads", "Diseño Gráfico", "Programación", "Python", "Bases de Datos", "Next.js", "Diseño Web Adaptable", "Automatización de Procesos"]
         },
         {
@@ -819,7 +819,7 @@ const es: Dictionary = {
             role: "Especialista en Operaciones IT y Automatización",
             period: "2019 – 2025",
             description: "Diseñé y automaticé aplicaciones internas con Python y tecnologías web. Integré APIs REST y bases de datos para reportes dinámicos, di soporte a entornos de AWS y Docker, construí tableros con Power BI y Excel y contribuí a la documentación y automatización de procesos mediante Jira y ServiceNow.",
-            logo: "/images/experience/codere.png",
+            logo: "/images/experience/codere.webp",
             skills: ["Python", "Automatización", "REST APIs", "AWS", "Docker", "Power BI", "Excel", "Jira", "ServiceNow"]
         },
         {
@@ -827,7 +827,7 @@ const es: Dictionary = {
             role: "Desarrollador Front-End",
             period: "2021 – 2025",
             description: "Desarrollé aplicaciones web empresariales con React y TypeScript, visualizaciones de datos con Recharts y D3.js e integraciones con MySQL, Firebase y Supabase. También trabajé con flujos de CI/CD mediante GitHub Actions y AWS, priorizando rendimiento, accesibilidad y arquitectura modular.",
-            logo: "/images/experience/illumi.png",
+            logo: "/images/experience/illumi.webp",
             skills: ["React", "TypeScript", "Recharts", "D3.js", "MySQL", "Firebase", "Supabase", "CI/CD", "GitHub Actions", "AWS"],
             schedule: "Part-time",
         },

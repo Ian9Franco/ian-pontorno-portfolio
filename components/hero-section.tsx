@@ -56,9 +56,10 @@ export function HeroSection() {
                   transition={{ duration: 0.28 }}
                 >
                   <Image
-                    src="/images/profile/defaultRect.png"
+                    src="/images/profile/defaultRect.webp"
                     alt={t.greeting}
                     fill
+                    sizes="160px"
                     className="object-cover rounded-full"
                     priority
                   />
@@ -71,9 +72,10 @@ export function HeroSection() {
                   transition={{ duration: 0.28 }}
                 >
                   <Image
-                    src="/images/profile/hoverRect.png"
+                    src="/images/profile/hoverRect.webp"
                     alt={t.greeting}
                     fill
+                    sizes="160px"
                     className="object-cover rounded-full"
                     priority
                   />
@@ -101,9 +103,10 @@ export function HeroSection() {
                 transition={{ duration: 0.3, ease: "easeOut" }}
               >
                 <Image
-                  src="/images/profile/hi!.png"
+                  src="/images/profile/hi!.webp"
                   alt="Hi greeting bubble"
                   fill
+                  sizes="192px"
                   className="object-contain"
                 />
               </motion.div>
@@ -165,6 +168,7 @@ export function HeroSection() {
               href="https://www.linkedin.com/in/ian-franco-collada-pontorno/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${t.links.linkedin} (profile)`}
               className="text-sm font-medium px-4 py-2 rounded-lg border border-border text-foreground hover:border-electric hover:text-electric dark:border-white/10 dark:hover:border-white/25 transition-colors"
             >
               {t.links.linkedin}
@@ -173,6 +177,7 @@ export function HeroSection() {
               href="https://github.com/Ian9Franco"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${t.links.github} (profile)`}
               className="text-sm font-medium px-4 py-2 rounded-lg border border-border text-foreground hover:border-electric hover:text-electric dark:border-white/10 dark:hover:border-white/25 transition-colors"
             >
               {t.links.github}
