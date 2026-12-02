@@ -3,8 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useLanguage } from "./language-context"
 import { dictionaries } from "@/data/dictionaries"
-
-type SiteLanguage = "en" | "es"
 import {
   CONSENT_OPEN_EVENT,
   getStoredConsent,
@@ -12,57 +10,20 @@ import {
   setStoredConsent,
   type ConsentChoice,
 } from "@/lib/analytics-consent"
+import {
+  buildGlitchLine,
+  buildGlitchToken,
+  nextGlitchTick,
+  type GlitchTickState,
+} from "@/lib/consent-glitch"
 import { DoomPixelIcon } from "./doom-pixel-icon"
 import styles from "./analytics-consent-banner.module.css"
+
+type SiteLanguage = "en" | "es"
 
 const DOOM_DELAY_MS = 4000
 const DOOM_RAMP_MS = 11000
 const GLITCH_INTERVAL_MS = 95
-
-const GLYPHS = "█▓▒░╳╗╔╝═◊◈⬡⊛⊗∀∃∆ΩΞΛДЖψφλ"
-
-function pick<T>(items: T[]): T {
-  return items[Math.floor(Math.random() * items.length)]!
-}
-
-function applyFormat(text: string, format: number): string {
-  switch (format % 7) {
-    case 0:
-      return text.toUpperCase()
-    case 1:
-      return text.toLowerCase()
-    case 2:
-      return [...text].reverse().join("")
-    case 3:
-      return text.replace(/[aeiouáéíóú]/gi, (m) => (m === m.toUpperCase() ? "◊" : "▒"))
-    case 4:
-      return text
-        .split(/\s+/)
-        .map((w) => (w.length > 4 ? w.slice(0, 2) + "…" + w.slice(-2) : w))
-        .join(" · ")
-    case 5:
-      return text.replace(/[a-z]/gi, (c) =>
-        Math.random() > 0.65 ? pick([...GLYPHS]) : c,
-      )
-  }
-  return `${text.slice(0, 12)} // ${text.length.toString(16).toUpperCase()}`
-}
-
-function buildGlitchLine(pool: string[]): string {
-  const base = pick(pool)
-  const slice =
-    Math.random() > 0.4
-      ? base.slice(Math.floor(Math.random() * Math.max(1, base.length - 8)))
-      : base
-  const mixed = pick([slice, pick(pool).slice(0, 40), applyFormat(slice, Math.floor(Math.random() * 7))])
-  return applyFormat(mixed, Math.floor(Math.random() * 7)).slice(0, 160)
-}
-
-function buildGlitchToken(pool: string[]): string {
-  const words = pick(pool).split(/\s+/).filter(Boolean)
-  const w = pick(words.length ? words : ["???"])
-  return applyFormat(w, Math.floor(Math.random() * 5)).slice(0, 24)
-}
 
 function useGlitchPool(language: SiteLanguage): string[] {
   return useMemo(() => {
@@ -103,6 +64,7 @@ export function AnalyticsConsentBanner() {
   const rampRef = useRef<number | null>(null)
   const delayRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const glitchRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const glitchStateRef = useRef<GlitchTickState>({ tick: 0, slice: 7 })
 
   const inCorruption = doomArmed && !doomRevealed && !showPact
 
@@ -172,11 +134,15 @@ export function AnalyticsConsentBanner() {
       return
     }
 
+    glitchStateRef.current = { tick: 0, slice: 7 }
+
     const pulse = () => {
-      setGlitchBody(buildGlitchLine(glitchPool))
-      setGlitchKicker(buildGlitchToken(glitchPool))
-      setGlitchAccept(buildGlitchToken(glitchPool))
-      setGlitchReject(buildGlitchToken(glitchPool))
+      const state = nextGlitchTick(glitchStateRef.current)
+      glitchStateRef.current = state
+      setGlitchBody(buildGlitchLine(glitchPool, state))
+      setGlitchKicker(buildGlitchToken(glitchPool, { ...state, tick: state.tick + 1 }))
+      setGlitchAccept(buildGlitchToken(glitchPool, { ...state, tick: state.tick + 2 }))
+      setGlitchReject(buildGlitchToken(glitchPool, { ...state, tick: state.tick + 3 }))
     }
 
     pulse()
