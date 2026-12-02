@@ -7,6 +7,14 @@ import { fira } from "@/lib/utils"
 import { CaseStudyBack } from "@/components/case-study-back"
 import styles from "./elseframe.module.css"
 
+type CharacterSheet = {
+  src: string
+  label: string
+  w: number
+  h: number
+  tall?: boolean
+}
+
 const covers = [
   { src: "/images/elseframe/cover-primer-vuelo.webp", label: "Primer Vuelo" },
   { src: "/images/elseframe/cover-distrito-nulo.webp", label: "Distrito Nulo" },
@@ -300,7 +308,7 @@ export default function ElseframeCaseStudyPage() {
               <h3 className={styles.castName}>{person.name}</h3>
               <div className={styles.castBody}>
                 <div className={styles.castRow}>
-                  {person.sheets.map((sheet) => (
+                  {person.sheets.map((sheet: CharacterSheet) => (
                     <figure key={sheet.src} className={`${styles.castSheet} ${sheet.tall ? styles.castTall : styles.castWide}`}>
                       <Image
                         src={sheet.src}

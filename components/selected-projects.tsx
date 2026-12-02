@@ -93,8 +93,10 @@ export function SelectedProjects() {
     .map((id) => t.projects.find((project) => project.id === id))
     .filter((project): project is Project => Boolean(project))
 
+  const featuredProjectIdSet = new Set<string>(featuredProjectIds)
+
   const otherProjects = t.projects.filter(
-    (project) => !featuredProjectIds.includes(project.id),
+    (project) => !featuredProjectIdSet.has(project.id),
   )
 
   const initialOtherProjects = otherProjects.slice(0, 2)
