@@ -21,9 +21,13 @@ import styles from "./analytics-consent-banner.module.css"
 
 type SiteLanguage = "en" | "es"
 
-const DOOM_DELAY_MS = 4000
-const DOOM_RAMP_MS = 11000
-const GLITCH_INTERVAL_MS = 95
+const DOOM_DELAY_MS = 1400
+const DOOM_RAMP_MS = 2200
+const GLITCH_INTERVAL_MS = 50
+
+function easeOutQuad(t: number): number {
+  return 1 - (1 - t) * (1 - t)
+}
 
 function useGlitchPool(language: SiteLanguage): string[] {
   return useMemo(() => {
@@ -42,8 +46,11 @@ function useGlitchPool(language: SiteLanguage): string[] {
       es.message,
       en.doomKicker,
       es.doomKicker,
-      "LATVERIA // DOOMSDAY // CONSENT",
-      "████ PACTO ████ ANALYTICS ████",
+      "LATVERIA // DOOMBOT enumerates",
+      "iron mask // viewport // path",
+      "████ COUNTER TICKS ████",
+      "ESCALATION PROTOCOL — CHOOSE",
+      "the throne // your hesitation",
     ]
   }, [language])
 }
@@ -110,9 +117,9 @@ export function AnalyticsConsentBanner() {
       const start = performance.now()
 
       const tick = (now: number) => {
-        const progress = Math.min(1, (now - start) / DOOM_RAMP_MS)
-        setDoomLevel(progress)
-        if (progress < 1) {
+        const linear = Math.min(1, (now - start) / DOOM_RAMP_MS)
+        setDoomLevel(easeOutQuad(linear))
+        if (linear < 1) {
           rampRef.current = requestAnimationFrame(tick)
         } else {
           setDoomRevealed(true)

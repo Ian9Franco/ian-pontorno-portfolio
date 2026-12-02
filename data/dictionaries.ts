@@ -145,17 +145,17 @@ const en: Dictionary = {
         title: "Analytics preferences",
         message:
             "This site uses first-party analytics. With your consent, it may collect anonymous device metadata to improve the experience.",
-        doomKicker: "Latveria observes",
+        doomKicker: "The throne notes your hesitation",
         doomMessage:
-            "You linger. So be it. This domain records anonymous footprints—browser, device, motion through these halls. Refuse, and the veil stays. Seal the pact, and the machine remembers you… whether you intended it or not.",
+            "You linger before Victor's jurisdiction. This portfolio's sentries log only anonymous scouts: viewport, browser, route—not your name, not your files. Spurn the ledger and the counter sleeps. Bend the knee and Latveria marks your passage. Regret arrives before gratitude.",
         privacyLink: "Learn more",
         accept: "Accept",
-        acceptDoom: "Seal the pact",
+        acceptDoom: "Bend the knee",
         reject: "Reject",
-        rejectDoom: "Deny the observer",
-        pactTitle: "The pact is sealed",
+        rejectDoom: "Spurn the ledger",
+        pactTitle: "Fealty recorded",
         pactBody:
-            "You signed. The analytics engine awakens. Thank you—and yes, you will feel you traded something. There is no undo in this throne room. (Change your mind in Privacy preferences.)",
+            "So. The mask remembers, and the counter ticks. You will insist you only clicked a button—yet it will feel like you surrendered a clause. No recall from this chamber. (Privacy preferences remain your exit.)",
     },
     footer: {
         title: "elsewhere",
@@ -523,17 +523,17 @@ const es: Dictionary = {
         title: "Preferencias de analítica",
         message:
             "Este sitio usa analítica propia. Con tu consentimiento, puede recopilar metadatos anónimos del dispositivo para mejorar la experiencia.",
-        doomKicker: "Latveria observa",
+        doomKicker: "El trono anota tu demora",
         doomMessage:
-            "Demoras. Entonces escuchá. Este dominio registra huellas anónimas—navegador, dispositivo, cómo cruzás estas salas. Rechazá y quedás bajo el velo. Sellá el pacto y la máquina te recordará… queráis o no.",
+            "Te quedás quieto frente a la jurisdicción de Doom. Los centinelas de este portfolio anotan solo rastros anónimos: pantalla, navegador, ruta—ni tu nombre ni tus secretos. Rechazá y el libro queda en blanco. Dobrá la rodilla y Latveria marca tu paso. El arrepentimiento llega antes que las gracias.",
         privacyLink: "Más información",
         accept: "Aceptar",
-        acceptDoom: "Sellar el pacto",
+        acceptDoom: "Doblar la rodilla",
         reject: "Rechazar",
-        rejectDoom: "Negar al observador",
-        pactTitle: "El pacto quedó sellado",
+        rejectDoom: "Escupir en el libro",
+        pactTitle: "Lealtad archivada",
         pactBody:
-            "Firmaste. El motor de analítica despierta. Gracias—y sí, vas a sentir que cediste algo. Aquí no hay deshacer. (Podés cambiar de idea en Preferencias de privacidad.)",
+            "Listo. La máscara recuerda y el contador avanza. Vas a jurar que solo tocaste un botón—pero va a sentirse como ceder una cláusula. No hay retiro en esta cámara. (Preferencias de privacidad siguen siendo tu salida.)",
     },
     footer: {
         title: "otros canales",
