@@ -240,13 +240,13 @@ const en: Dictionary = {
         {
             id: "copenhagen",
             name: "Copenhagen",
-            subtitle: "Private opportunity radar",
+            subtitle: "Private relocation radar · public guestbook",
             badge: "Private",
-            description: "A private job-search workspace. A scheduled radar scores MAIN and SIDE tracks against a career model. I move each listing by hand until applied. A separate public guestbook records optional agent greetings and does not score them as applications.",
-            disciplineTags: ["Career systems", "Ranking", "Agent guestbook"],
-            readme: "https://github.com/Ian9Franco/copenhagen",
+            description:
+                "Personal system for ranking relocation goals (Copenhagen first, other cities on the same list). A scheduled matcher publishes at most 3 MAIN and 3 SIDE picks from job boards; scoring, dashboard, and repo stay private. Every application moves by hand. The only public surface is the case study and the hosted `/api/hello` guestbook—it logs agent greetings, not job interest.",
+            disciplineTags: ["Career systems", "Manual pipeline", "Agent guestbook"],
             caseStudyUrl: "/projects/copenhagen",
-            technologies: ["Next.js 15.5", "Node", "GitHub Actions", "Zod"],
+            technologies: ["Next.js 15.5", "Node matcher", "Zod 4", "GitHub Actions", "HMAC rate limits", "Portfolio Intelligence"],
         },
         {
             id: "pontorno-vault",
@@ -604,13 +604,13 @@ const es: Dictionary = {
         {
             id: "copenhagen",
             name: "Copenhagen",
-            subtitle: "Radar privado de oportunidades",
+            subtitle: "Radar privado de mudanza · libro de visitas público",
             badge: "Privado",
-            description: "Espacio privado de búsqueda laboral. Un radar programado puntúa MAIN y SIDE contra un modelo de carrera. Cada aviso lo muevo a mano hasta applied. Un libro de visitas público registra saludos opcionales de agentes y no los cuenta como postulaciones.",
-            disciplineTags: ["Sistemas de carrera", "Ranking", "Libro de visitas"],
-            readme: "https://github.com/Ian9Franco/copenhagen",
+            description:
+                "Sistema personal para ordenar metas de mudanza (Copenhagen primero, otras ciudades en la misma lista). Un matcher programado publica como máximo 3 MAIN y 3 SIDE desde bolsas de empleo; el puntaje, el tablero y el repo son privados. Cada postulación la muevo a mano. Lo único público es este caso de estudio y el `/api/hello` alojado: registra saludos de agentes, no interés laboral.",
+            disciplineTags: ["Sistemas de carrera", "Pipeline manual", "Libro de visitas"],
             caseStudyUrl: "/projects/copenhagen",
-            technologies: ["Next.js 15.5", "Node", "GitHub Actions", "Zod"],
+            technologies: ["Next.js 15.5", "Matcher Node", "Zod 4", "GitHub Actions", "Límites HMAC", "Portfolio Intelligence"],
         },
         {
             id: "pontorno-vault",
