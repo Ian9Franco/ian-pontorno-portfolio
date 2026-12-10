@@ -1,6 +1,7 @@
-const PRIVACY_TARGET_ID = "footer-analytics-privacy"
+const PRIVACY_TOP_ID = "footer-analytics-privacy"
+const FOOTER_LEGAL_BOTTOM_ID = "footer-legal-bottom"
 const VIEWPORT_TOP_MARGIN_PX = 16
-const BANNER_CLEARANCE_PX = 12
+const FOOTER_BANNER_GAP_PX = 16
 
 let activeSpacerPx = 0
 
@@ -15,11 +16,35 @@ function readSafeAreaInsetBottom(): number {
   return inset
 }
 
-/** Height of the fixed consent strip measured from the bottom of the viewport. */
+function getLayoutViewportHeight(): number {
+  return window.innerHeight
+}
+
+function getVisualViewportBottom(): number {
+  const vv = window.visualViewport
+  if (!vv) return getLayoutViewportHeight()
+  return vv.offsetTop + vv.height
+}
+
+function resolveFooterPrivacyBlock(): { top: HTMLElement; bottom: HTMLElement } | null {
+  const top = document.getElementById(PRIVACY_TOP_ID)
+  const bottom = document.getElementById(FOOTER_LEGAL_BOTTOM_ID)
+  if (!top || !bottom) return null
+  return { top, bottom }
+}
+
+/** Pixels reserved at the bottom of the visible viewport (banner + gap + safe area). */
 export function measureConsentBannerOccupiedHeight(bannerRoot: HTMLElement): number {
   const rect = bannerRoot.getBoundingClientRect()
-  const fromBottom = Math.max(0, window.innerHeight - rect.top)
-  return fromBottom + BANNER_CLEARANCE_PX + readSafeAreaInsetBottom()
+  const fromBottom = Math.max(0, getLayoutViewportHeight() - rect.top)
+  return fromBottom + FOOTER_BANNER_GAP_PX + readSafeAreaInsetBottom()
+}
+
+/** Temporary document padding while Learn more needs room past max scroll. */
+export function computeConsentBannerScrollSpacer(bannerRoot: HTMLElement): number {
+  const rect = bannerRoot.getBoundingClientRect()
+  const bannerHeight = Math.max(rect.height, getLayoutViewportHeight() - rect.top)
+  return bannerHeight + FOOTER_BANNER_GAP_PX + readSafeAreaInsetBottom()
 }
 
 export function clearConsentBannerScrollSpacer(): void {
@@ -40,59 +65,94 @@ function applyConsentBannerScrollSpacer(px: number): void {
   activeSpacerPx = px
 }
 
-function scrollDeltaToFitAboveBanner(
-  target: HTMLElement,
-  occupiedFromBottom: number,
-): number {
-  const rect = target.getBoundingClientRect()
-  const bottomLimit = window.innerHeight - occupiedFromBottom
-  if (rect.bottom > bottomLimit) {
-    return rect.bottom - bottomLimit + BANNER_CLEARANCE_PX
-  }
-  if (rect.top < VIEWPORT_TOP_MARGIN_PX) {
-    return rect.top - VIEWPORT_TOP_MARGIN_PX
-  }
-  return 0
+/**
+ * Highest Y (layout viewport) where footer content may end and stay above the banner.
+ */
+function getFooterContentBottomLimit(bannerRoot: HTMLElement): number {
+  const bannerTop = bannerRoot.getBoundingClientRect().top
+  const visualBottom = getVisualViewportBottom()
+  const layoutBottom = getLayoutViewportHeight()
+  const visibleBottom = Math.min(visualBottom, layoutBottom, bannerTop)
+  return visibleBottom - FOOTER_BANNER_GAP_PX
 }
 
 function maxScrollTop(): number {
-  return Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+  const vv = window.visualViewport
+  const viewportHeight = vv?.height ?? window.innerHeight
+  const offsetTop = vv?.offsetTop ?? 0
+  return Math.max(0, document.documentElement.scrollHeight - viewportHeight - offsetTop)
+}
+
+function scrollDeltaForFooterBlock(
+  topEl: HTMLElement,
+  bottomEl: HTMLElement,
+  bottomLimit: number,
+): number {
+  const topRect = topEl.getBoundingClientRect()
+  const bottomRect = bottomEl.getBoundingClientRect()
+  const blockTop = topRect.top
+  const blockBottom = bottomRect.bottom
+  const blockHeight = blockBottom - blockTop
+  const available = bottomLimit - VIEWPORT_TOP_MARGIN_PX
+
+  let delta = 0
+  if (blockBottom > bottomLimit) {
+    delta = blockBottom - bottomLimit
+  } else if (blockHeight <= available && blockTop < VIEWPORT_TOP_MARGIN_PX) {
+    const upward = blockTop - VIEWPORT_TOP_MARGIN_PX
+    if (blockBottom - upward <= bottomLimit) {
+      delta = upward
+    }
+  }
+  return delta
 }
 
 export type ScrollAboveConsentBannerOptions = {
-  targetId?: string
   bannerRoot: HTMLElement
 }
 
 /**
- * Scroll so `target` sits fully in the viewport above the open consent banner.
- * Adds temporary bottom padding on the document only when scroll extent is insufficient.
+ * Scroll so the footer block from the privacy note through the copyright line sits
+ * fully above the open consent banner (comfortable gap). Applies temporary bottom
+ * padding on Learn more when needed for max scroll.
  */
 export function scrollElementAboveConsentBanner({
-  targetId = PRIVACY_TARGET_ID,
   bannerRoot,
 }: ScrollAboveConsentBannerOptions): void {
-  const target = document.getElementById(targetId)
-  if (!target) {
-    window.location.hash = targetId
+  const block = resolveFooterPrivacyBlock()
+  if (!block) {
+    window.location.hash = PRIVACY_TOP_ID
     return
   }
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   const behavior: ScrollBehavior = reducedMotion ? "auto" : "smooth"
-  const occupied = measureConsentBannerOccupiedHeight(bannerRoot)
 
   const runScroll = () => {
-    const delta = scrollDeltaToFitAboveBanner(target, occupied)
+    const spacer = computeConsentBannerScrollSpacer(bannerRoot)
+    applyConsentBannerScrollSpacer(spacer)
+
+    const bottomLimit = getFooterContentBottomLimit(bannerRoot)
+    let delta = scrollDeltaForFooterBlock(block.top, block.bottom, bottomLimit)
     let nextScroll = window.scrollY + delta
     const maxScroll = maxScrollTop()
 
     if (nextScroll > maxScroll + 1) {
-      applyConsentBannerScrollSpacer(occupied)
-      nextScroll = Math.min(window.scrollY + scrollDeltaToFitAboveBanner(target, occupied), maxScrollTop())
+      nextScroll = maxScroll
+      delta = nextScroll - window.scrollY
     }
 
-    window.scrollTo({ top: nextScroll, behavior })
+    if (delta !== 0 || nextScroll !== window.scrollY) {
+      window.scrollTo({ top: nextScroll, behavior })
+    }
+
+    requestAnimationFrame(() => {
+      const limit = getFooterContentBottomLimit(bannerRoot)
+      const followUp = scrollDeltaForFooterBlock(block.top, block.bottom, limit)
+      if (Math.abs(followUp) > 0.5) {
+        window.scrollTo({ top: window.scrollY + followUp, behavior: reducedMotion ? "auto" : "smooth" })
+      }
+    })
   }
 
   if (reducedMotion) {
@@ -100,8 +160,5 @@ export function scrollElementAboveConsentBanner({
     return
   }
 
-  requestAnimationFrame(() => {
-    runScroll()
-    requestAnimationFrame(runScroll)
-  })
+  requestAnimationFrame(runScroll)
 }

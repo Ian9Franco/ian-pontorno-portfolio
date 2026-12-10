@@ -138,6 +138,7 @@ export function Footer() {
         </motion.p>
 
         <motion.p
+          id="footer-legal-bottom"
           className="text-xs text-muted-foreground text-left mt-4"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
