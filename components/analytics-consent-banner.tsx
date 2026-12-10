@@ -18,6 +18,10 @@ import {
 } from "@/lib/consent-glitch"
 import Image from "next/image"
 import styles from "./analytics-consent-banner.module.css"
+import {
+  clearConsentBannerScrollSpacer,
+  scrollElementAboveConsentBanner,
+} from "@/lib/scroll-above-consent-banner"
 
 type SiteLanguage = "en" | "es"
 
@@ -75,6 +79,7 @@ export function AnalyticsConsentBanner() {
   const delayRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const glitchRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const glitchStateRef = useRef<GlitchTickState>({ tick: 0, slice: 7 })
+  const bannerRootRef = useRef<HTMLDivElement>(null)
 
   const inCorruption = doomArmed && !doomRevealed && !showPact && !showRejectFarewell
 
@@ -97,6 +102,18 @@ export function AnalyticsConsentBanner() {
       window.removeEventListener("analytics-consent-changed", onChange)
     }
   }, [syncVisibility])
+
+  useEffect(() => {
+    if (visible) return
+    clearConsentBannerScrollSpacer()
+  }, [visible])
+
+  const onPrivacyLearnMoreClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault()
+    const root = bannerRootRef.current
+    if (!root) return
+    scrollElementAboveConsentBanner({ bannerRoot: root })
+  }
 
   useEffect(() => {
     if (!visible || showPact || showRejectFarewell) return
@@ -208,6 +225,7 @@ export function AnalyticsConsentBanner() {
 
   return (
     <div
+      ref={bannerRootRef}
       role="dialog"
       aria-labelledby="analytics-consent-title"
       aria-describedby="analytics-consent-desc"
@@ -265,6 +283,7 @@ export function AnalyticsConsentBanner() {
               {bodyText}{" "}
               <a
                 href="#footer-analytics-privacy"
+                onClick={onPrivacyLearnMoreClick}
                 className={`${styles.privacyLink} underline decoration-current/40 underline-offset-2 hover:opacity-90`}
               >
                 {doomRevealed || !doomArmed ? t.privacyLink : "···"}
