@@ -1,5 +1,5 @@
 const PRIVACY_TOP_ID = "footer-analytics-privacy"
-const FOOTER_LEGAL_BOTTOM_ID = "footer-legal-bottom"
+const PAGE_NOTE_ID = "guestbook"
 const VIEWPORT_TOP_MARGIN_PX = 16
 const FOOTER_BANNER_GAP_PX = 16
 
@@ -26,10 +26,41 @@ function getVisualViewportBottom(): number {
   return vv.offsetTop + vv.height
 }
 
-function resolveFooterPrivacyBlock(): { top: HTMLElement; bottom: HTMLElement } | null {
+function findLastContentInMain(): HTMLElement | null {
+  const main = document.querySelector("main")
+  if (!main) return null
+
+  const measured: HTMLElement[] = []
+  main.querySelectorAll<HTMLElement>("*:not(script):not(style)").forEach((el) => {
+    const rect = el.getBoundingClientRect()
+    if (rect.width > 0 || rect.height > 0) measured.push(el)
+  })
+
+  if (measured.length === 0) return main instanceof HTMLElement ? main : null
+
+  let last = measured[0]
+  let lastDocumentBottom = last.getBoundingClientRect().bottom + window.scrollY
+  for (const el of measured) {
+    const bottom = el.getBoundingClientRect().bottom + window.scrollY
+    if (bottom >= lastDocumentBottom) {
+      lastDocumentBottom = bottom
+      last = el
+    }
+  }
+  return last
+}
+
+function resolvePrivacyToPageEndRegion(): {
+  top: HTMLElement
+  bottom: HTMLElement
+} | null {
   const top = document.getElementById(PRIVACY_TOP_ID)
-  const bottom = document.getElementById(FOOTER_LEGAL_BOTTOM_ID)
-  if (!top || !bottom) return null
+  if (!top) return null
+
+  const note = document.getElementById(PAGE_NOTE_ID)
+  const bottom = note ?? findLastContentInMain()
+  if (!bottom) return null
+
   return { top, bottom }
 }
 
@@ -65,10 +96,7 @@ function applyConsentBannerScrollSpacer(px: number): void {
   activeSpacerPx = px
 }
 
-/**
- * Highest Y (layout viewport) where footer content may end and stay above the banner.
- */
-function getFooterContentBottomLimit(bannerRoot: HTMLElement): number {
+function getContentBottomLimit(bannerRoot: HTMLElement): number {
   const bannerTop = bannerRoot.getBoundingClientRect().top
   const visualBottom = getVisualViewportBottom()
   const layoutBottom = getLayoutViewportHeight()
@@ -83,28 +111,46 @@ function maxScrollTop(): number {
   return Math.max(0, document.documentElement.scrollHeight - viewportHeight - offsetTop)
 }
 
-function scrollDeltaForFooterBlock(
+function measureRegion(
   topEl: HTMLElement,
   bottomEl: HTMLElement,
-  bottomLimit: number,
-): number {
+): { blockTop: number; blockBottom: number; blockHeight: number } {
   const topRect = topEl.getBoundingClientRect()
   const bottomRect = bottomEl.getBoundingClientRect()
   const blockTop = topRect.top
   const blockBottom = bottomRect.bottom
-  const blockHeight = blockBottom - blockTop
-  const available = bottomLimit - VIEWPORT_TOP_MARGIN_PX
+  return { blockTop, blockBottom, blockHeight: blockBottom - blockTop }
+}
 
-  let delta = 0
+/**
+ * Scroll position: page end above the banner when it fits; otherwise privacy at top.
+ */
+function targetScrollYForRegion(
+  topEl: HTMLElement,
+  bottomEl: HTMLElement,
+  bottomLimit: number,
+): number {
+  const { blockTop, blockBottom, blockHeight } = measureRegion(topEl, bottomEl)
+  const available = bottomLimit - VIEWPORT_TOP_MARGIN_PX
+  let scrollY = window.scrollY
+
+  if (blockHeight > available) {
+    scrollY += blockTop - VIEWPORT_TOP_MARGIN_PX
+    return Math.min(Math.max(0, scrollY), maxScrollTop())
+  }
+
   if (blockBottom > bottomLimit) {
-    delta = blockBottom - bottomLimit
-  } else if (blockHeight <= available && blockTop < VIEWPORT_TOP_MARGIN_PX) {
-    const upward = blockTop - VIEWPORT_TOP_MARGIN_PX
-    if (blockBottom - upward <= bottomLimit) {
-      delta = upward
+    scrollY += blockBottom - bottomLimit
+  } else if (blockTop < VIEWPORT_TOP_MARGIN_PX) {
+    const lift = blockTop - VIEWPORT_TOP_MARGIN_PX
+    if (blockBottom - lift <= bottomLimit) {
+      scrollY += lift
+    } else {
+      scrollY += blockBottom - bottomLimit
     }
   }
-  return delta
+
+  return Math.min(Math.max(0, scrollY), maxScrollTop())
 }
 
 export type ScrollAboveConsentBannerOptions = {
@@ -112,15 +158,14 @@ export type ScrollAboveConsentBannerOptions = {
 }
 
 /**
- * Scroll so the footer block from the privacy note through the copyright line sits
- * fully above the open consent banner (comfortable gap). Applies temporary bottom
- * padding on Learn more when needed for max scroll.
+ * Scroll so privacy copy through the page's last main content (Note / guestbook) sits
+ * above the open consent banner. Spacer = banner height + gap + safe-area on Learn more.
  */
 export function scrollElementAboveConsentBanner({
   bannerRoot,
 }: ScrollAboveConsentBannerOptions): void {
-  const block = resolveFooterPrivacyBlock()
-  if (!block) {
+  const region = resolvePrivacyToPageEndRegion()
+  if (!region) {
     window.location.hash = PRIVACY_TOP_ID
     return
   }
@@ -129,28 +174,18 @@ export function scrollElementAboveConsentBanner({
   const behavior: ScrollBehavior = reducedMotion ? "auto" : "smooth"
 
   const runScroll = () => {
-    const spacer = computeConsentBannerScrollSpacer(bannerRoot)
-    applyConsentBannerScrollSpacer(spacer)
+    applyConsentBannerScrollSpacer(computeConsentBannerScrollSpacer(bannerRoot))
 
-    const bottomLimit = getFooterContentBottomLimit(bannerRoot)
-    let delta = scrollDeltaForFooterBlock(block.top, block.bottom, bottomLimit)
-    let nextScroll = window.scrollY + delta
-    const maxScroll = maxScrollTop()
+    const bottomLimit = getContentBottomLimit(bannerRoot)
+    const nextScroll = targetScrollYForRegion(region.top, region.bottom, bottomLimit)
 
-    if (nextScroll > maxScroll + 1) {
-      nextScroll = maxScroll
-      delta = nextScroll - window.scrollY
-    }
-
-    if (delta !== 0 || nextScroll !== window.scrollY) {
-      window.scrollTo({ top: nextScroll, behavior })
-    }
+    window.scrollTo({ top: nextScroll, behavior })
 
     requestAnimationFrame(() => {
-      const limit = getFooterContentBottomLimit(bannerRoot)
-      const followUp = scrollDeltaForFooterBlock(block.top, block.bottom, limit)
-      if (Math.abs(followUp) > 0.5) {
-        window.scrollTo({ top: window.scrollY + followUp, behavior: reducedMotion ? "auto" : "smooth" })
+      const limit = getContentBottomLimit(bannerRoot)
+      const corrected = targetScrollYForRegion(region.top, region.bottom, limit)
+      if (Math.abs(corrected - window.scrollY) > 0.5) {
+        window.scrollTo({ top: corrected, behavior: reducedMotion ? "auto" : "smooth" })
       }
     })
   }
