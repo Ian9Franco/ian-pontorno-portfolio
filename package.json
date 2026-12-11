@@ -16,6 +16,8 @@
     "optimize-images": "node scripts/optimize-lighthouse-images.mjs",
     "build": "next build",
     "build:cloudflare": "opennextjs-cloudflare build",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:deploy": "opennextjs-cloudflare build && wrangler deploy",
     "dev": "next dev",
     "lint": "next lint",
     "preview:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare preview",

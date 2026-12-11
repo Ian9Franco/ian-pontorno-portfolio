@@ -6,12 +6,16 @@ This Next.js app deploys to Cloudflare Workers via [`@opennextjs/cloudflare`](ht
 
 | Setting | Value |
 | --- | --- |
-| **Build command** | `pnpm exec opennextjs-cloudflare build` |
+| **Build command** | `pnpm run cf:build` (or `pnpm exec opennextjs-cloudflare build`) |
 | **Deploy command** | `pnpm exec wrangler deploy` |
 | **Preview command** | `pnpm exec wrangler deploy` (optional; same as production deploy) |
 | **Root directory** | `/` |
 
-Do **not** set the build command to `npm run build` alone: `package.json` `build` runs `next build`, while Workers needs **OpenNext** output in `.open-next/`. OpenNext calls `next build` internally.
+Do **not** set the build command to `npm run build` or `pnpm run build` alone: that only runs `next build` and produces `.next/`, not `.open-next/`. Deploy then fails with:
+
+`Could not find compiled Open Next config, did you run the build command?`
+
+**Workaround (one field):** set **Deploy command** to `pnpm run cf:deploy` so OpenNext build runs in the deploy step (you may leave or remove the separate build command; if both run, Next.js builds twice — harmless but slower).
 
 Equivalent with npm: `npm exec opennextjs-cloudflare build` then `npm exec wrangler deploy`.
 
