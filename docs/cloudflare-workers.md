@@ -1,42 +1,43 @@
 # Cloudflare Workers (OpenNext)
 
-This Next.js app deploys to Cloudflare Workers via [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare/get-started) and Wrangler.
+This Next.js app deploys to Cloudflare Workers via [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare/get-started). Official guide: [Cloudflare OpenNext](https://developers.cloudflare.com/workers/framework-guides/web-apps/opennext/).
+
+Keep `"build": "next build"` in `package.json` — OpenNext invokes that script internally.
 
 ## Workers Builds (dashboard)
 
-| Setting | Value |
+| Setting | Command |
 | --- | --- |
-| **Build command** | `pnpm run cf:build` (or `pnpm exec opennextjs-cloudflare build`) |
-| **Deploy command** | `pnpm exec wrangler deploy` |
-| **Preview command** | `pnpm exec wrangler deploy` (optional; same as production deploy) |
+| **Build command** | `pnpm exec opennextjs-cloudflare build` |
+| **Deploy command** | `pnpm exec opennextjs-cloudflare deploy` |
+| **Preview command** (optional) | `pnpm exec opennextjs-cloudflare deploy` |
 | **Root directory** | `/` |
 
-Do **not** set the build command to `npm run build` or `pnpm run build` alone: that only runs `next build` and produces `.next/`, not `.open-next/`. Deploy then fails with:
+Do **not** use `npm run build` / `pnpm run build` as the Workers **Build command**. That only runs `next build` (folder `.next/`). Workers need the OpenNext step (folder `.open-next/`). Otherwise deploy fails with:
 
 `Could not find compiled Open Next config, did you run the build command?`
 
-**Workaround (one field):** set **Deploy command** to `pnpm run cf:deploy` so OpenNext build runs in the deploy step (you may leave or remove the separate build command; if both run, Next.js builds twice — harmless but slower).
+npm equivalents: `npm exec opennextjs-cloudflare build` and `npm exec opennextjs-cloudflare deploy`.
 
-Equivalent with npm: `npm exec opennextjs-cloudflare build` then `npm exec wrangler deploy`.
+Package shortcuts: `pnpm run cf:build` and `pnpm run cf:deploy`.
 
 ## Troubleshooting
 
 | Symptom | Cause |
 | --- | --- |
-| `Command "wrangler" not found` on deploy | OpenNext/Wangler not in `package.json`, or install step skipped. Need commit `f2246f4+` on `main`. |
-| Build OK but deploy fails instantly | Deploy command still `npm run build` only — no `.open-next/worker.js`. |
-| `npx wrangler deploy` runs “migrate” | Missing `wrangler.jsonc` in repo; use committed config + project Wrangler from `devDependencies`. |
-| Deploy auth errors | Set **Workers Builds** API token (`CLOUDFLARE_API_TOKEN`) with Workers Scripts edit scope. |
+| `Could not find compiled Open Next config` | Build command is still `npm run build` — switch to `opennextjs-cloudflare build`. |
+| `Command "wrangler" not found` | Missing `wrangler` in `devDependencies` (need commit `f2246f4+` on `main`). |
+| Deploy auth errors | **Workers Builds** API token (`CLOUDFLARE_API_TOKEN`) with Workers Scripts edit scope. |
 
-GitHub **Portfolio CI** uses **pnpm** (`pnpm-lock.yaml`), same as Cloudflare install — not `npm ci`.
+GitHub **Portfolio CI** uses `pnpm run build` (`next build` only) for Vercel parity — not the OpenNext Workers pipeline.
 
 ## Local
 
 ```bash
 pnpm install
-pnpm run build          # produces .open-next/
-pnpm exec wrangler deploy
+pnpm exec opennextjs-cloudflare build
+pnpm exec opennextjs-cloudflare deploy   # needs Cloudflare credentials
 pnpm run preview:cloudflare
 ```
 
-Do not rely on bare `npx wrangler deploy` without a prior OpenNext build and a committed `wrangler.jsonc`.
+Committed `wrangler.jsonc` and `open-next.config.ts` are required; do not rely on Wrangler auto-migrate in CI.

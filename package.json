@@ -17,7 +17,7 @@
     "build": "next build",
     "build:cloudflare": "opennextjs-cloudflare build",
     "cf:build": "opennextjs-cloudflare build",
-    "cf:deploy": "opennextjs-cloudflare build && wrangler deploy",
+    "cf:deploy": "opennextjs-cloudflare deploy",
     "dev": "next dev",
     "lint": "next lint",
     "preview:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
