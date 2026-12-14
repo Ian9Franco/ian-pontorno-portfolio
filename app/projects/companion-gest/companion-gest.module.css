@@ -1,0 +1,207 @@
+.page {
+  position: relative;
+  overflow-x: clip;
+  overflow-wrap: anywhere;
+  background: #faf8f3;
+  color: #141413;
+  background-image: radial-gradient(rgba(20, 20, 19, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.page a:focus-visible {
+  outline: 2px solid #4a1426;
+  outline-offset: 3px;
+}
+
+.page section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.kicker {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4a1426;
+}
+
+.categoryBadge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #78350f;
+  border: 1px solid #f59e0b;
+}
+
+.title {
+  font-size: clamp(2.3rem, 7vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  color: #141413;
+}
+
+.lede {
+  max-width: 42rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #4a4843;
+}
+
+.chip {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  color: #141413;
+  background: #ffffff;
+  border: 1px solid #dfd8ca;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+}
+
+.liveButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #faf8f3;
+  background: #141413;
+  border: 1px solid #141413;
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.85rem;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.liveButton:hover {
+  background: #4a1426;
+  border-color: #4a1426;
+  transform: translateY(-1px);
+}
+
+.repoButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #141413;
+  background: #ffffff;
+  border: 1px solid #d4cdbe;
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.85rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.repoButton:hover {
+  border-color: #141413;
+  background: #f2efe9;
+}
+
+.markCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: #ffffff;
+  border: 1px solid #e6e2d8;
+  box-shadow: 0 10px 26px -14px rgba(20, 20, 19, 0.2);
+}
+
+.flavorDots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.flavorDot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 20, 19, 0.15);
+}
+
+.nav {
+  display: flex;
+  gap: 0.85rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid #e6e2d8;
+  padding-bottom: 0.5rem;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  color: #5c5a55;
+  white-space: nowrap;
+}
+
+.pill:hover {
+  color: #141413;
+  text-decoration: underline;
+}
+
+.num {
+  margin-right: 0.35rem;
+  color: #4a1426;
+  font-weight: 700;
+}
+
+.badge {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #4a1426;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e6e2d8;
+  border-radius: 1.15rem;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 4px 16px -10px rgba(20, 20, 19, 0.14);
+}
+
+.flavorGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+@media (min-width: 720px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 9.5rem;
+  }
+
+  .flavorGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 649px) {
+  .label {
+    display: none;
+  }
+}

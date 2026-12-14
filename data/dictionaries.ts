@@ -3,6 +3,8 @@ export type Project = {
     name: string
     subtitle?: string
     badge?: string
+    categoryBadge?: string
+    categoryTone?: "commercial" | "work-tool"
     description: string
     logo?: string
     disciplineTags?: string[]
@@ -223,6 +225,8 @@ const en: Dictionary = {
             name: "Companion Explorer",
             subtitle: "Local media explorer",
             badge: "Local catalog · v0.1.6",
+            categoryBadge: "Work tool",
+            categoryTone: "work-tool",
             description:
                 "A Windows explorer for photos, video, and audio. Next.js in WebView2 talks to a .NET 9 REST API on localhost; CompanionExplorer.Core catalogs media in SQLite (app data only), serves ranged `/file` responses and system thumbnails, and never writes user folders. Brain mode swaps branding and opens visual-search endpoints; the library-wide embedding index is still in progress.",
             disciplineTags: [
@@ -235,6 +239,21 @@ const en: Dictionary = {
             readme: "https://github.com/Ian9Franco/companion_explorer",
             caseStudyUrl: "/projects/companion-explorer",
             technologies: ["Next.js", ".NET 9", "REST API", "SQLite", "C#", "WebView2"]
+        },
+        {
+            id: "companion-gest",
+            name: "Companion Gest",
+            subtitle: "Multi-flavor agency operations PWA",
+            badge: "Multi-flavor · v0.4.0",
+            categoryBadge: "Work tool",
+            categoryTone: "work-tool",
+            description:
+                "White-label operations platform and PWA for marketing and web agencies. Isolates data, branding, three time-of-day themes, and optional modules (such as commissions) per agency flavor. Combines a real-date 3-view planner, A4 PDF monthly report generator, 360° client dossiers, Kanban tasks, SOPs, and WhatsApp-style team chat with client-side WebP Storage compression and SWR caching.",
+            disciplineTags: ["Agency Ops", "Multi-flavor", "Realtime", "PWA"],
+            url: "https://companion-gest-two.vercel.app/",
+            readme: "https://github.com/Ian9Franco/companion_gest",
+            caseStudyUrl: "/projects/companion-gest",
+            technologies: ["Next.js 16", "React 19", "TypeScript", "Supabase", "Framer Motion", "Tailwind CSS 4", "PWA"],
         },
         {
             id: "elseframe",
@@ -252,6 +271,8 @@ const en: Dictionary = {
             name: "Informes FNG",
             subtitle: "Paid-media operations log",
             badge: "Personal MVP · v0.2",
+            categoryBadge: "Work tool",
+            categoryTone: "work-tool",
             description:
                 "Private Fanger Design operations ledger on PostgreSQL (Supabase): versioned rows in `fng_records`, optimistic batches with `expectedVersion`, per-user Realtime, and Row Level Security. A Chrome MV3 extension POSTs deduplicated work sessions to the app REST API—sessions are not ad edits. Weekly and monthly A4 reports stay client-side (print + pdf-lib).",
             disciplineTags: ["PostgreSQL", "REST APIs", "Paid media", "Sync"],
@@ -287,6 +308,8 @@ const en: Dictionary = {
             name: "Ciervo Negro",
             subtitle: "Retro jersey ecommerce",
             badge: "Freelance · 1 week",
+            categoryBadge: "Commercial product",
+            categoryTone: "commercial",
             description:
                 "Tiendanube store for Argentine retro football jerseys. Club-first home navigation, Herencia drop blocks, and product-page hierarchy on the native checkout—stock, installments, and quantity promos. One-week freelance design and theme layout; live at ciervonegro.com.ar.",
             disciplineTags: ["Ecommerce", "Tiendanube", "UX", "Freelance"],
@@ -602,6 +625,8 @@ const es: Dictionary = {
             name: "Companion Explorer",
             subtitle: "Explorador local de medios",
             badge: "Catálogo local · v0.1.6",
+            categoryBadge: "Herramienta de trabajo",
+            categoryTone: "work-tool",
             description:
                 "Explorador de Windows para fotos, video y audio. Next.js en WebView2 habla con una API REST .NET 9 en localhost; CompanionExplorer.Core cataloga en SQLite (solo app data), sirve `/file` con rangos y miniaturas del sistema, y nunca escribe en carpetas del usuario. El modo cerebro cambia marca y abre endpoints de búsqueda visual; el índice completo de embeddings sigue en progreso.",
             disciplineTags: [
@@ -614,6 +639,21 @@ const es: Dictionary = {
             readme: "https://github.com/Ian9Franco/companion_explorer",
             caseStudyUrl: "/projects/companion-explorer",
             technologies: ["Next.js", ".NET 9", "API REST", "SQLite", "C#", "WebView2"]
+        },
+        {
+            id: "companion-gest",
+            name: "Companion Gest",
+            subtitle: "PWA operativa multi-agencia",
+            badge: "Multi-flavor · v0.4.0",
+            categoryBadge: "Herramienta de trabajo",
+            categoryTone: "work-tool",
+            description:
+                "Plataforma operativa y PWA marca blanca para agencias de marketing y desarrollo web. Aísla datos, identidad visual, 3 temas horarios y módulos opcionales (como comisiones) por agencia. Reúne planificador con calendario real en 3 vistas, generador de informes mensuales PDF A4, fichas de clientes 360°, tablero Kanban, SOPs y chat interno en tiempo real con compresión WebP y caché SWR.",
+            disciplineTags: ["Operaciones", "Multi-flavor", "Tiempo real", "PWA"],
+            url: "https://companion-gest-two.vercel.app/",
+            readme: "https://github.com/Ian9Franco/companion_gest",
+            caseStudyUrl: "/projects/companion-gest",
+            technologies: ["Next.js 16", "React 19", "TypeScript", "Supabase", "Framer Motion", "Tailwind CSS 4", "PWA"],
         },
         {
             id: "elseframe",
@@ -631,6 +671,8 @@ const es: Dictionary = {
             name: "Informes FNG",
             subtitle: "Bitácora de pauta",
             badge: "MVP personal · v0.2",
+            categoryBadge: "Herramienta de trabajo",
+            categoryTone: "work-tool",
             description:
                 "Bitácora privada de operaciones en PostgreSQL (Supabase): filas versionadas en `fng_records`, lotes optimistas con `expectedVersion`, Realtime por usuario y Row Level Security. Una extensión Chrome MV3 hace POST de sesiones deduplicadas a la REST API de la app—una sesión no es un cambio de anuncio. Informes A4 semanales y mensuales en el cliente (print + pdf-lib).",
             disciplineTags: ["PostgreSQL", "APIs REST", "Paid media", "Sync"],
@@ -666,6 +708,8 @@ const es: Dictionary = {
             name: "Ciervo Negro",
             subtitle: "Ecommerce de camisetas retro",
             badge: "Freelance · 1 semana",
+            categoryBadge: "Producto comercial",
+            categoryTone: "commercial",
             description:
                 "Tienda Tiendanube de camisetas retro de fútbol argentino. Home con entrada por club, bloques Drop Herencia y jerarquía en la ficha de producto sobre el checkout nativo—stock, cuotas y promos por cantidad. Diseño y maquetado freelance en una semana; en vivo en ciervonegro.com.ar.",
             disciplineTags: ["Ecommerce", "Tiendanube", "UX", "Freelance"],

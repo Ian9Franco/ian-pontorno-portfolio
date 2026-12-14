@@ -13,17 +13,25 @@ import { Tag } from "./tag"
 import { GitHubButtonIcon } from "./github-button-icon"
 import { fira } from "../lib/utils"
 
-const primaryProjectIds = ["mim", "companion-explorer", "elseframe"] as const
+const primaryProjectIds = ["mim", "companion-explorer", "companion-gest", "elseframe"] as const
 
 const caseStudyGridIds = ["informes-fng", "copenhagen", "pontorno-vault", "ciervo-negro"] as const
 
 const featuredProjectIds = [...primaryProjectIds, ...caseStudyGridIds]
+
+const categoryBadgeStyles: Record<NonNullable<Project["categoryTone"]>, string> = {
+  commercial:
+    "bg-emerald-500/12 text-emerald-700 border-emerald-600/25 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/30",
+  "work-tool":
+    "bg-amber-500/12 text-amber-800 border-amber-600/25 dark:bg-amber-400/15 dark:text-amber-200 dark:border-amber-400/30",
+}
 
 const windowsDownloadIds = new Set(["mim", "companion-explorer"])
 
 const projectColors: Record<string, string> = {
   mim: "#4F46E5",
   "companion-explorer": "#000000",
+  "companion-gest": "#141413",
   "smart-scan": "#064E3B",
   "web-sling-optimizer": "#000000",
   "q-sale": "#831843",
@@ -44,6 +52,7 @@ const projectColors: Record<string, string> = {
 const projectIcons: Record<string, string> = {
   mim: "/images/projects/mim.webp",
   "companion-explorer": "/images/projects/companion.webp",
+  "companion-gest": "/images/projects/companion-gest.svg",
   "smart-scan": "/images/projects/smartscan.png",
   "web-sling-optimizer": "/images/projects/websling_logo.png",
   "q-sale": "/images/projects/qsale.png",
@@ -64,6 +73,7 @@ const projectIcons: Record<string, string> = {
 const logoSizes: Record<string, number> = {
   mim: 32,
   "companion-explorer": 32,
+  "companion-gest": 32,
   "smart-scan": 32,
   "web-sling-optimizer": 32,
   "q-sale": 32,
@@ -136,6 +146,16 @@ export function SelectedProjects() {
             >
               {project.name}
             </a>
+
+            {project.categoryBadge && (
+              <span
+                className={`text-[10px] font-mono tracking-tight uppercase px-2 py-0.5 rounded-full border ${
+                  categoryBadgeStyles[project.categoryTone ?? "work-tool"]
+                }`}
+              >
+                {project.categoryBadge}
+              </span>
+            )}
 
             {project.badge && (
               <span className="text-[10px] font-mono tracking-tight uppercase px-2 py-0.5 rounded-full bg-electric/10 text-electric border border-electric/25 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30">
@@ -252,6 +272,16 @@ export function SelectedProjects() {
               >
                 {project.name}
               </a>
+            )}
+
+            {project.categoryBadge && (
+              <span
+                className={`text-[10px] font-mono tracking-tight uppercase px-2 py-0.5 rounded-full border ${
+                  categoryBadgeStyles[project.categoryTone ?? "work-tool"]
+                }`}
+              >
+                {project.categoryBadge}
+              </span>
             )}
 
             {project.badge && (

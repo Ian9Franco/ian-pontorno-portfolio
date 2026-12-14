@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1 },
     { path: "/projects/mim", priority: 0.8 },
     { path: "/projects/companion-explorer", priority: 0.8 },
+    { path: "/projects/companion-gest", priority: 0.8 },
     { path: "/projects/elseframe", priority: 0.8 },
     { path: "/projects/informes-fng", priority: 0.8 },
     { path: "/projects/copenhagen", priority: 0.7 },
