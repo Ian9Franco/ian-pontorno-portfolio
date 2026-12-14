@@ -1,10 +1,10 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { useLanguage } from "@/components/language-context"
 import { fira } from "@/lib/utils"
 import { CaseStudyBack } from "@/components/case-study-back"
+import { CompanionGestLogo } from "@/components/companion-gest-logo"
 import styles from "./companion-gest.module.css"
 
 export default function CompanionGestCaseStudyPage() {
@@ -118,12 +118,9 @@ export default function CompanionGestCaseStudyPage() {
           </div>
 
           <div className={styles.markCard} aria-hidden="true">
-            <Image
-              src="/images/projects/companion-gest.svg"
+            <CompanionGestLogo
               alt="Companion Gest"
-              width={64}
-              height={64}
-              className="h-16 w-16 rounded-2xl object-cover"
+              className="h-16 w-16 rounded-2xl shadow-xs"
             />
             <div className={styles.flavorDots}>
               <span className={styles.flavorDot} style={{ backgroundColor: "#141413" }} />

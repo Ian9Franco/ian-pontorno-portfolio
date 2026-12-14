@@ -11,6 +11,7 @@ import { dictionaries, Project } from "@/data/dictionaries"
 import { Download } from "lucide-react"
 import { Tag } from "./tag"
 import { GitHubButtonIcon } from "./github-button-icon"
+import { CompanionGestLogo } from "./companion-gest-logo"
 import { fira } from "../lib/utils"
 
 const primaryProjectIds = ["mim", "companion-explorer", "companion-gest", "elseframe"] as const
@@ -52,7 +53,7 @@ const projectColors: Record<string, string> = {
 const projectIcons: Record<string, string> = {
   mim: "/images/projects/mim.webp",
   "companion-explorer": "/images/projects/companion.webp",
-  "companion-gest": "/images/projects/companion-gest.svg",
+  "companion-gest": "/images/projects/companion-gest.jpg",
   "smart-scan": "/images/projects/smartscan.png",
   "web-sling-optimizer": "/images/projects/websling_logo.png",
   "q-sale": "/images/projects/qsale.png",
@@ -246,13 +247,17 @@ export function SelectedProjects() {
           className={`w-9 h-9 rounded-lg flex-shrink-0 flex items-center justify-center mt-0.5 shadow-md ${project.id === "mim" ? animation.slime : "overflow-hidden"}`}
           style={{ backgroundColor: projectColors[project.id] || "#888" }}
         >
-          <Image
-            src={projectIcons[project.id] || "/placeholder-logo.png"}
-            alt={`${project.name} icon`}
-            width={logoSizes[project.id] || 32}
-            height={logoSizes[project.id] || 32}
-            className="w-full h-full object-cover rounded-lg"
-          />
+          {project.id === "companion-gest" ? (
+            <CompanionGestLogo alt={`${project.name} icon`} className="w-full h-full rounded-lg" />
+          ) : (
+            <Image
+              src={projectIcons[project.id] || "/placeholder-logo.png"}
+              alt={`${project.name} icon`}
+              width={logoSizes[project.id] || 32}
+              height={logoSizes[project.id] || 32}
+              className="w-full h-full object-cover rounded-lg"
+            />
+          )}
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
