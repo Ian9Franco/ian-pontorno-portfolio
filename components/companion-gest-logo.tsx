@@ -17,7 +17,7 @@ export function CompanionGestLogo({
   alt = "Companion Gest",
   className = "w-full h-full rounded-lg",
   intervalMs = 4000,
-  gifDurationMs = 2400,
+  gifDurationMs = 3000,
 }: CompanionGestLogoProps) {
   const [showGif, setShowGif] = useState(false)
   const [cycle, setCycle] = useState(0)
@@ -42,12 +42,12 @@ export function CompanionGestLogo({
   }, [intervalMs, gifDurationMs])
 
   return (
-    <span className={`relative inline-block overflow-hidden shrink-0 bg-[#E4E4E4] ${className}`}>
+    <span className={`relative inline-block overflow-hidden shrink-0 bg-[#DFDFDF] ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/images/projects/companion-gest.jpg"
         alt={alt}
-        className="w-full h-full object-cover scale-[1.85] block"
+        className="w-full h-full object-cover block"
       />
       {showGif && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -56,7 +56,7 @@ export function CompanionGestLogo({
           src={`/images/projects/companion-gest.gif?c=${cycle}`}
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover scale-[1.85] block pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover block pointer-events-none"
         />
       )}
     </span>
