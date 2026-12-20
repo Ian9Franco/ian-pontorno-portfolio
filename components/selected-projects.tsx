@@ -14,7 +14,7 @@ import { GitHubButtonIcon } from "./github-button-icon"
 import { CompanionGestLogo } from "./companion-gest-logo"
 import { fira } from "../lib/utils"
 
-const primaryProjectIds = ["mim", "companion-explorer", "companion-gest", "elseframe"] as const
+const primaryProjectIds = ["companion-gest", "mim", "companion-explorer", "elseframe"] as const
 
 const caseStudyGridIds = ["informes-fng", "copenhagen", "pontorno-vault", "ciervo-negro"] as const
 
