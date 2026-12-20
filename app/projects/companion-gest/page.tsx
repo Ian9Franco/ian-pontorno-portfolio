@@ -124,10 +124,16 @@ export default function CompanionGestCaseStudyPage() {
         : "GlassFolder cards for links and SOPs, editable categories, and direct access to two libraries: Google Drive (instant SWR cache plus persistent floating preview windows that stay open after closing the drawer) and Pinterest API v5 in a native Masonry grid with search, member/board/date filters, and favorites.",
     },
     {
-      section: isEs ? "Equipo, Bitácora y Comisiones (/team · /bitacora · /commissions)" : "Team, Activity Log & Commissions (/team · /bitacora · /commissions)",
+      section: isEs ? "Chat integrado como eje de todo (/team)" : "Integrated chat as the hub (/team)",
       text: isEs
-        ? "Chat en tiempo real por canales, cliente o DM con respuestas citadas, menciones, imágenes WebP y llamadas rápidas a Meet con push y mail. En Bitácora cada integrante revisa su propio mes (y los admins comparan todo el equipo) con exportación a PDF. En Comisiones se calculan automáticamente los honorarios desde los entregables del planificador."
-        : "Realtime chat by channel, client, or DM with quoted replies, mentions, WebP images, and quick Meet invites with push and email. Activity Log lets each member review their month (while admins compare the whole team) with PDF export. Commissions automatically calculate payouts straight from planner deliverables.",
+        ? "Todo lo que vive en la app se puede mandar directo al chat para conversarlo sin copiar links ni sacar capturas: tareas del tablero (Compartir en Equipo), publicaciones e historias de Instagram (con miniatura desde la credencial colgante), archivos y carpetas de Drive, y mensajes que se guardan como nota fija en la ficha del cliente. Funciona por canales generales, por cliente o DM, con respuestas citadas, @menciones, recibos de lectura, imágenes comprimidas a WebP y llamadas rápidas a Google Meet con notificación push y mail."
+        : "Everything in the app can be sent straight into chat to discuss without screenshots or pasted links: board tasks (Share to Team), Instagram posts and stories (with thumbnail from the hanging badge), Drive files/folders, and messages that can be pinned directly back to a client’s dossier. Supports general, client, and DM channels with quoted replies, @mentions, read receipts, client-side WebP images, and quick Google Meet invites with push and email.",
+    },
+    {
+      section: isEs ? "Bitácora y Comisiones (/bitacora · /commissions)" : "Activity Log & Commissions (/bitacora · /commissions)",
+      text: isEs
+        ? "En Bitácora cada integrante revisa su propio mes (y los admins comparan todo el equipo) con enlaces directos a cada pieza y exportación a PDF. En Comisiones se calculan automáticamente los honorarios a partir de los entregables PUB / DIS / VID cargados en el planificador."
+        : "Activity Log lets each member review their month (while admins compare the whole team) with direct links to every piece and PDF export. Commissions automatically calculate payouts straight from the planner’s PUB / DIS / VID deliverables.",
     },
   ]
 
