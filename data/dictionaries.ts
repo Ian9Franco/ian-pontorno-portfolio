@@ -195,7 +195,7 @@ const en: Dictionary = {
             id: "mim",
             name: "MIM — Minecraft Intelligent Manager",
             subtitle: "Desktop & Cloud Systems Platform",
-            badge: "Current flagship · v13.0.9",
+            badge: "Systems platform · v13.0.9",
             description:
                 "Problem: manual modpack installs collide with duplicate jars across Modrinth/CurseForge, opaque JVM crash logs, corrupt player NBT, and incompatible loaders. Architecture: an npm workspaces monorepo (`apps/desktop`, `apps/hub`, `packages/*`) with seven domain engines on a typed `MimEventMap` bus (deterministic SAGE before any LLM, SHA-512 CAS, offline-first FOMO, static bytecode checks, atomic NBT)—documented in eight ADRs. Data: MIM Hub exposes Next.js API routes; PostgreSQL on Supabase holds shared state with Realtime channels; the Electron client keeps IndexedDB offline. State: active solo beta; MIM Hub at mim-hub.vercel.app; public source on GitHub.",
             disciplineTags: [
@@ -244,7 +244,7 @@ const en: Dictionary = {
             id: "companion-gest",
             name: "Companion Gest",
             subtitle: "Multi-flavor agency operations PWA",
-            badge: "Multi-flavor · v0.5.67",
+            badge: "Current flagship · v0.5.67",
             categoryBadge: "Work tool",
             categoryTone: "work-tool",
             description:
@@ -607,7 +607,7 @@ const es: Dictionary = {
             id: "mim",
             name: "MIM — Minecraft Intelligent Manager",
             subtitle: "Plataforma de sistemas para escritorio y nube",
-            badge: "Proyecto principal · v13.0.9",
+            badge: "Plataforma de sistemas · v13.0.9",
             description:
                 "Problema: instalar modpacks a mano choca con JAR duplicados entre Modrinth/CurseForge, crash logs JVM opacos, NBT de jugador corrupto y loaders incompatibles. Arquitectura: monorepo npm (`apps/desktop`, `apps/hub`, `packages/*`) con siete motores en un bus tipado `MimEventMap` (SAGE determinista antes que el LLM, CAS SHA-512, FOMO offline-first, bytecode estático, NBT atómico)—ocho ADRs en el repo. Datos: MIM Hub expone rutas API en Next.js; PostgreSQL en Supabase guarda estado compartido con Realtime; el cliente Electron mantiene IndexedDB offline. Estado: beta activa en solitario; MIM Hub en mim-hub.vercel.app; código público en GitHub.",
             disciplineTags: [
@@ -656,7 +656,7 @@ const es: Dictionary = {
             id: "companion-gest",
             name: "Companion Gest",
             subtitle: "PWA operativa multi-agencia",
-            badge: "Multi-flavor · v0.5.67",
+            badge: "Proyecto principal · v0.5.67",
             categoryBadge: "Herramienta de trabajo",
             categoryTone: "work-tool",
             description:
