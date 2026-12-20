@@ -92,6 +92,72 @@ export default function CompanionGestCaseStudyPage() {
     },
   ]
 
+  const dailyFlow = [
+    {
+      section: isEs ? "Dashboard (/)" : "Dashboard (/)",
+      text: isEs
+        ? "Arrancás el día ahí: saludo según la hora, toggle entre Todo el equipo y Mis tareas, píldoras con los últimos 4 clientes visitados (con dropdown de solo-clic para no saltar por accidente), pulso de carga por integrante, mini-calendario real para sumar entregas rápido y la Dynamic Island flotando con agenda, presencia, Spotify e ícono animado del clima de Buenos Aires."
+        : "Your day starts here: time-aware greeting, Team vs. My Tasks toggle, the 4 most recently visited clients (click-only dropdown so hovering never hijacks context), member workload dots, a real mini-calendar for quick entries, and the floating Dynamic Island with agenda, presence, Spotify, and an animated Buenos Aires weather icon.",
+    },
+    {
+      section: isEs ? "Planificador (/planner)" : "Planner (/planner)",
+      text: isEs
+        ? "Tres vistas sobre el mismo calendario real: Agenda Visual (días 01–31), Semana Drag & Drop y Mes Drag & Drop. Cada pieza vive con plataforma, conteos PUB / DIS / VID, links de Drive y estado. A fin de mes generás el Informe Mensual en PDF A4 con la identidad del flavor y sin páginas en blanco."
+        : "Three views anchored to the real calendar: Visual Agenda (days 01–31), Drag & Drop Week, and Drag & Drop Month. Each deliverable tracks platform, PUB / DIS / VID counts, Drive refs, and status. At month-end, the A4 PDF report prints with the active flavor branding and zero blank pages.",
+    },
+    {
+      section: isEs ? "Clientes 360° (/clients/[id])" : "360° Clients (/clients/[id])",
+      text: isEs
+        ? "Entrás a una cuenta y en Resumen & Radar ves todo junto sin hacer scroll infinito: contactos copiables en un clic, protocolo, brief, estrategia, Instagram orgánico propio (con historias del día bajo demanda), y hasta 3 competidores en simultáneo. Al lado tenés Marketing & Ads (Meta Ads cacheado con gráficos área/línea), Sitio web (Tiendanube OAuth con tabla de ventas colapsable) e Historial Git que registra cada edición o cambio detectado."
+        : "Open an account and Summary & Radar puts everything in view without endless scrolling: one-click copyable contacts, response protocol, brief, strategy, the client’s own Instagram (with on-demand daily Stories), and up to 3 competitors side by side. Beside it sit Marketing & Ads (cached Meta Ads with area/line charts), Website (Tiendanube OAuth with a collapsible sales table), and a Git-style diff history logging every edit and detected change.",
+    },
+    {
+      section: isEs ? "Tareas (/tasks)" : "Tasks (/tasks)",
+      text: isEs
+        ? "Dos formas bien diferenciadas de trabajar: modo Tablero con tarjetas Liquid Glass 3D (hacés clic en cualquier lado para girarlas y ver detalles, hilo y adjuntos) y modo Lista tipo acordeón con hover luminoso EdgeLight y ordenamiento por cliente o antigüedad. Desde ahí vinculás archivos de Drive o Pines de Pinterest, tomás tareas sin asignar, dejás comentarios en tiempo real y ves quién leyó cada hilo."
+        : "Two genuinely distinct workflows: Board mode with Liquid Glass 3D flip cards (click anywhere to flip for details, threads, and attachments) and List mode as an accordion with EdgeLight hover glow, sortable by client or recency. You can link Drive files or Pinterest Pins, claim unassigned work, comment in realtime, and see read receipts.",
+    },
+    {
+      section: isEs ? "Recursos, Drive y Pinterest (/resources)" : "Resources, Drive & Pinterest (/resources)",
+      text: isEs
+        ? "Carpetas GlassFolder para links y SOPs, categorías editables y acceso directo a dos bibliotecas: Google Drive (con caché SWR instantáneo y ventanas flotantes de vista previa que siguen abiertas aunque cierres el panel) y Pinterest API v5 en grilla Masonry nativa con búsqueda, filtros por integrante/tablero/fecha y favoritos."
+        : "GlassFolder cards for links and SOPs, editable categories, and direct access to two libraries: Google Drive (instant SWR cache plus persistent floating preview windows that stay open after closing the drawer) and Pinterest API v5 in a native Masonry grid with search, member/board/date filters, and favorites.",
+    },
+    {
+      section: isEs ? "Equipo, Bitácora y Comisiones (/team · /bitacora · /commissions)" : "Team, Activity Log & Commissions (/team · /bitacora · /commissions)",
+      text: isEs
+        ? "Chat en tiempo real por canales, cliente o DM con respuestas citadas, menciones, imágenes WebP y llamadas rápidas a Meet con push y mail. En Bitácora cada integrante revisa su propio mes (y los admins comparan todo el equipo) con exportación a PDF. En Comisiones se calculan automáticamente los honorarios desde los entregables del planificador."
+        : "Realtime chat by channel, client, or DM with quoted replies, mentions, WebP images, and quick Meet invites with push and email. Activity Log lets each member review their month (while admins compare the whole team) with PDF export. Commissions automatically calculate payouts straight from planner deliverables.",
+    },
+  ]
+
+  const uiCraftPoints = [
+    {
+      title: isEs ? "Credenciales colgantes con física de péndulo" : "Pendulum-physics hanging badges",
+      text: isEs
+        ? "No quería otro modal negro aburrido para ver posts e historias. Armé un visor con forma de credencial colgada del borde superior con dos cordones SVG dinámicos, gravedad, rebote y rotación calculados con motion values y requestAnimationFrame. Podés arrastrarla desde el cordón a cualquier punto del borde superior, navegar carruseles (con auto-avance cada 2 s, pausa manual y salto automático entre posts al llegar al borde), abrir 2 en simultáneo en desktop o 1 centrada y liviana en mobile, y compartir directo a una tarea, planificador o chat."
+        : "I didn’t want another generic black lightbox for posts and stories. I built a hanging lanyard badge anchored to the top edge by two dynamic SVG cords, with gravity, bounce, and tilt driven by motion values and requestAnimationFrame. Drag it by the cord along the top edge, step through carousels (auto-advance every 2s, manual override, seamless jump to previous/next post at edges), open 2 side by side on desktop or 1 centered on mobile, and share straight into a task, planner entry, or chat.",
+    },
+    {
+      title: isEs ? "Liquid Glass 3D, GlassFolder y EdgeLight" : "Liquid Glass 3D, GlassFolder & EdgeLight",
+      text: isEs
+        ? "Iteré decenas de veces las tarjetas hasta que cada vista se sienta táctil: en Tablero son flip-cards 3D de vidrio líquido sin botones extra para girar; en Lista son acordeones limpios sin left-borders pesados; y en Recursos y Dashboard las carpetas GlassFolder tienen hojas internas que se abren en abanico al pasar el cursor. El mismo borde luminoso reactivo (EdgeLight) y los dropdowns custom con contraste adaptado unifican toda la app sin depender de selects nativos rotos en modo oscuro."
+        : "I iterated on the cards dozens of times until every view felt tactile: Board uses 3D Liquid Glass flip cards with no extra flip button; List uses clean accordions without heavy left borders; and Resources & Dashboard use GlassFolder cards whose inner sheets fan out on hover. A shared reactive EdgeLight glow and theme-aware custom dropdowns unify the whole app—ditching ugly native selects in dark mode.",
+    },
+    {
+      title: isEs ? "Movimiento consistente y scroll propio" : "Consistent motion & custom momentum scroll",
+      text: isEs
+        ? "Cada drawer (Drive, Notificaciones, Historial) cierra igual de suave que abre. Las columnas de tareas comparten un hook reutilizable de scroll suave con inercia proporcional a la velocidad de la rueda. La sidebar tiene íconos rotativos desfasados en Recursos (carpeta, Pinterest, YouTube, Drive) y Clientes (equipo, Facebook, Tiendanube, Instagram) que la mantienen viva sin distraer, todo respetando prefers-reduced-motion."
+        : "Every drawer (Drive, Notifications, History) animates out just as smoothly as it opens. Task columns share a reusable smooth wheel-scroll hook whose momentum scales with wheel velocity. The sidebar uses staggered rotating icons on Resources (folder, Pinterest, YouTube, Drive) and Clients (team, Facebook, Tiendanube, Instagram) to feel alive without distracting—all honoring prefers-reduced-motion.",
+    },
+    {
+      title: isEs ? "3 horarios invertidos + 4 estaciones + clima real" : "3 inverted themes + 4 seasons + live weather",
+      text: isEs
+        ? "El modo Noche invierte la sidebar y la Dynamic Island a marfil sobre fondo borgoña oscuro. Eso me obligó a auditar contrastes uno por uno (desde el ícono de clima y las notificaciones hasta los switches y los botones). Encima corren las 4 estaciones de Argentina con acumulación abajo (nieve, hojas, pétalos y efecto de verano) y un overlay de lluvia exclusivo cuando llueve en Buenos Aires."
+        : "Night mode inverts the sidebar and Dynamic Island to ivory against deep burgundy, forcing a painstaking contrast pass on every control (weather icon, notifications, switches, badges, dropdowns). Layered on top are Argentina’s 4 seasons with bottom accumulation plus a live rain overlay whenever it’s raining in Buenos Aires.",
+    },
+  ]
+
   return (
     <main className={`${styles.page} min-h-screen px-5 pb-16 pt-20 sm:px-8`}>
       <CaseStudyBack />
@@ -182,15 +248,19 @@ export default function CompanionGestCaseStudyPage() {
           {(isEs
             ? [
                 ["origen", "De FNGest a esto"],
+                ["uso-diario", "Uso diario"],
+                ["ui-ux", "Estética y motion"],
                 ["free-tier", "Estrategia Free Tier"],
-                ["decisiones", "Decisiones técnicas"],
+                ["decisiones", "Seguridad y técnica"],
                 ["flavors", "Multi-flavor"],
                 ["stack", "Stack real"],
               ]
             : [
                 ["origen", "From FNGest"],
+                ["uso-diario", "Daily Flow"],
+                ["ui-ux", "UI/UX & Motion"],
                 ["free-tier", "Free-tier Strategy"],
-                ["decisiones", "Tech Decisions"],
+                ["decisiones", "Security & Tech"],
                 ["flavors", "Multi-flavor"],
                 ["stack", "Real Stack"],
               ]
@@ -218,9 +288,61 @@ export default function CompanionGestCaseStudyPage() {
           </p>
         </section>
 
-        <section id="free-tier" className="space-y-4 border-t border-[#e6e2d8] pt-12">
+        <section id="uso-diario" className="space-y-4 border-t border-[#e6e2d8] pt-12">
           <div className="flex flex-wrap items-center gap-3">
             <span className={styles.badge}>02</span>
+            <h2 className="text-xl font-bold text-[#141413] sm:text-2xl">
+              {isEs
+                ? "Cómo se usa la app en un día normal"
+                : "What a normal day inside the app looks like"}
+            </h2>
+          </div>
+          <p className="text-sm leading-relaxed text-[#4a4843] sm:text-base">
+            {isEs
+              ? "Más allá de la arquitectura, todo se pensó alrededor del flujo real de una agencia chica: entrar a ver qué vence hoy, abrir la ficha del cliente sin perder el hilo, mover tareas, revisar competencia y compartir referencias en segundos."
+              : "Beyond architecture, everything was shaped around a small agency’s actual workday: check what’s due today, open a client dossier without losing context, move tasks, check competitors, and drop references in seconds."}
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {dailyFlow.map((step) => (
+              <article key={step.section} className={styles.card}>
+                <h3 className="text-sm font-bold text-[#141413]">{step.section}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#4a4843] sm:text-sm">
+                  {step.text}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="ui-ux" className="space-y-4 border-t border-[#e6e2d8] pt-12">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className={styles.badge}>03</span>
+            <h2 className="text-xl font-bold text-[#141413] sm:text-2xl">
+              {isEs
+                ? "Estética, animaciones y obsesión por la UI/UX"
+                : "Aesthetics, motion & relentless UI/UX iteration"}
+            </h2>
+          </div>
+          <p className="text-sm leading-relaxed text-[#4a4843] sm:text-base">
+            {isEs
+              ? "No se trataba solo de cambiar colores por agencia. La interfaz pasó por cientos de iteraciones reales de uso: si un foco de input se recortaba, si un dropdown perdía contraste en modo Noche, si el scroll se sentía frenado o si un modal en mobile quedaba incómodo, se rehacía hasta que se sintiera natural. Cada animación cumple una función de feedback o jerarquía."
+              : "This was never just about swapping brand colors per agency. The interface went through relentless real-world iteration: if an input focus ring clipped, a dropdown lost contrast in Night mode, wheel scrolling felt sluggish, or a mobile preview felt cramped, it got rebuilt until it felt effortless. Every animation earns its place through feedback or hierarchy."}
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {uiCraftPoints.map((pt) => (
+              <article key={pt.title} className={styles.card}>
+                <h3 className="text-sm font-bold text-[#141413]">{pt.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#4a4843] sm:text-sm">
+                  {pt.text}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="free-tier" className="space-y-4 border-t border-[#e6e2d8] pt-12">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className={styles.badge}>04</span>
             <h2 className="text-xl font-bold text-[#141413] sm:text-2xl">
               {isEs
                 ? "Cómo sostengo tantas APIs bajo Free Tier"
@@ -241,7 +363,7 @@ export default function CompanionGestCaseStudyPage() {
 
         <section id="decisiones" className="space-y-4 border-t border-[#e6e2d8] pt-12">
           <div className="flex flex-wrap items-center gap-3">
-            <span className={styles.badge}>03</span>
+            <span className={styles.badge}>05</span>
             <h2 className="text-xl font-bold text-[#141413] sm:text-2xl">
               {isEs
                 ? "Decisiones técnicas, trade-offs y límites reales"
@@ -260,7 +382,7 @@ export default function CompanionGestCaseStudyPage() {
 
         <section id="flavors" className="space-y-4 border-t border-[#e6e2d8] pt-12">
           <div className="flex flex-wrap items-center gap-3">
-            <span className={styles.badge}>04</span>
+            <span className={styles.badge}>06</span>
             <h2 className="text-xl font-bold text-[#141413] sm:text-2xl">
               {isEs
                 ? "Un solo repo, múltiples agencias (flavor_id + RLS)"
@@ -290,7 +412,7 @@ export default function CompanionGestCaseStudyPage() {
 
         <section id="stack" className="space-y-4 border-t border-[#e6e2d8] pt-12">
           <div className="flex flex-wrap items-center gap-3">
-            <span className={styles.badge}>05</span>
+            <span className={styles.badge}>07</span>
             <h2 className="text-xl font-bold text-[#141413] sm:text-2xl">
               {isEs ? "Stack y cómo se usa cada pieza" : "Stack & where each piece earns its keep"}
             </h2>
