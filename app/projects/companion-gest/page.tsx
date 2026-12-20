@@ -52,16 +52,22 @@ export default function CompanionGestCaseStudyPage() {
         : "Visual Agenda (days 01–31), Drag & Drop Week, and Drag & Drop Month anchored on today's date. The Monthly PDF Report mounts via a document.body portal with @media print and @page A4 rules to eliminate blank pages, preserve flavor branding, and pre-fill “Client - Period - Agency”.",
     },
     {
-      name: isEs ? "Clientes 360°, Kanban y SOPs" : "360° Clients, Kanban & SOPs",
+      name: isEs ? "Clientes 360°, Resumen & Radar e integraciones" : "360° Clients, Summary & Radar & Integrations",
       text: isEs
-        ? "Fichas dedicadas por cuenta (/clients/[id]) con contactos, brief, estrategia, presupuestos, Ads, changelog web y solapas personalizadas; tablero Kanban de 7 estados con recibos de lectura e hilos; y Knowledge Base con categorías y rubros editables."
-        : "Dedicated account dossiers (/clients/[id]) covering contacts, brief, strategy, budgets, Ads tracking, web changelog, and custom tabs; a 7-column Kanban board with read receipts and comment threads; plus a Knowledge Base with custom categories and industries.",
+        ? "Fichas dedicadas (/clients/[id]) con contactos, brief, estrategia, historial tipo Git, Meta Ads cacheado con gráficos área/línea, Tiendanube OAuth 2.0 y la vista Resumen & Radar que reúne Instagram orgánico (con historias bajo demanda) junto a hasta 3 competidores en simultáneo mediante redundancia multi-proveedor, cuotas y visor colgante con física de péndulo (hasta 2 credenciales simultáneas en desktop, adaptable en mobile)."
+        : "Dedicated account dossiers (/clients/[id]) featuring contacts, brief, strategy, Git-style diff history, cached Meta Ads with area/line charts, Tiendanube OAuth 2.0, and the Summary & Radar view combining own Instagram (with on-demand Stories) alongside up to 3 competitors simultaneously via multi-provider redundancy, quota tracking, and pendulum-physics hanging badge previews (2 simultaneous on desktop, responsive on mobile).",
     },
     {
-      name: isEs ? "Chat en tiempo real + Media WebP + Caché SWR" : "Realtime Chat + WebP Media + SWR Cache",
+      name: isEs ? "Tareas Liquid Glass, Recursos GlassFolder y Pinterest v5" : "Liquid Glass Tasks, GlassFolder Resources & Pinterest v5",
       text: isEs
-        ? "Canales generales, por cliente y DMs con burbujas estilo WhatsApp / Instagram, respuestas citadas, @menciones, Giphy y subida/pegado de imágenes comprimidas en cliente a WebP (≤ 880px) en Supabase Storage. Al refrescar, la app hidrata al instante desde caché local por agencia y consulta solo el delta de mensajes nuevos."
-        : "General, client, and DM channels with WhatsApp/Instagram-style bubbles, quoted replies, @mentions, Giphy search, and clipboard/file images compressed client-side to WebP (≤ 880px) in Supabase Storage. On reload, the app hydrates immediately from per-agency local cache and fetches only message deltas.",
+        ? "Tablero Kanban de 7 estados con tarjetas Liquid Glass 3D flip-card, vista Lista tipo acordeón, recibos de lectura, hilos en tiempo real y vinculación directa de archivos de Google Drive y Pines de Pinterest. En Recursos, carpetas GlassFolder, caché SWR instantáneo de Drive con revalidación en segundo plano y biblioteca visual compartida Masonry integrada con Pinterest API v5 (OAuth 2.0 de solo lectura + rotación cifrada de token)."
+        : "7-column Kanban board with Liquid Glass 3D flip cards, accordion List view, read receipts, realtime comment threads, and direct Google Drive & Pinterest Pin linking. Resources feature GlassFolder cards, instant SWR Drive caching with background revalidation, and a native shared Masonry library powered by Pinterest API v5 (read-only OAuth 2.0 plus encrypted token rotation).",
+    },
+    {
+      name: isEs ? "Dynamic Island, clima real, chat WebP y seguridad" : "Dynamic Island, Live Weather, WebP Chat & Security",
+      text: isEs
+        ? "Dynamic Island con agenda, estado del equipo e ícono animado de clima en Buenos Aires (OpenWeather server-side, sin pedir ubicación al usuario), íconos rotativos en la sidebar, 4 estaciones argentinas, chat en tiempo real con compresión WebP en cliente y caché delta SWR. Todos los tokens OAuth se almacenan cifrados con AES-256-GCM en backend y aislados por workspace con Supabase RLS, documentado en la política pública /privacy."
+        : "Dynamic Island with agenda, team presence, and an animated Buenos Aires weather icon (server-side OpenWeather, zero user geolocation), smooth rotating sidebar icons, 4 Argentine seasons, realtime chat with client-side WebP compression and delta SWR cache. All OAuth tokens are encrypted at rest with AES-256-GCM on the server and isolated per workspace via Supabase RLS, documented on the public /privacy policy page.",
     },
   ]
 
@@ -74,7 +80,7 @@ export default function CompanionGestCaseStudyPage() {
             {isEs ? "Herramienta de trabajo" : "Work tool"}
           </span>
           <span className={`${fira.className} text-[11px] uppercase tracking-wider text-[#5c5a55]`}>
-            {isEs ? "Multi-flavor · PWA · v0.4.0" : "Multi-flavor · PWA · v0.4.0"}
+            {isEs ? "Multi-flavor · PWA · v0.5.66" : "Multi-flavor · PWA · v0.5.66"}
           </span>
         </div>
 
@@ -88,7 +94,7 @@ export default function CompanionGestCaseStudyPage() {
                 : "Small agencies usually split daily operations across spreadsheets, WhatsApp threads, loose folders, and hand-built PDFs. Companion Gest unifies monthly planning, 360° client dossiers, Kanban tasks, SOPs, internal team chat, and printable A4 reports in one white-label PWA that isolates multiple agencies on a single codebase."}
             </p>
             <div className="flex flex-wrap gap-2">
-              {["Next.js 16", "React 19", "TypeScript", "Supabase", "Framer Motion", "Tailwind CSS 4", "PWA"].map(
+              {["Next.js 16", "React 19", "TypeScript", "Supabase", "Framer Motion", "Tailwind CSS 4", "OAuth 2.0", "AES-256-GCM", "Vitest", "PWA"].map(
                 (tag) => (
                   <span key={tag} className={styles.chip}>
                     {tag}
@@ -98,7 +104,7 @@ export default function CompanionGestCaseStudyPage() {
             </div>
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <a
-                href="https://companion-gest-two.vercel.app/"
+                href="https://companion-gest.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.liveButton}
@@ -231,6 +237,13 @@ export default function CompanionGestCaseStudyPage() {
               "Supabase Auth & RLS",
               "Supabase Realtime",
               "Supabase Storage (WebP)",
+              "Pinterest API v5 (OAuth 2.0)",
+              "Meta Marketing API",
+              "Tiendanube OAuth 2.0",
+              "Google Drive API",
+              "OpenWeather API",
+              "AES-256-GCM",
+              "Vitest",
               "Service Worker / PWA",
               "Vercel",
             ].map((tech) => (
@@ -246,12 +259,12 @@ export default function CompanionGestCaseStudyPage() {
             {isEs ? "← Volver al portfolio" : "← Back to portfolio"}
           </Link>
           <a
-            href="https://companion-gest-two.vercel.app/"
+            href="https://companion-gest.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             className={`${fira.className} text-xs uppercase tracking-wider text-[#141413] hover:underline`}
           >
-            companion-gest-two.vercel.app ↗
+            companion-gest.vercel.app ↗
           </a>
         </div>
       </div>
