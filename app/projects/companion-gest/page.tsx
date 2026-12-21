@@ -126,14 +126,41 @@ export default function CompanionGestCaseStudyPage() {
     {
       section: isEs ? "Chat integrado como eje de todo (/team)" : "Integrated chat as the hub (/team)",
       text: isEs
-        ? "Todo lo que vive en la app se puede mandar directo al chat para conversarlo sin copiar links ni sacar capturas: tareas del tablero (Compartir en Equipo), publicaciones e historias de Instagram (con miniatura desde la credencial colgante), archivos y carpetas de Drive, y mensajes que se guardan como nota fija en la ficha del cliente. Funciona por canales generales, por cliente o DM, con respuestas citadas, @menciones, recibos de lectura, imágenes comprimidas a WebP y llamadas rápidas a Google Meet con notificación push y mail."
-        : "Everything in the app can be sent straight into chat to discuss without screenshots or pasted links: board tasks (Share to Team), Instagram posts and stories (with thumbnail from the hanging badge), Drive files/folders, and messages that can be pinned directly back to a client’s dossier. Supports general, client, and DM channels with quoted replies, @mentions, read receipts, client-side WebP images, and quick Google Meet invites with push and email.",
+        ? "Todo lo que vive en la app se puede mandar directo al chat para conversarlo sin copiar links ni sacar capturas: tareas del tablero (Compartir en Equipo), publicaciones e historias de Instagram (con miniatura desde la credencial colgante), archivos y carpetas de Drive, y mensajes que se guardan como nota fija en la ficha del cliente. Funciona por canales generales, por cliente o DM, con respuestas citadas, @menciones, recibos de lectura, imágenes comprimidas a WebP y llamadas rápidas a Google Meet con notificación push y mail. Es más Slack que WhatsApp: chat web en tiempo real para equipo interno — la arquitectura completa está en la sección Chat integrado más abajo."
+        : "Everything in the app can be sent straight into chat to discuss without screenshots or pasted links: board tasks (Share to Team), Instagram posts and stories (with thumbnail from the hanging badge), Drive files/folders, and messages that can be pinned directly back to a client’s dossier. Supports general, client, and DM channels with quoted replies, @mentions, read receipts, client-side WebP images, and quick Google Meet invites with push and email. It’s closer to Slack than WhatsApp—a realtime web team chat; see Integrated Chat below for the full architecture.",
     },
     {
       section: isEs ? "Bitácora y Comisiones (/bitacora · /commissions)" : "Activity Log & Commissions (/bitacora · /commissions)",
       text: isEs
         ? "En Bitácora cada integrante revisa su propio mes (y los admins comparan todo el equipo) con enlaces directos a cada pieza y exportación a PDF. En Comisiones se calculan automáticamente los honorarios a partir de los entregables PUB / DIS / VID cargados en el planificador."
         : "Activity Log lets each member review their month (while admins compare the whole team) with direct links to every piece and PDF export. Commissions automatically calculate payouts straight from the planner’s PUB / DIS / VID deliverables.",
+    },
+  ]
+
+  const chatArchitecture = [
+    {
+      title: isEs ? "Slack en el navegador, no WhatsApp" : "Slack in the browser, not WhatsApp",
+      text: isEs
+        ? "Funciona como una app de chat web real en tiempo real, pensada para equipo interno: canales, DMs y contexto de clientes, sin pretender ser mensajería móvil E2EE ni app nativa con conexión permanente en segundo plano."
+        : "It behaves like a genuine realtime web chat app built for internal teams—channels, DMs, and client context—without pretending to be mobile E2EE messaging or a native app with always-on background connections.",
+    },
+    {
+      title: isEs ? "Dónde corre cada capa" : "Where each layer runs",
+      text: isEs
+        ? "Interfaz y lógica en Vercel (Next.js), navegador o PWA con Service Worker (sw.js) para notificaciones. Datos, tiempo real y archivos en Supabase: Postgres (chat_channels, team_messages, channel_reads, client_saved_messages), Storage privado chat-media-private con links firmados que vencen a los 15 minutos, y Web Push (push_subscriptions, push_dispatches)."
+        : "UI and product logic on Vercel (Next.js), browser or PWA with a Service Worker (sw.js) for notifications. Data, realtime, and files on Supabase: Postgres (chat_channels, team_messages, channel_reads, client_saved_messages), private Storage chat-media-private with 15-minute signed URLs, and Web Push (push_subscriptions, push_dispatches).",
+    },
+    {
+      title: isEs ? "Qué pasa cuando mandás un mensaje" : "What happens when you send a message",
+      text: isEs
+        ? "Se persiste en Postgres y al mismo tiempo se emite por WebSockets de Supabase Realtime (broadcast por agencia en team:<agencia> y por DM en dm:<canal>), así el resto lo ve al instante sin recargar. El mismo socket lleva presencia online / meeting con la pestaña abierta; channel_reads alimenta no leídos y recibos. Si la otra persona tiene la app cerrada pero activó push, entra Web Push."
+        : "It lands in Postgres and is broadcast over Supabase Realtime WebSockets (agency channel team:<flavor> and DM channel dm:<channel>), so everyone sees it instantly without a refresh. The same socket tracks online / meeting presence while the tab is open; channel_reads powers unread state and read receipts. If the recipient closed the app but enabled push, Web Push fires.",
+    },
+    {
+      title: isEs ? "Diferencias honestas vs WhatsApp" : "Honest gaps vs WhatsApp",
+      text: isEs
+        ? "Sin cifrado extremo a extremo: mensajes en Supabase protegidos por login y RLS por agencia, modelo Slack. Depende del navegador o PWA — en iPhone las push suelen requerir agregar a la pantalla de inicio. Alcance más liviano: texto, emojis, imágenes/GIFs, canales y notas en ficha de cliente; sin audios, llamadas ni cola offline si se corta internet."
+        : "No end-to-end encryption—messages live in your Supabase project behind login and per-agency RLS, Slack-style. Browser/PWA dependent—on iPhone, push usually needs Add to Home Screen. Lighter scope: text, emojis, images/GIFs, channels, and client dossier notes; no voice notes, calls, or robust offline queue when connectivity drops.",
     },
   ]
 
@@ -255,6 +282,7 @@ export default function CompanionGestCaseStudyPage() {
             ? [
                 ["origen", "De FNGest a esto"],
                 ["uso-diario", "Uso diario"],
+                ["chat", "Chat integrado"],
                 ["ui-ux", "Estética y motion"],
                 ["free-tier", "Estrategia Free Tier"],
                 ["decisiones", "Seguridad y técnica"],
@@ -264,6 +292,7 @@ export default function CompanionGestCaseStudyPage() {
             : [
                 ["origen", "From FNGest"],
                 ["uso-diario", "Daily Flow"],
+                ["chat", "Integrated chat"],
                 ["ui-ux", "UI/UX & Motion"],
                 ["free-tier", "Free-tier Strategy"],
                 ["decisiones", "Security & Tech"],
@@ -320,9 +349,33 @@ export default function CompanionGestCaseStudyPage() {
           </div>
         </section>
 
-        <section id="ui-ux" className="space-y-4 border-t border-[#e6e2d8] pt-12">
+        <section id="chat" className="space-y-4 border-t border-[#e6e2d8] pt-12">
           <div className="flex flex-wrap items-center gap-3">
             <span className={styles.badge}>03</span>
+            <h2 className="text-xl font-bold text-[#141413] sm:text-2xl">
+              {isEs
+                ? "Chat integrado: Slack en el navegador, no WhatsApp"
+                : "Integrated chat: Slack in the browser, not WhatsApp"}
+            </h2>
+          </div>
+          <p className="text-sm leading-relaxed text-[#4a4843] sm:text-base">
+            {isEs
+              ? "Reemplacé grupos de WhatsApp y links pegados por un eje de conversación conectado al resto del producto. La especificación técnica vive también en el repo (docs/CHAT-INTEGRADO.md)."
+              : "I replaced WhatsApp groups and pasted links with a conversation hub wired into the rest of the product. The technical spec also lives in the repo (docs/CHAT-INTEGRADO.md)."}
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {chatArchitecture.map((item) => (
+              <article key={item.title} className={styles.card}>
+                <h3 className="text-sm font-bold text-[#141413]">{item.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#4a4843] sm:text-sm">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="ui-ux" className="space-y-4 border-t border-[#e6e2d8] pt-12">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className={styles.badge}>04</span>
             <h2 className="text-xl font-bold text-[#141413] sm:text-2xl">
               {isEs
                 ? "Estética, animaciones y obsesión por la UI/UX"
@@ -348,7 +401,7 @@ export default function CompanionGestCaseStudyPage() {
 
         <section id="free-tier" className="space-y-4 border-t border-[#e6e2d8] pt-12">
           <div className="flex flex-wrap items-center gap-3">
-            <span className={styles.badge}>04</span>
+            <span className={styles.badge}>05</span>
             <h2 className="text-xl font-bold text-[#141413] sm:text-2xl">
               {isEs
                 ? "Cómo sostengo tantas APIs bajo Free Tier"
@@ -369,7 +422,7 @@ export default function CompanionGestCaseStudyPage() {
 
         <section id="decisiones" className="space-y-4 border-t border-[#e6e2d8] pt-12">
           <div className="flex flex-wrap items-center gap-3">
-            <span className={styles.badge}>05</span>
+            <span className={styles.badge}>06</span>
             <h2 className="text-xl font-bold text-[#141413] sm:text-2xl">
               {isEs
                 ? "Decisiones técnicas, trade-offs y límites reales"
@@ -388,7 +441,7 @@ export default function CompanionGestCaseStudyPage() {
 
         <section id="flavors" className="space-y-4 border-t border-[#e6e2d8] pt-12">
           <div className="flex flex-wrap items-center gap-3">
-            <span className={styles.badge}>06</span>
+            <span className={styles.badge}>07</span>
             <h2 className="text-xl font-bold text-[#141413] sm:text-2xl">
               {isEs
                 ? "Un solo repo, múltiples agencias (flavor_id + RLS)"
@@ -418,7 +471,7 @@ export default function CompanionGestCaseStudyPage() {
 
         <section id="stack" className="space-y-4 border-t border-[#e6e2d8] pt-12">
           <div className="flex flex-wrap items-center gap-3">
-            <span className={styles.badge}>07</span>
+            <span className={styles.badge}>08</span>
             <h2 className="text-xl font-bold text-[#141413] sm:text-2xl">
               {isEs ? "Stack y cómo se usa cada pieza" : "Stack & where each piece earns its keep"}
             </h2>
@@ -431,7 +484,7 @@ export default function CompanionGestCaseStudyPage() {
               "Tailwind CSS 4",
               "Framer Motion (motion values + rAF physics)",
               "Supabase Auth & RLS (flavor_id)",
-              "Supabase Realtime (delta chat)",
+              "Supabase Realtime (team:<flavor> + dm:<channel>)",
               "Supabase Storage (WebP client-side)",
               "Google Drive API (SWR cache)",
               "Meta Marketing API",

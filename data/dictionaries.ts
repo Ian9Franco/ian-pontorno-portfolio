@@ -248,7 +248,7 @@ const en: Dictionary = {
             categoryBadge: "Work tool",
             categoryTone: "work-tool",
             description:
-                "Built after living the daily friction of FNGest at Fanger Design. One white-label codebase isolates multiple agencies (flavor_id + RLS + 3 time-of-day themes) and runs almost everything on free tiers: a central realtime team chat (everything—tasks, IG posts/stories with thumbnails, Drive links, Meet invites—can be shared straight into it), WebP compression, SWR Drive caching, multi-provider Instagram monitoring, AES-256-GCM encrypted OAuth (Meta, Tiendanube, Drive, Pinterest v5), and zero-dependency Masonry & pendulum physics.",
+                "Built after living the daily friction of FNGest at Fanger Design. One white-label codebase isolates multiple agencies (flavor_id + RLS + 3 time-of-day themes) and runs almost everything on free tiers: a Slack-style realtime web chat on Vercel + Supabase (Postgres, Realtime WebSockets, private Storage, Web Push—not WhatsApp E2EE); tasks, IG posts/stories, Drive, and Meet share straight into it. Plus WebP compression, SWR Drive caching, multi-provider Instagram monitoring, AES-256-GCM encrypted OAuth (Meta, Tiendanube, Drive, Pinterest v5), and zero-dependency Masonry & pendulum physics.",
             disciplineTags: ["Agency Ops", "Multi-flavor", "Realtime", "OAuth & APIs"],
             url: "https://companion-gest.vercel.app/",
             readme: "https://github.com/Ian9Franco/companion_gest",
@@ -660,7 +660,7 @@ const es: Dictionary = {
             categoryBadge: "Herramienta de trabajo",
             categoryTone: "work-tool",
             description:
-                "Nació de usar FNGest todos los días en Fanger Design y vivir su fricción real. Un solo repo marca blanca aísla múltiples agencias (flavor_id + RLS + 3 temas horarios) y corre casi todo en free tiers: chat interno en tiempo real como eje central (tareas, posts/historias de IG con miniatura, Drive y Meet se comparten directo ahí), compresión WebP, caché SWR de Drive, monitor de Instagram multi-proveedor, tokens OAuth cifrados con AES-256-GCM (Meta, Tiendanube, Drive, Pinterest v5) y Masonry + física de péndulo sin librerías extra.",
+                "Nació de usar FNGest todos los días en Fanger Design y vivir su fricción real. Un solo repo marca blanca aísla múltiples agencias (flavor_id + RLS + 3 temas horarios) y corre casi todo en free tiers: chat interno tipo Slack en tiempo real (Vercel + Supabase: Postgres, Realtime, Storage privado y Web Push — no WhatsApp E2EE) como eje central; tareas, IG, Drive y Meet se comparten ahí. Compresión WebP, caché SWR de Drive, monitor de Instagram multi-proveedor, tokens OAuth con AES-256-GCM (Meta, Tiendanube, Drive, Pinterest v5) y Masonry + física de péndulo sin librerías extra.",
             disciplineTags: ["Operaciones", "Multi-flavor", "Tiempo real", "OAuth & APIs"],
             url: "https://companion-gest.vercel.app/",
             readme: "https://github.com/Ian9Franco/companion_gest",
