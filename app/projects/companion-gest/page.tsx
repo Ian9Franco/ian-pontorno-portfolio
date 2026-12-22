@@ -85,6 +85,18 @@ export default function CompanionGestCaseStudyPage() {
         : "The Pinterest library uses native CSS columns for Masonry (zero layout library). The Instagram preview is a hanging badge with pendulum physics built on motion values and requestAnimationFrame—two simultaneous cards on desktop, dropping to one centered card on mobile. Everything respects prefers-reduced-motion.",
     },
     {
+      title: isEs ? "Meta Ads: System User vs User Token y tandas de 10" : "Meta Ads: System User vs User Token & batch-of-10 control",
+      text: isEs
+        ? "Separé las credenciales por flavor mediante un mapa estricto (META_TOKEN_ENV_BY_FLAVOR, sin fallback cruzado) y tokens cifrados por agencia en flavor_meta_credentials. Donde hay System User Token (solo ads_read, sin vencimiento) corre un cron diario automático seguro; donde solo hay User Token personal (como Fanger) el cron queda bloqueado por código y solo permite tandas manuales de máximo 10 clientes con ciclo persistido en localStorage (recuerda faltantes y última tanda aunque pasen meses), selector supermanual de clientes y backfill opcional de 30 días (misma cantidad de requests que 7 días para comparativas semanales y mensuales)."
+        : "I isolated Meta credentials per flavor via a strict map (META_TOKEN_ENV_BY_FLAVOR, zero cross-fallback) plus encrypted per-agency rows in flavor_meta_credentials. Workspaces with a System User Token (read-only ads_read, non-expiring) safely run a daily cron; workspaces relying on a personal User Token (like Fanger) block cron in code and only allow manual batches of up to 10 clients with a localStorage-persisted cycle (remembers pending accounts and last batch even months later), a manual client picker, and optional 30-day initial backfill (same request count as 7 days for weekly/monthly comparisons).",
+    },
+    {
+      title: isEs ? "Tour guiado nativo (spotlight + cursor fantasma + typewriter)" : "Native guided tour (spotlight + ghost cursor + typewriter)",
+      text: isEs
+        ? "En vez de sumar librerías pesadas, armé un tour de 17 pasos con Framer Motion que navega por toda la app, enfoca cada sección con un spotlight animado, mueve un cursor secundario con ripple visual y escribe el texto progresivamente con negritas tipadas (sin dangerouslySetInnerHTML), respetando prefers-reduced-motion y con versión bottom-sheet en mobile."
+        : "Instead of pulling in a heavy tour library, I built a 17-step walkthrough in Framer Motion that routes across the entire app, tracks targets with an animated spotlight, moves a secondary ghost cursor with click ripples, and streams typed bold highlights safely (no dangerouslySetInnerHTML)—fully respecting prefers-reduced-motion and adapting to a bottom-sheet on mobile.",
+    },
+    {
       title: isEs ? "Lo que todavía está pendiente (sin vender humo)" : "What’s still in progress (no fake claims)",
       text: isEs
         ? "La integración de Pinterest API v5 (OAuth 2.0, cifrado, sync paginado con bookmark, favoritos y UI Masonry) ya está hecha y probada con Vitest. Mientras Pinterest aprueba el Acceso Trial —que habilita client_secret y destraba el 401 code: 3 en producción—, sumé un flujo para pegar y rotar el token desde la propia interfaz sin redeployar Vercel cada día."
