@@ -941,7 +941,7 @@ const es: Dictionary = {
 }
 
 export const contactLinks = {
-    email: "ian9franco@gmail.com",
+    email: "ianpontorno@gmail.com",
     linkedin: "https://www.linkedin.com/in/ian-franco-collada-pontorno/",
     github: "https://github.com/Ian9Franco",
     instagram: "https://www.instagram.com/ian.franco._/"
