@@ -7,6 +7,7 @@ import {
   hasFullAnalyticsConsent,
   isRestrictedAnalytics,
 } from "@/lib/analytics-consent"
+import { readOwnerDeviceCookie } from "@/lib/owner-device"
 
 export type DeviceClass = "mobile" | "tablet" | "desktop"
 
@@ -211,6 +212,11 @@ export function buildEvent(
   const url =
     envelope?.url ?? (isBrowser() ? window.location.href : "")
 
+  const ownerDevice = readOwnerDeviceCookie()
+  const finalProps = ownerDevice
+    ? { ...props, is_owner: true, owner_device: ownerDevice }
+    : props
+
   return {
     event_id: randomId(),
     name,
@@ -225,7 +231,7 @@ export function buildEvent(
     lang: getSiteLanguage(),
     viewport: getViewport(),
     device: getDeviceClass(),
-    props,
+    props: finalProps,
   }
 }
 
